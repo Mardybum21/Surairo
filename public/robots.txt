@@ -1,5 +1,8 @@
 # robots.txt para SURARIO - Guía de viajes por la Patagonia
+# NOTA: en el build, scripts/prerender.ts regenera dist/robots.txt
+# con el dominio de SITE_URL. Este archivo es solo el respaldo.
 User-agent: *
 Allow: /
+Disallow: /admin
 
-Sitemap: /sitemap.xml
+Sitemap: https://surario.com/sitemap.xml

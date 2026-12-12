@@ -1,0 +1,182 @@
+/**
+ * Prerender SEO estático para SURARIO.
+ *
+ * Se ejecuta después de `vite build` (ver script "build" en package.json).
+ * Genera, para cada ruta pública en /es y /en, un index.html con:
+ *  - title, description, canonical, hreflang (es/en/x-default)
+ *  - OpenGraph + Twitter Card con og:image absoluta
+ *  - JSON-LD WebSite/WebPage con URLs absolutas
+ *  - contenido estático visible para crawlers (h1 + texto + enlaces internos)
+ *    dentro de #root, que React reemplaza al montar la app.
+ * También genera dist/sitemap.xml (URLs absolutas, con alternates hreflang)
+ * y dist/robots.txt (Disallow /admin, Sitemap absoluto).
+ *
+ * Dominio: variable SITE_URL (o VITE_SITE_URL). Por defecto
+ * https://surario.com — PENDIENTE DE CONFIRMAR por Joan antes de publicar.
+ * Si el dominio real es otro, definir SITE_URL en Vercel y volver a desplegar;
+ * canonical, sitemap y robots se regeneran solos.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SEO_ROUTES, routePath, type SeoRoute } from '../src/seo/routes';
+import type { Language } from '../src/types';
+
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const distDir = path.join(rootDir, 'dist');
+
+const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://surario.com').replace(/\/+$/, '');
+const OG_IMAGE_PATH = '/images/patagonia_hero_fitzroy_1793178445653.jpg';
+const LANGUAGES: Language[] = ['es', 'en'];
+
+function esc(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function absolute(pathname: string): string {
+  return `${SITE_URL}${pathname}`;
+}
+
+function headTags(route: SeoRoute, language: Language): string {
+  const canonical = absolute(routePath(route.page, language));
+  const title = route.title[language];
+  const description = route.description[language];
+  const ogImage = absolute(OG_IMAGE_PATH);
+  const locale = language === 'es' ? 'es_ES' : 'en_US';
+  const altLocale = language === 'es' ? 'en_US' : 'es_ES';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: 'SURARIO',
+        url: absolute(routePath('inicio', language)),
+        inLanguage: ['es', 'en'],
+        description: SEO_ROUTES[0].description[language],
+      },
+      {
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url: canonical,
+        inLanguage: language,
+        isPartOf: { '@type': 'WebSite', name: 'SURARIO', url: SITE_URL },
+        primaryImageOfPage: ogImage,
+      },
+    ],
+  };
+  return [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}" />`,
+    `<meta name="robots" content="index, follow" />`,
+    `<link rel="canonical" href="${canonical}" />`,
+    `<link rel="alternate" hreflang="es" href="${absolute(routePath(route.page, 'es'))}" />`,
+    `<link rel="alternate" hreflang="en" href="${absolute(routePath(route.page, 'en'))}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${absolute(routePath(route.page, 'es'))}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="SURARIO" />`,
+    `<meta property="og:locale" content="${locale}" />`,
+    `<meta property="og:locale:alternate" content="${altLocale}" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:url" content="${canonical}" />`,
+    `<meta property="og:image" content="${ogImage}" />`,
+    `<meta property="og:image:alt" content="Fitz Roy, Patagonia" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
+    `<meta name="twitter:image" content="${ogImage}" />`,
+    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+  ].join('\n    ');
+}
+
+function staticBody(route: SeoRoute, language: Language): string {
+  const other: Language = language === 'es' ? 'en' : 'es';
+  const nav = SEO_ROUTES.filter((r) => r.priority >= 0.5)
+    .map((r) => `<li><a href="${routePath(r.page, language)}">${esc(r.heading[language])}</a></li>`)
+    .join('');
+  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p><img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
+}
+
+function render(template: string, route: SeoRoute, language: Language): string {
+  let html = template;
+  // Quita title/description/OG/Twitter/JSON-LD genéricos de la plantilla;
+  // se sustituyen por los específicos de cada ruta.
+  html = html
+    .replace(/<title>[\s\S]*?<\/title>/i, '')
+    .replace(/<meta\s+name="description"[^>]*>/i, '')
+    .replace(/<meta\s+name="robots"[^>]*>/i, '')
+    .replace(/<link\s+rel="canonical"[^>]*>/i, '')
+    .replace(/<meta\s+property="og:[^>]*>/gi, '')
+    .replace(/<meta\s+name="twitter:[^>]*>/gi, '')
+    .replace(/<!-- JSON-LD[\s\S]*?-->/i, '')
+    .replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
+  html = html.replace(/<html\s+lang="[^"]*"/i, `<html lang="${language}"`);
+  html = html.replace('</head>', `    ${headTags(route, language)}\n  </head>`);
+  html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, `<div id="root">${staticBody(route, language)}</div>`);
+  return html;
+}
+
+async function main(): Promise<void> {
+  const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
+  const today = new Date().toISOString().slice(0, 10);
+  const sitemapUrls: string[] = [];
+
+  for (const route of SEO_ROUTES) {
+    for (const language of LANGUAGES) {
+      const pathname = routePath(route.page, language);
+      const outDir = path.join(distDir, pathname);
+      await mkdir(outDir, { recursive: true });
+      await writeFile(path.join(outDir, 'index.html'), render(template, route, language), 'utf8');
+      sitemapUrls.push(
+        [
+          '  <url>',
+          `    <loc>${absolute(pathname)}</loc>`,
+          `    <xhtml:link rel="alternate" hreflang="es" href="${absolute(routePath(route.page, 'es'))}" />`,
+          `    <xhtml:link rel="alternate" hreflang="en" href="${absolute(routePath(route.page, 'en'))}" />`,
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${absolute(routePath(route.page, 'es'))}" />`,
+          `    <lastmod>${today}</lastmod>`,
+          `    <changefreq>${route.priority >= 0.8 ? 'weekly' : 'monthly'}</changefreq>`,
+          `    <priority>${route.priority.toFixed(1)}</priority>`,
+          '  </url>',
+        ].join('\n'),
+      );
+    }
+  }
+
+  // Raíz: versión española (x-default). Vercel redirige / a /es o /en
+  // según Accept-Language; este HTML es el respaldo si no hay redirección.
+  await writeFile(path.join(distDir, 'index.html'), render(template, SEO_ROUTES[0], 'es'), 'utf8');
+
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...sitemapUrls,
+    '</urlset>',
+    '',
+  ].join('\n');
+  await writeFile(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8');
+
+  const robots = [
+    '# robots.txt para SURARIO - Guía de viajes por la Patagonia',
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /admin',
+    '',
+    `Sitemap: ${absolute('/sitemap.xml')}`,
+    '',
+  ].join('\n');
+  await writeFile(path.join(distDir, 'robots.txt'), robots, 'utf8');
+
+  console.log(`[prerender] SITE_URL=${SITE_URL}`);
+  console.log(`[prerender] ${SEO_ROUTES.length * LANGUAGES.length} rutas prerenderizadas (es/en) + raíz, sitemap.xml y robots.txt generados.`);
+}
+
+main().catch((error) => {
+  console.error('[prerender] Error:', error);
+  process.exit(1);
+});

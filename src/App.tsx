@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import { parsePath, routePath, seoFor } from './seo/routes';
 import {
   PageId,
   Destination,
@@ -17,39 +18,39 @@ import {
 } from './data/patagoniaData';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { DestinationModal } from './components/DestinationModal';
-import { AccommodationModal } from './components/AccommodationModal';
-import { ActivityModal } from './components/ActivityModal';
-import { ArticleModal } from './components/ArticleModal';
 import { CookieConsentModal } from './components/CookieConsentModal';
-import { HomeView } from './components/views/HomeView';
-import { DestinationsView } from './components/views/DestinationsView';
-import { AccommodationsView } from './components/views/AccommodationsView';
-import { ActivitiesView } from './components/views/ActivitiesView';
-import { ItinerariesView } from './components/views/ItinerariesView';
-import { ArticlesView } from './components/views/ArticlesView';
-import { ProviderView } from './components/views/ProviderView';
-import { ContactView } from './components/views/ContactView';
-import { MapView } from './components/views/MapView';
-import { PoliticaPrivacidadView } from './components/views/PoliticaPrivacidadView';
-import { PoliticaCookiesView } from './components/views/PoliticaCookiesView';
-import { AvisoLegalView } from './components/views/AvisoLegalView';
-import { TransparenciaAfiliacionView } from './components/views/TransparenciaAfiliacionView';
-import { AdminLogin } from './components/admin/AdminLogin';
-import { AdminDashboard } from './components/admin/AdminDashboard';
 import { getStoredCookieConsent, trackEvent, initGoogleAnalytics } from './services/analyticsService';
-import { testFirestoreConnection } from './services/firebase';
-import { subscribeToAuthChanges } from './services/authService';
-import { getLiveAccommodations, getLiveActivities } from './services/dataService';
+
+// Code-splitting: cada vista (y el admin/mapa/modales) se carga bajo demanda
+// para reducir el bundle inicial. Firebase también se importa dinámicamente.
+const lazyView = <T extends Record<string, React.ComponentType<any>>, K extends keyof T>(
+  loader: () => Promise<T>, name: K,
+) => lazy(() => loader().then((m) => ({ default: m[name] })));
+const HomeView = lazyView(() => import('./components/views/HomeView'), 'HomeView');
+const DestinationsView = lazyView(() => import('./components/views/DestinationsView'), 'DestinationsView');
+const AccommodationsView = lazyView(() => import('./components/views/AccommodationsView'), 'AccommodationsView');
+const ActivitiesView = lazyView(() => import('./components/views/ActivitiesView'), 'ActivitiesView');
+const ItinerariesView = lazyView(() => import('./components/views/ItinerariesView'), 'ItinerariesView');
+const ArticlesView = lazyView(() => import('./components/views/ArticlesView'), 'ArticlesView');
+const ProviderView = lazyView(() => import('./components/views/ProviderView'), 'ProviderView');
+const ContactView = lazyView(() => import('./components/views/ContactView'), 'ContactView');
+const MapView = lazyView(() => import('./components/views/MapView'), 'MapView');
+const PoliticaPrivacidadView = lazyView(() => import('./components/views/PoliticaPrivacidadView'), 'PoliticaPrivacidadView');
+const PoliticaCookiesView = lazyView(() => import('./components/views/PoliticaCookiesView'), 'PoliticaCookiesView');
+const AvisoLegalView = lazyView(() => import('./components/views/AvisoLegalView'), 'AvisoLegalView');
+const TransparenciaAfiliacionView = lazyView(() => import('./components/views/TransparenciaAfiliacionView'), 'TransparenciaAfiliacionView');
+const DestinationModal = lazyView(() => import('./components/DestinationModal'), 'DestinationModal');
+const AccommodationModal = lazyView(() => import('./components/AccommodationModal'), 'AccommodationModal');
+const ActivityModal = lazyView(() => import('./components/ActivityModal'), 'ActivityModal');
+const ArticleModal = lazyView(() => import('./components/ArticleModal'), 'ArticleModal');
+const AdminLogin = lazyView(() => import('./components/admin/AdminLogin'), 'AdminLogin');
+const AdminDashboard = lazyView(() => import('./components/admin/AdminDashboard'), 'AdminDashboard');
 
 export default function App() {
+  const initialRoute = typeof window !== 'undefined' ? parsePath(window.location.pathname) : null;
   const [currentPage, setCurrentPage] = useState<PageId>(() => {
-    if (typeof window !== 'undefined') {
-      if (window.location.pathname === '/admin' || window.location.hash === '#admin') {
-        return 'admin';
-      }
-    }
-    return 'inicio';
+    if (typeof window !== 'undefined' && window.location.hash === '#admin') return 'admin';
+    return initialRoute?.page ?? 'inicio';
   });
 
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(false);
@@ -57,6 +58,7 @@ export default function App() {
   const [liveActivities, setLiveActivities] = useState<Activity[]>(ACTIVITIES);
 
   const [language, setLanguage] = useState<Language>(() => {
+    if (initialRoute) return initialRoute.language;
     try {
       return (localStorage.getItem('surario_lang') as Language) || 'es';
     } catch {
@@ -86,31 +88,49 @@ export default function App() {
   // Initialize GA4, Google Consent Mode, and Firebase health check on application bootstrap
   useEffect(() => {
     initGoogleAnalytics();
-    testFirestoreConnection();
   }, []);
 
   // Listen to Firebase Auth state for the administrator
   useEffect(() => {
-    const unsubscribe = subscribeToAuthChanges((state) => {
-      setIsAdminAuthenticated(state.isAdmin);
-    });
-    return () => unsubscribe();
-  }, []);
+    if (currentPage !== 'admin') return;
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
+    import('./services/authService')
+      .then((m) => {
+        if (cancelled) return;
+        unsubscribe = m.subscribeToAuthChanges((state) => setIsAdminAuthenticated(state.isAdmin));
+      })
+      .catch(() => {});
+    return () => { cancelled = true; unsubscribe?.(); };
+  }, [currentPage]);
 
   // Fetch live published listings from Firestore, with fallback to patagoniaData
   useEffect(() => {
-    getLiveAccommodations(ACCOMMODATIONS).then(setLiveAccommodations);
-    getLiveActivities(ACTIVITIES).then(setLiveActivities);
+    let cancelled = false;
+    import('./services/dataService')
+      .then((m) => {
+        if (cancelled) return;
+        m.getLiveAccommodations(ACCOMMODATIONS).then((v) => { if (!cancelled) setLiveAccommodations(v); });
+        m.getLiveActivities(ACTIVITIES).then((v) => { if (!cancelled) setLiveActivities(v); });
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, [currentPage]);
 
-  // URL / Hash routing for /admin and #admin
+  // Routing real: /es, /en, /es/destinos, /en/destinations, ... y /admin.
+  // popstate/hashchange sincronizan página e idioma con la URL.
   useEffect(() => {
     const handleUrlRoute = () => {
-      if (window.location.pathname === '/admin' || window.location.hash === '#admin') {
+      if (window.location.hash === '#admin') {
         setCurrentPage('admin');
+        return;
+      }
+      const parsed = parsePath(window.location.pathname);
+      if (parsed) {
+        setCurrentPage(parsed.page);
+        if (parsed.page !== 'admin') setLanguage(parsed.language);
       }
     };
-    handleUrlRoute();
     window.addEventListener('popstate', handleUrlRoute);
     window.addEventListener('hashchange', handleUrlRoute);
     return () => {
@@ -132,24 +152,20 @@ export default function App() {
       return;
     }
 
-    if (language === 'en') {
-      document.title = 'SURARIO — Patagonia Travel Guide & Journey Planner';
+    const seo = seoFor(currentPage, language);
+    if (seo) {
+      document.title = seo.title[language];
       const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', 'SURARIO is an independent editorial travel guide and itinerary planner for Argentine and Chilean Patagonia, Tierra del Fuego, and the southern cone.');
-      }
-    } else {
-      document.title = 'SURARIO — Guía Editorial de Viajes por la Patagonia Argentina y Chilena';
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', 'Portal editorial de viajes, naturaleza y planificación independiente por la Patagonia argentina y chilena, Tierra del Fuego y los canales australes.');
-      }
+      if (metaDesc) metaDesc.setAttribute('content', seo.description[language]);
     }
   }, [language, currentPage]);
 
   const handleLanguageChange = (newLang: Language) => {
     if (newLang === language) return;
     setLanguage(newLang);
+    if (currentPage !== 'admin') {
+      window.history.pushState(null, '', routePath(currentPage, newLang));
+    }
     trackEvent('language_changed', { language: newLang, previous_language: language });
   };
 
@@ -173,7 +189,7 @@ export default function App() {
       trackEvent('page_view', {
         page_title: `SURARIO — ${currentPage}`,
         page_location: typeof window !== 'undefined' ? window.location.href : '',
-        page_path: `/#${currentPage}`,
+        page_path: routePath(currentPage, language),
         page_id: currentPage,
         language,
       });
@@ -197,14 +213,9 @@ export default function App() {
 
   const handleNavigate = (page: PageId) => {
     setCurrentPage(page);
-    if (page === 'admin') {
-      if (window.location.hash !== '#admin' && window.location.pathname !== '/admin') {
-        window.history.pushState(null, '', '#admin');
-      }
-    } else {
-      if (window.location.hash === '#admin' || window.location.pathname === '/admin') {
-        window.history.pushState(null, '', '/');
-      }
+    const target = routePath(page, language);
+    if (window.location.pathname !== target || window.location.hash) {
+      window.history.pushState(null, '', target);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -250,20 +261,24 @@ export default function App() {
   if (currentPage === 'admin') {
     if (isAdminAuthenticated) {
       return (
+        <Suspense fallback={null}>
         <AdminDashboard
           onBackToPublic={() => handleNavigate('inicio')}
           language={language}
         />
+        </Suspense>
       );
     }
 
     return (
+      <Suspense fallback={null}>
       <AdminLogin
         onLoginSuccess={() => {
           setIsAdminAuthenticated(true);
         }}
         onBackToPublic={() => handleNavigate('inicio')}
       />
+      </Suspense>
     );
   }
 
@@ -289,6 +304,7 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1">
+        <Suspense fallback={null}>
         {currentPage === 'inicio' && (
           <HomeView
             language={language}
@@ -368,6 +384,7 @@ export default function App() {
         {currentPage === 'transparencia-afiliacion' && (
           <TransparenciaAfiliacionView onNavigate={handleNavigate} />
         )}
+        </Suspense>
       </main>
 
       {/* Footer */}
@@ -388,6 +405,7 @@ export default function App() {
       />
 
       {/* Modals for Deep Direct Details */}
+      <Suspense fallback={null}>
       <DestinationModal
         destination={selectedDestination}
         accommodations={liveAccommodations}
@@ -424,6 +442,7 @@ export default function App() {
         language={language}
         onClose={() => setSelectedArticle(null)}
       />
+      </Suspense>
 
     </div>
   );
