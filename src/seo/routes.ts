@@ -18,10 +18,10 @@ export interface SeoRoute {
 export const SEO_ROUTES: SeoRoute[] = [
   {
     page: 'inicio', slug: { es: '', en: '' }, priority: 1,
-    title: { es: 'SURARIO – Guía de viajes por la Patagonia argentina y chilena', en: 'SURARIO – Argentine and Chilean Patagonia Travel Guide' },
-    description: { es: 'Descubre la Patagonia argentina y chilena: destinos, alojamientos, excursiones, rutas e itinerarios para planificar tu viaje al extremo sur.', en: 'Discover Argentine and Chilean Patagonia: destinations, stays, tours, routes and itineraries to plan your journey to the far south.' },
-    heading: { es: 'La Patagonia, mejor descubierta', en: 'Patagonia, better discovered' },
-    intro: { es: 'Guía editorial independiente para recorrer la Patagonia argentina y chilena, Tierra del Fuego y los canales australes: qué ver, dónde dormir, qué excursiones hacer y cómo enlazar cada ruta.', en: 'An independent editorial guide to Argentine and Chilean Patagonia, Tierra del Fuego and the southern channels: what to see, where to stay, which tours to take and how to connect each route.' },
+    title: { es: 'SURARIO – Guía de viajes por la Patagonia y la Antártida', en: 'SURARIO – Patagonia & Antarctica Travel Guide' },
+    description: { es: 'Descubre la Patagonia argentina y chilena y la Antártida: destinos, expediciones desde Ushuaia, alojamientos, rutas e itinerarios combinados al extremo sur.', en: 'Discover Argentine and Chilean Patagonia and Antarctica: destinations, expeditions from Ushuaia, stays, routes and combined far-south itineraries.' },
+    heading: { es: 'Patagonia + Antártida, mejor descubiertas', en: 'Patagonia + Antarctica, better discovered' },
+    intro: { es: 'Guía editorial independiente para recorrer la Patagonia argentina y chilena, Tierra del Fuego y la Antártida: qué ver, dónde dormir, qué expedición elegir y cómo enlazar cada ruta.', en: 'An independent editorial guide to Argentine and Chilean Patagonia, Tierra del Fuego and Antarctica: what to see, where to stay, which expedition to choose and how to connect each route.' },
   },
   {
     page: 'destinos', slug: { es: 'destinos', en: 'destinations' }, priority: 0.9,
@@ -64,6 +64,55 @@ export const SEO_ROUTES: SeoRoute[] = [
     description: { es: 'Artículos y guías prácticas para preparar tu viaje a la Patagonia: mejor época, equipaje, transporte y presupuesto.', en: 'Practical articles and guides to prepare your Patagonia trip: best season, packing, transport and budget.' },
     heading: { es: 'Guías de viaje', en: 'Travel guides' },
     intro: { es: 'Consejos prácticos y artículos editoriales para preparar el viaje: época, clima, transporte, presupuesto y errores a evitar.', en: 'Practical advice and editorial articles to prepare your trip: season, weather, transport, budget and mistakes to avoid.' },
+  },
+  {
+    page: 'antartida', slug: { es: 'antartida', en: 'antarctica' }, priority: 0.95,
+    title: { es: 'Antártida: expediciones desde Ushuaia y guía completa | SURARIO', en: 'Antarctica: Expeditions from Ushuaia and Complete Guide | SURARIO' },
+    description: { es: 'Guía de la Antártida unida a la Patagonia: expediciones desde Ushuaia y Punta Arenas, temporada, costos orientativos, equipaje e itinerarios combinados.', en: 'Antarctica guide joined with Patagonia: expeditions from Ushuaia and Punta Arenas, season, indicative costs, packing and combined itineraries.' },
+    heading: { es: 'Antártida', en: 'Antarctica' },
+    intro: { es: 'Del fin del continente al continente blanco: cómo viajar a la Antártida desde Ushuaia y Punta Arenas, y cómo combinarlo con la Patagonia.', en: 'From the end of the continent to the white continent: how to travel to Antarctica from Ushuaia and Punta Arenas, and how to combine it with Patagonia.' },
+  },
+  {
+    page: 'antartida-guia', slug: { es: 'antartida/guia-completa', en: 'antarctica/complete-guide' }, priority: 0.9,
+    title: { es: 'Cómo viajar a la Antártida: guía completa | SURARIO', en: 'How to Travel to Antarctica: Complete Guide | SURARIO' },
+    description: { es: 'Cuándo ir a la Antártida, desde dónde salir, cuánto dura una expedición, qué se ve en la península Antártica y cómo reservar sin equivocarse.', en: 'When to go to Antarctica, where to depart from, how long an expedition lasts, what you see on the Antarctic Peninsula and how to book well.' },
+    heading: { es: 'Cómo viajar a la Antártida', en: 'How to travel to Antarctica' },
+    intro: { es: 'Temporada austral, puertos de salida, duración, fauna y reserva de expediciones antárticas, explicado paso a paso.', en: 'Austral season, departure ports, duration, wildlife and booking Antarctic expeditions, explained step by step.' },
+  },
+  {
+    page: 'antartida-expediciones', slug: { es: 'antartida/expediciones', en: 'antarctica/expeditions' }, priority: 0.9,
+    title: { es: 'Expediciones a la Antártida desde Ushuaia: cómo elegir | SURARIO', en: 'Antarctica Expeditions from Ushuaia: How to Choose | SURARIO' },
+    description: { es: 'Pasaje de Drake frente a fly-cruise, tamaño de barco, rutas a la península, círculo polar y Georgia del Sur, actividades y letra pequeña.', en: 'Drake Passage versus fly-cruise, ship size, Peninsula, Antarctic Circle and South Georgia routes, activities and fine print.' },
+    heading: { es: 'Expediciones a la Antártida', en: 'Antarctica expeditions' },
+    intro: { es: 'Cómo elegir barco, ruta y tipo de expedición antártica según tiempo, presupuesto, mareo y prioridades de fauna.', en: 'How to choose ship, route and expedition type according to time, budget, seasickness and wildlife priorities.' },
+  },
+  {
+    page: 'antartida-ushuaia', slug: { es: 'antartida/ushuaia-puerta-antartida', en: 'antarctica/ushuaia-gateway-to-antarctica' }, priority: 0.85,
+    title: { es: 'Ushuaia, puerta de la Antártida | SURARIO', en: 'Ushuaia, Gateway to Antarctica | SURARIO' },
+    description: { es: 'Cómo llegar a Ushuaia, cuántos días quedarse antes de embarcar a la Antártida, qué hacer en el canal Beagle y cómo enlazar con la Patagonia.', en: 'How to reach Ushuaia, how many days to stay before embarking for Antarctica, what to do on the Beagle Channel and how to link with Patagonia.' },
+    heading: { es: 'Ushuaia, puerta de la Antártida', en: 'Ushuaia, gateway to Antarctica' },
+    intro: { es: 'Logística de embarque, días de margen y planes en Tierra del Fuego antes y después de tu expedición antártica.', en: 'Embarkation logistics, buffer days and Tierra del Fuego plans before and after your Antarctic expedition.' },
+  },
+  {
+    page: 'antartida-costos-temporada', slug: { es: 'antartida/costos-y-temporada', en: 'antarctica/costs-and-season' }, priority: 0.85,
+    title: { es: 'Cuánto cuesta viajar a la Antártida y cuándo ir | SURARIO', en: 'How Much an Antarctica Trip Costs and When to Go | SURARIO' },
+    description: { es: 'Rangos orientativos de costo por tipo de expedición antártica y temporada, qué incluye una tarifa y dónde ahorrar sin arriesgar el viaje.', en: 'Indicative cost ranges by Antarctic expedition type and season, what a fare includes and where to save without risking the trip.' },
+    heading: { es: 'Costos y temporada en la Antártida', en: 'Antarctica costs and season' },
+    intro: { es: 'Presupuesto orientativo, temporada alta y baja, fly-cruise frente a Drake y costo de combinar Patagonia y Antártida.', en: 'Indicative budget, high and shoulder season, fly-cruise versus Drake and the cost of combining Patagonia and Antarctica.' },
+  },
+  {
+    page: 'antartida-equipaje', slug: { es: 'antartida/equipaje-y-preparacion', en: 'antarctica/packing-and-preparation' }, priority: 0.8,
+    title: { es: 'Equipaje para la Antártida: capas, seguro y salud | SURARIO', en: 'Antarctica Packing: Layers, Insurance and Health | SURARIO' },
+    description: { es: 'Qué llevar a una expedición antártica, qué presta el operador, sistema de capas, seguro con evacuación, salud y mareo en el Drake.', en: 'What to bring on an Antarctic expedition, what the operator provides, layering, evacuation insurance, health and Drake seasickness.' },
+    heading: { es: 'Equipaje y preparación para la Antártida', en: 'Antarctica packing and preparation' },
+    intro: { es: 'Capas, botas, protección solar, seguro, formularios médicos y vida a bordo antes de zarpar al continente blanco.', en: 'Layers, boots, sun protection, insurance, medical forms and life on board before sailing to the white continent.' },
+  },
+  {
+    page: 'antartida-itinerarios', slug: { es: 'antartida/itinerarios-patagonia-antartida', en: 'antarctica/patagonia-antarctica-itineraries' }, priority: 0.9,
+    title: { es: 'Patagonia + Antártida: itinerarios de 14, 21 y 28 días | SURARIO', en: 'Patagonia + Antarctica: 14, 21 and 28-Day Itineraries | SURARIO' },
+    description: { es: 'Itinerarios combinados Patagonia y Antártida: Ushuaia, El Calafate, Torres del Paine y expedición antártica ordenados sin etapas imposibles.', en: 'Combined Patagonia and Antarctica itineraries: Ushuaia, El Calafate, Torres del Paine and an Antarctic expedition ordered without impossible stages.' },
+    heading: { es: 'Patagonia + Antártida en un solo viaje', en: 'Patagonia + Antarctica in one trip' },
+    intro: { es: 'Rutas combinadas de 14, 21 y 28 días con márgenes de embarque y orden lógico entre glaciares, Paine, Tierra del Fuego y la expedición.', en: 'Combined 14, 21 and 28-day routes with embarkation buffers and a logical order across glaciers, Paine, Tierra del Fuego and the expedition.' },
   },
   {
     page: 'proveedores', slug: { es: 'proveedores', en: 'providers' }, priority: 0.5,
@@ -122,10 +171,10 @@ export function parsePath(pathname: string): { page: PageId; language: Language 
   if (clean === '/admin') return { page: 'admin', language: 'es' };
   const parts = clean.split('/').filter(Boolean);
   if (parts.length === 0) return null;
-  const [lang, slug] = parts;
+  const [lang, ...slugParts] = parts;
   if (lang !== 'es' && lang !== 'en') return null;
-  if (parts.length > 2) return null;
-  const route = SEO_ROUTES.find((r) => r.slug[lang] === (slug ?? ''));
+  const slug = slugParts.join('/');
+  const route = SEO_ROUTES.find((r) => r.slug[lang] === slug);
   if (!route) return null;
   return { page: route.page, language: lang };
 }

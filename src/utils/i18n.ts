@@ -41,8 +41,8 @@ export function convertPrice(
 export const TRANSLATIONS = {
   es: {
     // Header & Nav
-    brandDescriptor: 'Guía de viajes por la Patagonia argentina y chilena',
-    tagline: 'La Patagonia, mejor descubierta',
+    brandDescriptor: 'Guía de viajes por la Patagonia y la Antártida',
+    tagline: 'Patagonia + Antártida, mejor descubiertas',
     navDestinations: 'Destinos',
     navExperiences: 'Experiencias',
     navAccommodations: 'Alojamientos',
@@ -80,10 +80,10 @@ export const TRANSLATIONS = {
     openMenu: 'Abrir menú de navegación',
 
     // Hero & Home
-    heroKicker: 'SURARIO · Guía de viajes por la Patagonia',
-    heroTitle: 'La Patagonia, mejor descubierta',
+    heroKicker: 'SURARIO · Patagonia + Antártida',
+    heroTitle: 'Del fin del continente al continente blanco',
     heroSubtitle:
-      'Encuentra lugares extraordinarios de norte a sur, descubre experiencias locales y planifica tu próxima aventura entre Argentina y Chile con rigor geográfico.',
+      'Recorre la Patagonia argentina y chilena y cruza desde Ushuaia a la Antártida: destinos, expediciones e itinerarios combinados con rigor geográfico.',
     exploreDestinationsBtn: 'Explorar destinos',
     planTripBtn: 'Planificar mi viaje',
     viewOnMapBtn: 'Ver en el mapa',
@@ -291,8 +291,8 @@ export const TRANSLATIONS = {
 
   en: {
     // Header & Nav
-    brandDescriptor: 'Travel guide to Argentine and Chilean Patagonia',
-    tagline: 'Patagonia, better discovered',
+    brandDescriptor: 'Patagonia & Antarctica travel guide',
+    tagline: 'Patagonia + Antarctica, better discovered',
     navDestinations: 'Destinations',
     navExperiences: 'Experiences',
     navAccommodations: 'Stays',
@@ -330,10 +330,10 @@ export const TRANSLATIONS = {
     openMenu: 'Open navigation menu',
 
     // Hero & Home
-    heroKicker: 'SURARIO · Patagonia Travel Guide',
-    heroTitle: 'Patagonia, better discovered',
+    heroKicker: 'SURARIO · Patagonia + Antarctica',
+    heroTitle: 'From the end of the continent to the white continent',
     heroSubtitle:
-      'Find extraordinary places from north to south, discover local experiences, and plan your next journey across Argentina and Chile with geographical precision.',
+      'Travel Argentine and Chilean Patagonia and cross from Ushuaia to Antarctica: destinations, expeditions and combined itineraries with geographical precision.',
     exploreDestinationsBtn: 'Explore destinations',
     planTripBtn: 'Plan my trip',
     viewOnMapBtn: 'View on map',

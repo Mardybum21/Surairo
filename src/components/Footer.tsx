@@ -43,8 +43,8 @@ export const Footer: React.FC<FooterProps> = ({
 
             <p className="text-xs text-stone-400 leading-relaxed font-light">
               {language === 'es'
-                ? 'Guía editorial e independiente de viajes por la Patagonia argentina y chilena, Tierra del Fuego y los mares australes. Diseñada para viajeros que buscan rigor cartográfico y autenticidad.'
-                : 'Independent editorial travel guide to Argentine and Chilean Patagonia, Tierra del Fuego, and the southern seas. Built for travelers seeking authentic routes and geographical precision.'}
+                ? 'Guía editorial e independiente de viajes por la Patagonia argentina y chilena, Tierra del Fuego y la Antártida. Diseñada para viajeros que buscan rigor cartográfico y autenticidad.'
+                : 'Independent editorial travel guide to Argentine and Chilean Patagonia, Tierra del Fuego and Antarctica. Built for travelers seeking authentic routes and geographical precision.'}
             </p>
 
             <div className="flex items-center gap-2 text-xs text-stone-400 pt-1">
@@ -139,6 +139,22 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   <MapPin className="w-3.5 h-3.5 text-[#2C7A9C]" />
                   <span>{t.navMap}</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleNav('antartida')}
+                  className="hover:text-[#D4A373] transition-colors cursor-pointer text-left font-medium text-sky-200/90"
+                >
+                  {language === 'en' ? 'Antarctica · Expeditions from Ushuaia' : 'Antártida · Expediciones desde Ushuaia'}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleNav('antartida-itinerarios')}
+                  className="hover:text-[#D4A373] transition-colors cursor-pointer text-left"
+                >
+                  {language === 'en' ? 'Patagonia + Antarctica itineraries' : 'Itinerarios Patagonia + Antártida'}
                 </button>
               </li>
               <li>
