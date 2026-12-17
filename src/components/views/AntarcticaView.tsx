@@ -154,7 +154,7 @@ export const AntarcticaView: React.FC<AntarcticaViewProps> = ({ page, language =
                 : 'Estamos preparando enlaces de afiliación de excursiones, alojamiento, equipaje, seguro y eSIM. Hasta que cada programa esté activo, estos espacios quedan marcados como pendientes y no enlazan a ninguna parte: sin IDs inventados ni enlaces falsos.'}
             </p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {AFFILIATE_SLOTS.map((slot) => {
+              {AFFILIATE_SLOTS.filter((slot) => slot.scope !== 'patagonia').map((slot) => {
                 const url = affiliateUrl(slot);
                 return (
                   <li key={slot.id} className="rounded-2xl bg-white p-4">
