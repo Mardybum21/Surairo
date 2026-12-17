@@ -300,4 +300,8 @@ export type PageId =
   | 'politica-cookies'
   | 'aviso-legal'
   | 'transparencia-afiliacion'
+  | 'reservas'
+  | 'material-equipaje'
+  | 'planificador'
+  | `destino-guia:${string}`
   | 'admin';

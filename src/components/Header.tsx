@@ -115,14 +115,14 @@ export const Header: React.FC<HeaderProps> = ({
   // Structured Curated Destinos by Zone
   const chileDestinos = [
     { id: 'puerto-varas', name: 'Puerto Varas & Llanquihue', sub: language === 'en' ? 'Volcanoes, lakes & heritage' : 'Volcanes, lagos y tradición' },
-    { id: 'castro-chiloe', name: 'Chiloé & Archipiélago', sub: language === 'en' ? 'Palafitos, wooden churches & myths' : 'Palafitos, iglesias y mitos' },
-    { id: 'carretera-austral', name: 'Carretera Austral & Aysén', sub: language === 'en' ? 'Route 7, Queulat & Marble caves' : 'Ruta 7, Queulat y Mármol' },
+    { id: 'chiloe-archipielago', name: 'Chiloé & Archipiélago', sub: language === 'en' ? 'Palafitos, wooden churches & myths' : 'Palafitos, iglesias y mitos' },
+    { id: 'capillas-de-marmol', name: 'Carretera Austral & Aysén', sub: language === 'en' ? 'Route 7, Queulat & Marble caves' : 'Ruta 7, Queulat y Mármol' },
     { id: 'torres-del-paine', name: 'Torres del Paine & Natales', sub: language === 'en' ? 'Paine Massif & glacial fjords' : 'Macizo Paine y fiordos' },
   ];
 
   const argentinaDestinos = [
     { id: 'bariloche', name: 'Bariloche & Nahuel Huapi', sub: language === 'en' ? 'Andean lakes & alpine peaks' : 'Lagos andinos y montaña' },
-    { id: 'san-martin-andes', name: 'San Martín & Ruta 7 Lagos', sub: language === 'en' ? 'Forests & glacial beaches' : 'Bosques y playas lacustres' },
+    { id: 'san-martin-de-los-andes', name: 'San Martín & Ruta 7 Lagos', sub: language === 'en' ? 'Forests & glacial beaches' : 'Bosques y playas lacustres' },
     { id: 'el-calafate', name: 'El Calafate & Glaciares', sub: language === 'en' ? 'Perito Moreno & steppe' : 'Perito Moreno y estepa' },
     { id: 'el-chalten', name: 'El Chaltén (Fitz Roy)', sub: language === 'en' ? 'National trekking capital' : 'Capital nacional del trekking' },
     { id: 'ushuaia', name: 'Ushuaia & Fin del Mundo', sub: language === 'en' ? 'Beagle Channel & Tierra del Fuego' : 'Canal Beagle y Tierra del Fuego' },
@@ -385,34 +385,34 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             </div>
 
-            {/* 4. Rutas */}
+            {/* Reservas: todo en un solo lugar */}
             <button
-              onClick={() => handleNavClick('itinerarios')}
+              onClick={() => handleNavClick('reservas')}
               className={`py-2 px-1 tracking-wide transition-colors whitespace-nowrap cursor-pointer ${
-                currentPage === 'itinerarios' ? 'text-[#142B1F] font-semibold border-b-2 border-[#142B1F]' : 'text-stone-700 hover:text-[#142B1F]'
+                currentPage === 'reservas' ? 'text-[#142B1F] font-semibold border-b-2 border-[#142B1F]' : 'text-stone-700 hover:text-[#142B1F]'
               }`}
             >
-              {t.routesNav}
+              {language === 'en' ? 'Bookings' : 'Reservas'}
             </button>
 
-            {/* 5. Dónde dormir */}
+            {/* Material y equipaje */}
             <button
-              onClick={() => handleNavClick('alojamientos')}
+              onClick={() => handleNavClick('material-equipaje')}
               className={`py-2 px-1 tracking-wide transition-colors whitespace-nowrap cursor-pointer ${
-                currentPage === 'alojamientos' ? 'text-[#142B1F] font-semibold border-b-2 border-[#142B1F]' : 'text-stone-700 hover:text-[#142B1F]'
+                currentPage === 'material-equipaje' ? 'text-[#142B1F] font-semibold border-b-2 border-[#142B1F]' : 'text-stone-700 hover:text-[#142B1F]'
               }`}
             >
-              {t.whereToStayNav}
+              {language === 'en' ? 'Gear' : 'Material'}
             </button>
 
-            {/* Secondary: Guías */}
+            {/* Planificador */}
             <button
-              onClick={() => handleNavClick('guias')}
-              className={`py-2 px-1 text-xs text-stone-500 hover:text-stone-900 tracking-wide transition-colors whitespace-nowrap cursor-pointer ${
-                currentPage === 'guias' ? 'text-[#142B1F] font-semibold' : ''
+              onClick={() => handleNavClick('planificador')}
+              className={`py-2 px-1 tracking-wide transition-colors whitespace-nowrap cursor-pointer ${
+                currentPage === 'planificador' ? 'text-[#142B1F] font-semibold border-b-2 border-[#142B1F]' : 'text-stone-700 hover:text-[#142B1F]'
               }`}
             >
-              {t.guidesNav}
+              {language === 'en' ? 'Planner' : 'Planificador'}
             </button>
           </nav>
 
@@ -459,7 +459,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             <button
-              onClick={() => handleNavClick('itinerarios')}
+              onClick={() => handleNavClick('planificador')}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold tracking-wider uppercase rounded-xl bg-[#142B1F] hover:bg-[#1E3F30] text-[#D4A373] shadow-xs transition-all cursor-pointer"
             >
               <Route className="w-3.5 h-3.5" />
@@ -527,6 +527,25 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
               <ArrowRight className="w-4 h-4 text-stone-400" />
             </button>
+
+            {/* Reservas / Material / Planificador */}
+            {([
+              ['reservas', language === 'en' ? 'Bookings: tours, hotels, ferries' : 'Reservas: tours, hoteles, balsas'],
+              ['material-equipaje', language === 'en' ? 'Gear and packing' : 'Material y equipaje'],
+              ['planificador', language === 'en' ? 'Trip planner: budget and season' : 'Planificador: presupuesto y temporada'],
+            ] as [PageId, string][]).map(([page, label]) => (
+              <button
+                key={page}
+                onClick={() => handleNavClick(page)}
+                className="w-full py-3 text-left text-sm font-semibold text-stone-900 flex items-center justify-between"
+              >
+                <span className="flex items-center gap-2">
+                  <Compass className="w-4 h-4 text-[#142B1F]" />
+                  <span>{label}</span>
+                </span>
+                <ArrowRight className="w-4 h-4 text-stone-400" />
+              </button>
+            ))}
 
             {/* Destinos Accordion */}
             <div>

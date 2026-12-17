@@ -1,4 +1,5 @@
 import type { Language, PageId } from '../types';
+import { DESTINATION_GUIDES } from '../data/platformGuides';
 
 export type PublicPageId = Exclude<
   PageId,
@@ -15,7 +16,7 @@ export interface SeoRoute {
   priority: number;
 }
 
-export const SEO_ROUTES: SeoRoute[] = [
+const BASE_ROUTES: SeoRoute[] = [
   {
     page: 'inicio', slug: { es: '', en: '' }, priority: 1,
     title: { es: 'SURARIO – Guía de viajes por la Patagonia y la Antártida', en: 'SURARIO – Patagonia & Antarctica Travel Guide' },
@@ -150,6 +151,27 @@ export const SEO_ROUTES: SeoRoute[] = [
     intro: { es: 'Cuánto cuesta el viaje austral completo según duración, qué reservar primero y cómo ordenar glaciares, Paine y expedición.', en: 'What the complete southern journey costs by length, what to book first and how to order glaciers, Paine and the expedition.' },
   },
   {
+    page: 'reservas', slug: { es: 'reservas', en: 'bookings' }, priority: 0.95,
+    title: { es: 'Reservas Patagonia y Antártida: tours, hoteles, balsas y coches | SURARIO', en: 'Patagonia & Antarctica Bookings: Tours, Hotels, Ferries and Cars | SURARIO' },
+    description: { es: 'Todo en un solo lugar: excursiones con guía, hoteles y cabañas, tours de varios días, balsas y transbordadores, coches de alquiler, vuelos internos y expediciones antárticas.', en: 'Everything in one place: guided tours, hotels and cabins, multi-day tours, ferries, rental cars, domestic flights and Antarctic expeditions.' },
+    heading: { es: 'Reservas: todo en un solo lugar', en: 'Bookings: everything in one place' },
+    intro: { es: 'Excursiones con guía, hoteles y cabañas, tours, balsas y transbordadores, coches, vuelos y expediciones antárticas, ordenados por destino y tipo de reserva.', en: 'Guided tours, hotels and cabins, multi-day tours, ferries, cars, flights and Antarctic expeditions, organised by destination and booking type.' },
+  },
+  {
+    page: 'material-equipaje', slug: { es: 'material-y-equipaje', en: 'gear-and-packing' }, priority: 0.9,
+    title: { es: 'Material y equipaje para la Patagonia y la Antártida | SURARIO', en: 'Gear and Packing for Patagonia and Antarctica | SURARIO' },
+    description: { es: 'Qué material comprar para la Patagonia y la Antártida: capas térmicas, botas, mochila, protección solar, seguro con evacuación y eSIM, por categorías.', en: 'What gear to buy for Patagonia and Antarctica: thermal layers, boots, backpack, sun protection, evacuation insurance and eSIM, by category.' },
+    heading: { es: 'Material y equipaje', en: 'Gear and packing' },
+    intro: { es: 'La lista de material por categorías para el viento patagónico y el frío antártico: qué llevar, qué comprar y qué suele prestar el operador.', en: 'The gear list by category for Patagonian wind and Antarctic cold: what to bring, what to buy and what operators usually provide.' },
+  },
+  {
+    page: 'planificador', slug: { es: 'planificador', en: 'trip-planner' }, priority: 0.95,
+    title: { es: 'Planificador Patagonia + Antártida: presupuesto, temporada e itinerarios | SURARIO', en: 'Patagonia + Antarctica Planner: Budget, Season and Itineraries | SURARIO' },
+    description: { es: 'Planifica el viaje austral completo: presupuesto orientativo, mejor temporada, itinerarios de 7 a 28 días, orden de reserva y errores a evitar.', en: 'Plan the complete southern journey: indicative budget, best season, 7 to 28-day itineraries, booking order and mistakes to avoid.' },
+    heading: { es: 'Planificador del viaje austral', en: 'Southern journey planner' },
+    intro: { es: 'Presupuesto, temporada, itinerarios y orden de reserva para enlazar Patagonia y Antártida sin etapas imposibles.', en: 'Budget, season, itineraries and booking order to connect Patagonia and Antarctica without impossible stages.' },
+  },
+  {
     page: 'proveedores', slug: { es: 'proveedores', en: 'providers' }, priority: 0.5,
     title: { es: 'Proveedores y partners | SURARIO', en: 'Providers and Partners | SURARIO' },
     description: { es: 'Información para alojamientos, operadores y proveedores locales que quieran aparecer en SURARIO.', en: 'Information for accommodations, operators and local providers who want to be listed on SURARIO.' },
@@ -192,6 +214,25 @@ export const SEO_ROUTES: SeoRoute[] = [
     intro: { es: 'Explicamos con claridad cuándo un enlace puede generar una comisión y cómo eso no altera nuestras recomendaciones.', en: 'We clearly explain when a link may earn a commission and how that does not change our recommendations.' },
   },
 ];
+
+/** Guías completas por destino: /es/destinos/<id> y /en/destinations/<id>. */
+const DESTINATION_ROUTES: SeoRoute[] = DESTINATION_GUIDES.map((guide) => ({
+  page: `destino-guia:${guide.id}` as PublicPageId,
+  slug: { es: `destinos/${guide.id}`, en: `destinations/${guide.id}` },
+  priority: 0.9,
+  title: {
+    es: `${guide.name.es}: qué ver, excursiones, hoteles, restaurantes y balsas | SURARIO`,
+    en: `${guide.name.en}: What to See, Tours, Hotels, Restaurants and Ferries | SURARIO`,
+  },
+  description: {
+    es: `Guía completa de ${guide.name.es} en un solo lugar: información útil, excursiones con guía, hoteles y cabañas, restaurantes, transporte y balsas, y material recomendado.`,
+    en: `Complete ${guide.name.en} guide in one place: useful information, guided tours, hotels and cabins, restaurants, transport and ferries, and recommended gear.`,
+  },
+  heading: guide.name,
+  intro: guide.intro,
+}));
+
+export const SEO_ROUTES: SeoRoute[] = [...BASE_ROUTES, ...DESTINATION_ROUTES];
 
 export function routePath(page: PageId, language: Language): string {
   if (page === 'admin') return '/admin';

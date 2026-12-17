@@ -33,6 +33,7 @@ const ActivitiesView = lazyView(() => import('./components/views/ActivitiesView'
 const ItinerariesView = lazyView(() => import('./components/views/ItinerariesView'), 'ItinerariesView');
 const ArticlesView = lazyView(() => import('./components/views/ArticlesView'), 'ArticlesView');
 const AntarcticaView = lazyView(() => import('./components/views/AntarcticaView'), 'AntarcticaView');
+const PlatformView = lazyView(() => import('./components/views/PlatformView'), 'PlatformView');
 const ProviderView = lazyView(() => import('./components/views/ProviderView'), 'ProviderView');
 const ContactView = lazyView(() => import('./components/views/ContactView'), 'ContactView');
 const MapView = lazyView(() => import('./components/views/MapView'), 'MapView');
@@ -298,6 +299,8 @@ export default function App() {
         onLanguageChange={handleLanguageChange}
         onCurrencyChange={handleCurrencyChange}
         onSelectDestinationById={(id) => {
+          const guideIds = ['puerto-varas','chiloe-archipielago','parque-queulat','capillas-de-marmol','bariloche','san-martin-de-los-andes','el-bolson','parque-los-alerces','el-calafate','el-chalten','torres-del-paine','puerto-natales','ushuaia','punta-arenas','puerto-williams'];
+          if (guideIds.includes(id)) { handleNavigate(`destino-guia:${id}` as PageId); return; }
           const dest = DESTINATIONS.find((d) => d.id === id);
           if (dest) setSelectedDestination(dest);
         }}
@@ -365,6 +368,10 @@ export default function App() {
 
         {currentPage.startsWith('antartida') && (
           <AntarcticaView page={currentPage as never} language={language} onNavigate={handleNavigate} />
+        )}
+
+        {(currentPage === 'reservas' || currentPage === 'material-equipaje' || currentPage === 'planificador' || currentPage.startsWith('destino-guia:')) && (
+          <PlatformView page={currentPage} language={language} onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'proveedores' && <ProviderView language={language} />}
