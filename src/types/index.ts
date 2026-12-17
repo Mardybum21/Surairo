@@ -300,4 +300,11 @@ export type PageId =
   | 'politica-cookies'
   | 'aviso-legal'
   | 'transparencia-afiliacion'
+  | 'reservas'
+  | 'material-equipaje'
+  | 'planificador'
+  | `destino-guia:${string}`
+  | 'marketplace'
+  | 'marketplace-publicar'
+  | `marketplace-ficha:${string}`
   | 'admin';

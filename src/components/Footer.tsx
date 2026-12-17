@@ -174,6 +174,31 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
               <li>
+                <button onClick={() => handleNav('marketplace')} className="hover:text-[#D4A373] transition-colors cursor-pointer text-left">
+                  {language === 'en' ? 'Marketplace: local providers' : 'Marketplace: proveedores locales'}
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('marketplace-publicar')} className="hover:text-[#D4A373] transition-colors cursor-pointer text-left">
+                  {language === 'en' ? 'List your service' : 'Publica tu servicio'}
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('reservas')} className="hover:text-[#D4A373] transition-colors cursor-pointer text-left">
+                  {language === 'en' ? 'Bookings: tours, hotels, ferries' : 'Reservas: tours, hoteles, balsas'}
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('material-equipaje')} className="hover:text-[#D4A373] transition-colors cursor-pointer text-left">
+                  {language === 'en' ? 'Gear and packing' : 'Material y equipaje'}
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('planificador')} className="hover:text-[#D4A373] transition-colors cursor-pointer text-left">
+                  {language === 'en' ? 'Trip planner' : 'Planificador del viaje'}
+                </button>
+              </li>
+              <li>
                 <button
                   onClick={() => handleNav('itinerarios')}
                   className="hover:text-[#D4A373] transition-colors cursor-pointer text-left"
