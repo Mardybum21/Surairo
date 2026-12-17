@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Check, Compass, Snowflake } from 'lucide-react';
 import type { Language, PageId } from '../../types';
 import { ANTARCTICA_NAV, antarcticaContent, type AntarcticaPageId } from '../../data/antarcticaContent';
+import { AFFILIATE_SLOTS, affiliateUrl } from '../../data/affiliateSlots';
 import { SafeImage } from '../SafeImage';
 
 interface AntarcticaViewProps {
@@ -12,7 +13,13 @@ interface AntarcticaViewProps {
 
 export const AntarcticaView: React.FC<AntarcticaViewProps> = ({ page, language = 'es', onNavigate }) => {
   const content = antarcticaContent(page);
-  const otherPages = ANTARCTICA_NAV.filter((item) => item.page !== page);
+  const relatedPages = (content.related ?? [])
+    .map((relatedPage) => ANTARCTICA_NAV.find((item) => item.page === relatedPage))
+    .filter((item): item is (typeof ANTARCTICA_NAV)[number] => Boolean(item));
+  const otherPages = [
+    ...relatedPages,
+    ...ANTARCTICA_NAV.filter((item) => item.page !== page && !relatedPages.some((r) => r.page === item.page)),
+  ].slice(0, 8);
 
   return (
     <div className="pb-24">
@@ -35,6 +42,11 @@ export const AntarcticaView: React.FC<AntarcticaViewProps> = ({ page, language =
           <p className="mt-5 max-w-3xl text-base font-light leading-relaxed text-stone-100 sm:text-lg">
             {content.intro[language]}
           </p>
+          {content.updated && (
+            <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-sky-200">
+              {language === 'en' ? `Checked and updated: ${content.updated}` : `Verificado y actualizado: ${content.updated}`}
+            </p>
+          )}
           <ul className="mt-8 grid max-w-3xl gap-2 sm:grid-cols-2">
             {content.highlights[language].map((highlight) => (
               <li key={highlight} className="flex items-start gap-2 text-sm text-stone-100">
@@ -86,6 +98,86 @@ export const AntarcticaView: React.FC<AntarcticaViewProps> = ({ page, language =
             )}
           </section>
         ))}
+
+
+        {content.table && (
+          <section className="space-y-4">
+            <h2 className="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">{content.table.caption[language]}</h2>
+            <div className="overflow-x-auto rounded-2xl border border-stone-200">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="bg-[#0E2233] text-white">
+                  <tr>
+                    {content.table.headers[language].map((header) => (
+                      <th key={header} scope="col" className="px-4 py-3 font-semibold">{header}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {content.table.rows[language].map((row) => (
+                    <tr key={row.join('|')} className="border-t border-stone-200 odd:bg-white even:bg-stone-50">
+                      {row.map((cell, index) => (
+                        <td key={`${cell}-${index}`} className={`px-4 py-3 align-top ${index === 0 ? 'font-semibold text-stone-900' : 'text-stone-700'}`}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm italic leading-relaxed text-stone-500">{content.table.note[language]}</p>
+          </section>
+        )}
+
+        {content.faqs && (
+          <section className="space-y-4">
+            <h2 className="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
+              {language === 'en' ? 'Frequently asked questions' : 'Preguntas frecuentes'}
+            </h2>
+            <div className="space-y-3">
+              {content.faqs.map((faq) => (
+                <details key={faq.question[language]} className="rounded-2xl border border-stone-200 bg-white p-5">
+                  <summary className="cursor-pointer font-semibold text-stone-900">{faq.question[language]}</summary>
+                  <p className="mt-3 leading-relaxed text-stone-700">{faq.answer[language]}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {content.faqs && (
+          <section aria-label={language === 'en' ? 'Useful services' : 'Servicios útiles'} className="rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
+            <h2 className="font-serif text-2xl font-bold text-stone-900">
+              {language === 'en' ? 'Services we are preparing' : 'Servicios que estamos preparando'}
+            </h2>
+            <p className="mt-3 leading-relaxed text-stone-700">
+              {language === 'en'
+                ? 'We are setting up affiliate links for tours, stays, gear, insurance and eSIM. Until each programme is active, these spaces stay clearly marked as pending and link nowhere: no invented IDs, no fake links.'
+                : 'Estamos preparando enlaces de afiliación de excursiones, alojamiento, equipaje, seguro y eSIM. Hasta que cada programa esté activo, estos espacios quedan marcados como pendientes y no enlazan a ninguna parte: sin IDs inventados ni enlaces falsos.'}
+            </p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {AFFILIATE_SLOTS.map((slot) => {
+                const url = affiliateUrl(slot);
+                return (
+                  <li key={slot.id} className="rounded-2xl bg-white p-4">
+                    <p className="font-semibold text-stone-900">{slot.label[language]}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-stone-600">{slot.purpose[language]}</p>
+                    {url ? (
+                      <a href={url} target="_blank" rel="sponsored nofollow noopener" className="mt-2 inline-block text-sm font-semibold text-[#2C7A9C] underline">
+                        {language === 'en' ? 'See options' : 'Ver opciones'}
+                      </a>
+                    ) : (
+                      <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-amber-700">
+                        {language === 'en' ? 'Pending activation' : 'Pendiente de activación'}
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <button onClick={() => onNavigate('transparencia-afiliacion')} className="mt-5 cursor-pointer text-sm font-semibold text-[#2C7A9C] underline">
+              {language === 'en' ? 'How our affiliate transparency works' : 'Cómo funciona nuestra transparencia de afiliación'}
+            </button>
+          </section>
+        )}
 
         <section className="rounded-3xl bg-[#142B1F] p-6 text-white sm:p-8">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D4A373]">

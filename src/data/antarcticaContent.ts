@@ -1,4 +1,5 @@
 import type { Language, PageId } from '../types';
+import { ANTARCTICA_PILLARS } from './antarcticaPillars';
 
 export type AntarcticaPageId =
   | 'antartida'
@@ -7,12 +8,29 @@ export type AntarcticaPageId =
   | 'antartida-ushuaia'
   | 'antartida-costos-temporada'
   | 'antartida-equipaje'
-  | 'antartida-itinerarios';
+  | 'antartida-itinerarios'
+  | 'antartida-costo-2027'
+  | 'antartida-solo-sin-suplemento'
+  | 'antartida-last-minute-ushuaia'
+  | 'antartida-drake-vs-aerocrucero'
+  | 'antartida-combinado-presupuesto';
 
 export interface AntarcticaSection {
   heading: Record<Language, string>;
   paragraphs: Record<Language, string[]>;
   bullets?: Record<Language, string[]>;
+}
+
+export interface AntarcticaTable {
+  caption: Record<Language, string>;
+  headers: Record<Language, string[]>;
+  rows: Record<Language, string[][]>;
+  note: Record<Language, string>;
+}
+
+export interface AntarcticaFaq {
+  question: Record<Language, string>;
+  answer: Record<Language, string>;
 }
 
 export interface AntarcticaPageContent {
@@ -24,6 +42,10 @@ export interface AntarcticaPageContent {
   imageAlt: Record<Language, string>;
   highlights: Record<Language, string[]>;
   sections: AntarcticaSection[];
+  table?: AntarcticaTable;
+  faqs?: AntarcticaFaq[];
+  related?: AntarcticaPageId[];
+  updated?: string;
 }
 
 export const ANTARCTICA_PAGES: AntarcticaPageContent[] = [
@@ -359,6 +381,7 @@ export const ANTARCTICA_PAGES: AntarcticaPageContent[] = [
       },
     ],
   },
+  ...ANTARCTICA_PILLARS,
 ];
 
 export const ANTARCTICA_NAV: { page: AntarcticaPageId; label: Record<Language, string> }[] = [
@@ -369,6 +392,11 @@ export const ANTARCTICA_NAV: { page: AntarcticaPageId; label: Record<Language, s
   { page: 'antartida-costos-temporada', label: { es: 'Costos y temporada', en: 'Costs and season' } },
   { page: 'antartida-equipaje', label: { es: 'Equipaje y preparación', en: 'Packing and preparation' } },
   { page: 'antartida-itinerarios', label: { es: 'Patagonia + Antártida', en: 'Patagonia + Antarctica' } },
+  { page: 'antartida-costo-2027', label: { es: '¿Cuánto cuesta en 2027?', en: '2027 costs' } },
+  { page: 'antartida-solo-sin-suplemento', label: { es: 'En solitario sin suplemento', en: 'Solo without supplement' } },
+  { page: 'antartida-last-minute-ushuaia', label: { es: 'Last-minute en Ushuaia', en: 'Last minute in Ushuaia' } },
+  { page: 'antartida-drake-vs-aerocrucero', label: { es: 'Drake o aerocrucero', en: 'Drake or fly-cruise' } },
+  { page: 'antartida-combinado-presupuesto', label: { es: 'Combinado con presupuesto', en: 'Combined trip budget' } },
 ];
 
 export function isAntarcticaPage(page: PageId): page is AntarcticaPageId {

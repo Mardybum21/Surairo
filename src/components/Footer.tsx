@@ -159,6 +159,22 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
+                  onClick={() => handleNav('antartida-costo-2027')}
+                  className="hover:text-[#D4A373] transition-colors cursor-pointer text-left"
+                >
+                  {language === 'en' ? 'How much Antarctica costs in 2027' : '¿Cuánto cuesta la Antártida en 2027?'}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleNav('antartida-solo-sin-suplemento')}
+                  className="hover:text-[#D4A373] transition-colors cursor-pointer text-left"
+                >
+                  {language === 'en' ? 'Solo Antarctica, no supplement' : 'Antártida en solitario sin suplemento'}
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => handleNav('itinerarios')}
                   className="hover:text-[#D4A373] transition-colors cursor-pointer text-left"
                 >
