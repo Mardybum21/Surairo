@@ -20,6 +20,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEO_ROUTES, routePath, type SeoRoute } from '../src/seo/routes';
+import { ANTARCTICA_PAGES } from '../src/data/antarcticaContent';
 import type { Language } from '../src/types';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,9 +49,8 @@ function headTags(route: SeoRoute, language: Language): string {
   const ogImage = absolute(OG_IMAGE_PATH);
   const locale = language === 'es' ? 'es_ES' : 'en_US';
   const altLocale = language === 'es' ? 'en_US' : 'es_ES';
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
+  const antarctica = ANTARCTICA_PAGES.find((item) => item.page === route.page);
+  const graph: Record<string, unknown>[] = [
       {
         '@type': 'WebSite',
         name: 'SURARIO',
@@ -66,9 +66,30 @@ function headTags(route: SeoRoute, language: Language): string {
         inLanguage: language,
         isPartOf: { '@type': 'WebSite', name: 'SURARIO', url: SITE_URL },
         primaryImageOfPage: ogImage,
+        ...(antarctica?.updated ? { dateModified: antarctica.updated } : {}),
       },
-    ],
-  };
+  ];
+  if (route.page.startsWith('antartida') && route.page !== 'antartida') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'SURARIO', item: absolute(routePath('inicio', language)) },
+        { '@type': 'ListItem', position: 2, name: language === 'en' ? 'Antarctica' : 'Antártida', item: absolute(routePath('antartida', language)) },
+        { '@type': 'ListItem', position: 3, name: title, item: canonical },
+      ],
+    });
+  }
+  if (antarctica?.faqs?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: antarctica.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question[language],
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer[language] },
+      })),
+    });
+  }
+  const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
@@ -99,7 +120,24 @@ function staticBody(route: SeoRoute, language: Language): string {
   const nav = SEO_ROUTES.filter((r) => r.priority >= 0.5)
     .map((r) => `<li><a href="${routePath(r.page, language)}">${esc(r.heading[language])}</a></li>`)
     .join('');
-  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p><img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
+  const antarctica = ANTARCTICA_PAGES.find((item) => item.page === route.page);
+  let article = '';
+  if (antarctica) {
+    const sections = antarctica.sections
+      .map((section) => `<section><h2>${esc(section.heading[language])}</h2>${section.paragraphs[language].map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}${section.bullets ? `<ul>${section.bullets[language].map((bullet) => `<li>${esc(bullet)}</li>`).join('')}</ul>` : ''}</section>`)
+      .join('');
+    const table = antarctica.table
+      ? `<section><h2>${esc(antarctica.table.caption[language])}</h2><table><thead><tr>${antarctica.table.headers[language].map((header) => `<th>${esc(header)}</th>`).join('')}</tr></thead><tbody>${antarctica.table.rows[language].map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table><p>${esc(antarctica.table.note[language])}</p></section>`
+      : '';
+    const faqs = antarctica.faqs?.length
+      ? `<section><h2>${language === 'en' ? 'Frequently asked questions' : 'Preguntas frecuentes'}</h2>${antarctica.faqs.map((faq) => `<h3>${esc(faq.question[language])}</h3><p>${esc(faq.answer[language])}</p>`).join('')}</section>`
+      : '';
+    const updated = antarctica.updated
+      ? `<p>${language === 'en' ? 'Checked and updated' : 'Verificado y actualizado'}: ${antarctica.updated}</p>`
+      : '';
+    article = `${updated}<p>${esc(antarctica.intro[language])}</p>${sections}${table}${faqs}`;
+  }
+  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p>${article}<img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
 }
 
 function render(template: string, route: SeoRoute, language: Language): string {
