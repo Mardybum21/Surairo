@@ -146,6 +146,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <span>{t.planTripBtn}</span>
             </button>
             <button
+              onClick={() => onNavigate('antartida')}
+              className="px-5 py-3.5 bg-sky-950/70 hover:bg-sky-900/80 text-sky-100 border border-sky-200/40 backdrop-blur-md rounded-xl font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all cursor-pointer flex items-center gap-2"
+            >
+              <Compass className="w-4 h-4 text-sky-300" />
+              <span>{language === 'en' ? 'Antarctica expeditions' : 'Expediciones a la Antártida'}</span>
+            </button>
+            <button
               onClick={() => onNavigate('mapa')}
               className="px-5 py-3.5 bg-[#142B1F]/80 hover:bg-[#1E3F30] text-stone-200 border border-[#D4A373]/30 backdrop-blur-md rounded-xl font-medium text-xs sm:text-sm tracking-wider uppercase transition-all cursor-pointer flex items-center gap-2"
             >

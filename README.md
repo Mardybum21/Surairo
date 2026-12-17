@@ -1,6 +1,6 @@
-# SURARIO — La Patagonia, mejor descubierta
+# SURARIO — Patagonia + Antártida
 
-Guía editorial de viajes por la Patagonia argentina y chilena (destinos,
+Guía editorial de viajes por la Patagonia argentina y chilena y la Antártida (destinos,
 alojamientos, excursiones, itinerarios y guías), en español e inglés.
 React 19 + TypeScript + Vite + Tailwind CSS, con Firebase/Firestore para
 contenido en vivo y panel de administración, desplegable en Vercel.

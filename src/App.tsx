@@ -32,6 +32,7 @@ const AccommodationsView = lazyView(() => import('./components/views/Accommodati
 const ActivitiesView = lazyView(() => import('./components/views/ActivitiesView'), 'ActivitiesView');
 const ItinerariesView = lazyView(() => import('./components/views/ItinerariesView'), 'ItinerariesView');
 const ArticlesView = lazyView(() => import('./components/views/ArticlesView'), 'ArticlesView');
+const AntarcticaView = lazyView(() => import('./components/views/AntarcticaView'), 'AntarcticaView');
 const ProviderView = lazyView(() => import('./components/views/ProviderView'), 'ProviderView');
 const ContactView = lazyView(() => import('./components/views/ContactView'), 'ContactView');
 const MapView = lazyView(() => import('./components/views/MapView'), 'MapView');
@@ -360,6 +361,10 @@ export default function App() {
 
         {currentPage === 'guias' && (
           <ArticlesView language={language} onSelectArticle={setSelectedArticle} />
+        )}
+
+        {currentPage.startsWith('antartida') && (
+          <AntarcticaView page={currentPage as never} language={language} onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'proveedores' && <ProviderView language={language} />}

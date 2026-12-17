@@ -162,7 +162,7 @@ async function main(): Promise<void> {
   await writeFile(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8');
 
   const robots = [
-    '# robots.txt para SURARIO - Guía de viajes por la Patagonia',
+    '# robots.txt para SURARIO - Guía de viajes por la Patagonia y la Antártida',
     'User-agent: *',
     'Allow: /',
     'Disallow: /admin',

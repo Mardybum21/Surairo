@@ -452,6 +452,33 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
             )}
           </div>
 
+          {destination.id === 'ushuaia' && (
+            <div className="rounded-2xl border border-sky-200 bg-sky-50 p-5">
+              <h3 className="font-serif text-lg font-bold text-[#0E2233]">
+                {language === 'en' ? 'Ushuaia, gateway to Antarctica' : 'Ushuaia, puerta de la Antártida'}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone-700">
+                {language === 'en'
+                  ? 'Most Antarctic expeditions sail from here. See how to choose an expedition, how many buffer days to leave and how to combine Patagonia with the white continent.'
+                  : 'La mayoría de expediciones antárticas salen desde aquí. Mira cómo elegir expedición, cuántos días de margen dejar y cómo combinar la Patagonia con el continente blanco.'}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  onClick={() => { onClose(); onNavigate('antartida-ushuaia'); }}
+                  className="cursor-pointer rounded-xl bg-[#0E2233] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-sky-900"
+                >
+                  {language === 'en' ? 'Ushuaia → Antarctica guide' : 'Guía Ushuaia → Antártida'}
+                </button>
+                <button
+                  onClick={() => { onClose(); onNavigate('antartida-expediciones'); }}
+                  className="cursor-pointer rounded-xl border border-sky-300 bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0E2233] transition-colors hover:bg-sky-100"
+                >
+                  {language === 'en' ? 'Choose an expedition' : 'Elegir expedición'}
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Reusable affiliate-ready recommendations for stays and tours */}
           <DestinationAffiliateSections
             destination={destination}

@@ -283,6 +283,13 @@ export const Header: React.FC<HeaderProps> = ({
                   </button>
 
                   <button
+                    onClick={() => handleNavClick('antartida-ushuaia')}
+                    className="text-[#0E2233] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>{language === 'en' ? 'Ushuaia → Antarctica' : 'Ushuaia → Antártida'}</span>
+                    <ArrowRight className="w-3 h-3 text-[#2C7A9C]" />
+                  </button>
+                  <button
                     onClick={() => handleNavClick('destinos')}
                     className="text-[#142B1F] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
                   >
@@ -292,6 +299,16 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
               </div>
             </div>
+
+            {/* Antártida */}
+            <button
+              onClick={() => handleNavClick('antartida')}
+              className={`py-2 px-1 tracking-wide transition-colors whitespace-nowrap cursor-pointer ${
+                currentPage.startsWith('antartida') ? 'text-[#0E2233] font-semibold border-b-2 border-[#2C7A9C]' : 'text-stone-700 hover:text-[#0E2233]'
+              }`}
+            >
+              {language === 'en' ? 'Antarctica' : 'Antártida'}
+            </button>
 
             {/* 3. Experiencias Dropdown (Clean, curated category grid) */}
             <div
@@ -495,6 +512,18 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="flex items-center gap-2">
                 <MapIcon className="w-4 h-4 text-[#2C7A9C]" />
                 <span>{t.exploreMapSub}</span>
+              </span>
+              <ArrowRight className="w-4 h-4 text-stone-400" />
+            </button>
+
+            {/* Antártida */}
+            <button
+              onClick={() => handleNavClick('antartida')}
+              className="w-full py-3 text-left text-sm font-semibold text-stone-900 flex items-center justify-between"
+            >
+              <span className="flex items-center gap-2">
+                <Compass className="w-4 h-4 text-[#2C7A9C]" />
+                <span>{language === 'en' ? 'Antarctica · Expeditions from Ushuaia' : 'Antártida · Expediciones desde Ushuaia'}</span>
               </span>
               <ArrowRight className="w-4 h-4 text-stone-400" />
             </button>
