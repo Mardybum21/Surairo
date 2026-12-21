@@ -1,6 +1,6 @@
 import { CookieConsentPreferences } from '../types';
 
-export const GA_MEASUREMENT_ID = 'G-W0ZG7YR141';
+export const GA_MEASUREMENT_ID = 'G-QBTNLVKTGJ';
 
 declare global {
   interface Window {
