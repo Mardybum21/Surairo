@@ -45,7 +45,7 @@ Ver `.env.example`. Resumen:
 | `VITE_SURARIO_ADMIN_EMAIL` | Correo del administrador del panel `/admin`. Debe coincidir con `firestore.rules`. | No |
 
 Google Analytics 4 ya está integrado en el código con gestión de
-consentimiento (measurement ID `G-W0ZG7YR141`); no necesita variable.
+consentimiento (measurement ID `G-QBTNLVKTGJ`); no necesita variable.
 
 ## Rutas y SEO
 

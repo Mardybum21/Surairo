@@ -66,9 +66,9 @@ export const PoliticaCookiesView: React.FC<LegalViewProps> = ({ onNavigate, onOp
               </p>
             </div>
             <div className="p-4 bg-white space-y-1">
-              <span className="font-bold text-stone-900">2. Cookies de Medición y Analítica (Google Analytics 4 — ID: G-W0ZG7YR141)</span>
+              <span className="font-bold text-stone-900">2. Cookies de Medición y Analítica (Google Analytics 4 — ID: G-QBTNLVKTGJ)</span>
               <p className="text-stone-600">
-                Utilizamos Google Analytics 4 (identificador <code className="bg-stone-100 px-1 py-0.5 rounded text-[11px] font-mono">G-W0ZG7YR141</code>) implementado estrictamente con Google Consent Mode v2 y anonimización de IP. Las etiquetas analíticas no se cargan ni recopilan datos hasta que el usuario otorga su consentimiento explícito en el banner o en este panel. Puedes retirar tu consentimiento en cualquier momento haciendo clic en el botón superior «Configurar mis cookies».
+                Utilizamos Google Analytics 4 (identificador <code className="bg-stone-100 px-1 py-0.5 rounded text-[11px] font-mono">G-QBTNLVKTGJ</code>) implementado estrictamente con Google Consent Mode v2 y anonimización de IP. Las etiquetas analíticas no se cargan ni recopilan datos hasta que el usuario otorga su consentimiento explícito en el banner o en este panel. Puedes retirar tu consentimiento en cualquier momento haciendo clic en el botón superior «Configurar mis cookies».
               </p>
             </div>
             <div className="p-4 bg-stone-50 space-y-1">
