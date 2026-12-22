@@ -150,6 +150,27 @@ export const SEO_ROUTES: SeoRoute[] = [
     intro: { es: 'Cuánto cuesta el viaje austral completo según duración, qué reservar primero y cómo ordenar glaciares, Paine y expedición.', en: 'What the complete southern journey costs by length, what to book first and how to order glaciers, Paine and the expedition.' },
   },
   {
+    page: 'guia-costo-patagonia', slug: { es: 'guias/cuanto-cuesta-viajar-patagonia', en: 'guides/patagonia-trip-cost' }, priority: 0.95,
+    title: { es: '¿Cuánto cuesta viajar a la Patagonia? Presupuesto por día | SURARIO', en: 'How Much Does a Patagonia Trip Cost? Daily Budget | SURARIO' },
+    description: { es: 'Presupuesto orientativo para viajar a la Patagonia: 50–120 USD/día económico, 130–250 USD medio, ejemplo de 7 y 14 días y cómo ahorrar.', en: 'Indicative Patagonia travel budget: US$50–120/day budget, US$130–250 mid-range, 7 and 14-day examples and how to save.' },
+    heading: { es: '¿Cuánto cuesta viajar a la Patagonia?', en: 'How much does a Patagonia trip cost?' },
+    intro: { es: 'Rangos orientativos por persona y día sin vuelo internacional, qué encarece el viaje y un ejemplo de 7 días en El Calafate y El Chaltén.', en: 'Indicative per-person daily ranges excluding international flights, what drives costs up and a 7-day El Calafate and El Chaltén example.' },
+  },
+  {
+    page: 'guia-ushuaia-2-dias', slug: { es: 'guias/que-ver-en-ushuaia-2-dias', en: 'guides/ushuaia-in-2-days' }, priority: 0.9,
+    title: { es: 'Qué ver en Ushuaia en 2 días: itinerario | SURARIO', en: 'What to See in Ushuaia in 2 Days: Itinerary | SURARIO' },
+    description: { es: 'Ushuaia en 2 días: Parque Nacional Tierra del Fuego, Tren del Fin del Mundo, canal Beagle, faro Les Éclaireurs y pingüinos en isla Martillo.', en: 'Ushuaia in 2 days: Tierra del Fuego National Park, End of the World Train, Beagle Channel, Les Éclaireurs lighthouse and Martillo penguins.' },
+    heading: { es: 'Qué ver en Ushuaia en 2 días', en: 'What to see in Ushuaia in 2 days' },
+    intro: { es: 'Un día para el Parque Nacional Tierra del Fuego y otro para el canal Beagle, con variantes según temporada y embarque a la Antártida.', en: 'One day for Tierra del Fuego National Park and one for the Beagle Channel, with variants by season and Antarctic embarkation.' },
+  },
+  {
+    page: 'guia-mejor-epoca-patagonia', slug: { es: 'guias/mejor-epoca-viajar-patagonia', en: 'guides/best-time-to-visit-patagonia' }, priority: 0.95,
+    title: { es: 'Mejor época para viajar a la Patagonia, mes a mes | SURARIO', en: 'Best Time to Visit Patagonia, Month by Month | SURARIO' },
+    description: { es: 'Cuándo viajar a la Patagonia según tu plan: trekking en noviembre y marzo, ballenas y pingüinos, otoño en abril y nieve en invierno.', en: 'When to visit Patagonia by plan: trekking in November and March, whales and penguins, April autumn colours and winter snow.' },
+    heading: { es: 'Mejor época para viajar a la Patagonia', en: 'Best time to visit Patagonia' },
+    intro: { es: 'Calendario patagónico mes a mes: temporada de trekking, fauna atlántica, colores de otoño, viento y ventana para combinar con la Antártida.', en: 'Patagonia month by month: trekking season, Atlantic wildlife, autumn colours, wind and the window for combining with Antarctica.' },
+  },
+  {
     page: 'proveedores', slug: { es: 'proveedores', en: 'providers' }, priority: 0.5,
     title: { es: 'Proveedores y partners | SURARIO', en: 'Providers and Partners | SURARIO' },
     description: { es: 'Información para alojamientos, operadores y proveedores locales que quieran aparecer en SURARIO.', en: 'Information for accommodations, operators and local providers who want to be listed on SURARIO.' },

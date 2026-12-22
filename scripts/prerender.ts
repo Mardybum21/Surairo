@@ -21,6 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEO_ROUTES, routePath, type SeoRoute } from '../src/seo/routes';
 import { ANTARCTICA_PAGES } from '../src/data/antarcticaContent';
+import { SEO_GUIDES } from '../src/data/seoGuides';
 import type { Language } from '../src/types';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,7 +50,7 @@ function headTags(route: SeoRoute, language: Language): string {
   const ogImage = absolute(OG_IMAGE_PATH);
   const locale = language === 'es' ? 'es_ES' : 'en_US';
   const altLocale = language === 'es' ? 'en_US' : 'es_ES';
-  const antarctica = ANTARCTICA_PAGES.find((item) => item.page === route.page);
+  const antarctica = [...ANTARCTICA_PAGES, ...SEO_GUIDES].find((item) => item.page === route.page);
   const graph: Record<string, unknown>[] = [
       {
         '@type': 'WebSite',
@@ -69,12 +70,12 @@ function headTags(route: SeoRoute, language: Language): string {
         ...(antarctica?.updated ? { dateModified: antarctica.updated } : {}),
       },
   ];
-  if (route.page.startsWith('antartida') && route.page !== 'antartida') {
+  if ((route.page.startsWith('antartida') && route.page !== 'antartida') || route.page.startsWith('guia-')) {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'SURARIO', item: absolute(routePath('inicio', language)) },
-        { '@type': 'ListItem', position: 2, name: language === 'en' ? 'Antarctica' : 'Antártida', item: absolute(routePath('antartida', language)) },
+        { '@type': 'ListItem', position: 2, name: route.page.startsWith('guia-') ? (language === 'en' ? 'Guides' : 'Guías') : (language === 'en' ? 'Antarctica' : 'Antártida'), item: absolute(routePath(route.page.startsWith('guia-') ? 'guias' : 'antartida', language)) },
         { '@type': 'ListItem', position: 3, name: title, item: canonical },
       ],
     });
@@ -120,7 +121,7 @@ function staticBody(route: SeoRoute, language: Language): string {
   const nav = SEO_ROUTES.filter((r) => r.priority >= 0.5)
     .map((r) => `<li><a href="${routePath(r.page, language)}">${esc(r.heading[language])}</a></li>`)
     .join('');
-  const antarctica = ANTARCTICA_PAGES.find((item) => item.page === route.page);
+  const antarctica = [...ANTARCTICA_PAGES, ...SEO_GUIDES].find((item) => item.page === route.page);
   let article = '';
   if (antarctica) {
     const sections = antarctica.sections
@@ -135,7 +136,13 @@ function staticBody(route: SeoRoute, language: Language): string {
     const updated = antarctica.updated
       ? `<p>${language === 'en' ? 'Checked and updated' : 'Verificado y actualizado'}: ${antarctica.updated}</p>`
       : '';
-    article = `${updated}<p>${esc(antarctica.intro[language])}</p>${sections}${table}${faqs}`;
+    const sources = 'sources' in antarctica && antarctica.sources?.length
+      ? `<section><h2>${language === 'en' ? 'Sources checked' : 'Fuentes contrastadas'}</h2><ul>${antarctica.sources.map((source) => `<li><a href="${esc(source.url)}" rel="noopener noreferrer">${esc(source.label)}</a></li>`).join('')}</ul></section>`
+      : '';
+    const related = 'related' in antarctica && antarctica.related?.length && typeof antarctica.related[0] === 'object'
+      ? `<nav aria-label="${language === 'en' ? 'Related guides' : 'Guías relacionadas'}"><ul>${(antarctica.related as { page: never; label: Record<Language, string> }[]).map((item) => `<li><a href="${routePath(item.page, language)}">${esc(item.label[language])}</a></li>`).join('')}</ul></nav>`
+      : '';
+    article = `${updated}<p>${esc(antarctica.intro[language])}</p>${sections}${table}${faqs}${sources}${related}`;
   }
   return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p>${article}<img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
 }
