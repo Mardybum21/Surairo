@@ -19,7 +19,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SEO_ROUTES, routePath, type SeoRoute } from '../src/seo/routes';
+import { DESTINATION_ROUTES, SEO_ROUTES, destinationRoutePath, routePath, seasonEn, type DestinationSeoRoute, type SeoRoute } from '../src/seo/routes';
+import { DESTINATIONS } from '../src/data/patagoniaData';
 import { ANTARCTICA_PAGES } from '../src/data/antarcticaContent';
 import { SEO_GUIDES } from '../src/data/seoGuides';
 import type { Language } from '../src/types';
@@ -156,10 +157,13 @@ function staticBody(route: SeoRoute, language: Language): string {
     { page: 'antartida-equipaje', label: { es: 'Cómo no pasar frío en la Antártida: equipaje y capas', en: 'How to stay warm in Antarctica: packing and layers' } },
     { page: 'antartida-guia', label: { es: 'Cómo viajar a la Antártida: guía completa', en: 'How to travel to Antarctica: complete guide' } },
   ];
+  const destinationLinks = route.page === 'destinos'
+    ? `<section><h2>${language === 'en' ? 'All Patagonia destinations' : 'Todos los destinos de la Patagonia'}</h2><ul>${DESTINATION_ROUTES.map((item) => `<li><a href="${destinationRoutePath(item.destinationId, language)}">${esc(item.heading[language])}</a></li>`).join('')}</ul></section>`
+    : '';
   const startPlanning = route.page === 'guias' || route.page === 'inicio'
     ? `<section><h2>${language === 'en' ? 'Start planning your Patagonia trip' : 'Empieza a planificar tu viaje a la Patagonia'}</h2><ul>${guideLinks.map((item) => `<li><a href="${routePath(item.page, language)}">${esc(item.label[language])}</a></li>`).join('')}</ul></section>`
     : '';
-  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p>${startPlanning}${article}<img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
+  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p>${startPlanning}${destinationLinks}${article}<img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
 }
 
 function render(template: string, route: SeoRoute, language: Language): string {
@@ -180,6 +184,115 @@ function render(template: string, route: SeoRoute, language: Language): string {
   html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, `<div id="root">${staticBody(route, language)}</div>`);
   return html;
 }
+
+function destinationHeadTags(route: DestinationSeoRoute, language: Language): string {
+  const dest = DESTINATIONS.find((d) => d.id === route.destinationId)!;
+  const canonical = absolute(destinationRoutePath(route.destinationId, language));
+  const title = route.title[language];
+  const description = route.description[language];
+  const ogImage = absolute(dest.image);
+  const locale = language === 'es' ? 'es_ES' : 'en_US';
+  const graph: Record<string, unknown>[] = [
+    { '@type': 'WebSite', name: 'SURARIO', url: absolute(routePath('inicio', language)), inLanguage: ['es', 'en'] },
+    {
+      '@type': 'TouristDestination', name: dest.name, description, url: canonical, inLanguage: language,
+      image: ogImage,
+      geo: { '@type': 'GeoCoordinates', latitude: dest.coordinates.lat, longitude: dest.coordinates.lng },
+      address: { '@type': 'PostalAddress', addressRegion: dest.region, addressCountry: dest.country === 'Chile' ? 'CL' : 'AR' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'SURARIO', item: absolute(routePath('inicio', language)) },
+        { '@type': 'ListItem', position: 2, name: language === 'en' ? 'Patagonia destinations' : 'Destinos de la Patagonia', item: absolute(routePath('destinos', language)) },
+        { '@type': 'ListItem', position: 3, name: dest.name, item: canonical },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: language === 'en' ? `What is the best time to visit ${dest.name.split(' & ')[0]}?` : `¿Cuál es la mejor época para visitar ${dest.name.split(' & ')[0]}?`,
+          acceptedAnswer: { '@type': 'Answer', text: language === 'en' ? seasonEn(dest.bestSeason) : dest.bestSeason },
+        },
+        {
+          '@type': 'Question',
+          name: language === 'en' ? `How many days do you need in ${dest.name.split(' & ')[0]}?` : `¿Cuántos días dedicarle a ${dest.name.split(' & ')[0]}?`,
+          acceptedAnswer: { '@type': 'Answer', text: language === 'en' ? `Allow about ${dest.recommendedDays} day${dest.recommendedDays === 1 ? '' : 's'}.` : `Dedícale unos ${dest.recommendedDays} día${dest.recommendedDays === 1 ? '' : 's'}.` },
+        },
+      ],
+    },
+  ];
+  const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+  return [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}" />`,
+    `<meta name="robots" content="index, follow" />`,
+    `<link rel="canonical" href="${canonical}" />`,
+    `<link rel="alternate" hreflang="es" href="${absolute(destinationRoutePath(route.destinationId, 'es'))}" />`,
+    `<link rel="alternate" hreflang="en" href="${absolute(destinationRoutePath(route.destinationId, 'en'))}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${absolute(destinationRoutePath(route.destinationId, 'es'))}" />`,
+    `<meta property="og:type" content="article" />`,
+    `<meta property="og:site_name" content="SURARIO" />`,
+    `<meta property="og:locale" content="${locale}" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:url" content="${canonical}" />`,
+    `<meta property="og:image" content="${ogImage}" />`,
+    `<meta property="og:image:alt" content="${esc(dest.name)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
+    `<meta name="twitter:image" content="${ogImage}" />`,
+    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+  ].join('\n    ');
+}
+
+function destinationStaticBody(route: DestinationSeoRoute, language: Language): string {
+  const dest = DESTINATIONS.find((d) => d.id === route.destinationId)!;
+  const other: Language = language === 'es' ? 'en' : 'es';
+  const nearby = DESTINATIONS.filter((d) => d.zone === dest.zone && d.id !== dest.id).slice(0, 6);
+  const highlights = language === 'en' && dest.highlightsEn?.length ? dest.highlightsEn : dest.highlights;
+  const overview = language === 'en' ? (dest.fullOverviewEn ?? route.intro.en) : dest.fullOverview;
+  const labels = language === 'en'
+    ? { what: 'What to see', season: 'Best time to visit', how: 'How to get there', days: 'Recommended days', weather: 'Weather', nearby: 'Nearby destinations', hub: 'All Patagonia destinations', plan: 'Plan the trip' }
+    : { what: 'Qué ver', season: 'Mejor época', how: 'Cómo llegar', days: 'Días recomendados', weather: 'Clima', nearby: 'Destinos cercanos', hub: 'Todos los destinos de la Patagonia', plan: 'Planifica el viaje' };
+  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p>`
+    + `<img src="${esc(dest.image)}" alt="${esc(dest.name)}" width="1200" height="630" />`
+    + `<p>${esc(overview)}</p>`
+    + `<section><h2>${labels.what}</h2><ul>${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></section>`
+    + `<section><h2>${labels.season}</h2><p>${esc(language === 'en' ? seasonEn(dest.bestSeason) : dest.bestSeason)}</p>`
+    + `<h2>${labels.how}</h2><p>${esc(dest.howToGetThere)}</p>`
+    + `<h2>${labels.days}</h2><p>${dest.recommendedDays}</p>`
+    + `<h2>${labels.weather}</h2><p>${esc(dest.weather)}</p></section>`
+    + `<nav aria-label="${labels.nearby}"><h2>${labels.nearby}</h2><ul>${nearby.map((d) => `<li><a href="${destinationRoutePath(d.id, language)}">${esc(d.name)}</a></li>`).join('')}</ul></nav>`
+    + `<nav aria-label="${labels.plan}"><ul>`
+    + `<li><a href="${routePath('destinos', language)}">${labels.hub}</a></li>`
+    + `<li><a href="${routePath('itinerarios', language)}">${language === 'en' ? 'Patagonia itineraries for 7, 14 and 21 days' : 'Itinerarios por la Patagonia de 7, 14 y 21 días'}</a></li>`
+    + `<li><a href="${routePath('guia-mejor-epoca-patagonia', language)}">${language === 'en' ? 'Best time to visit Patagonia, month by month' : 'Mejor época para viajar a la Patagonia, mes a mes'}</a></li>`
+    + `<li><a href="${routePath('guia-costo-patagonia', language)}">${language === 'en' ? 'How much a Patagonia trip costs' : 'Cuánto cuesta viajar a la Patagonia'}</a></li>`
+    + `</ul></nav>`
+    + `<p><a href="${destinationRoutePath(route.destinationId, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
+}
+
+function renderDestination(template: string, route: DestinationSeoRoute, language: Language): string {
+  let html = template;
+  html = html
+    .replace(/<title>[\s\S]*?<\/title>/i, '')
+    .replace(/<meta\s+name="description"[^>]*>/i, '')
+    .replace(/<meta\s+name="robots"[^>]*>/i, '')
+    .replace(/<link\s+rel="canonical"[^>]*>/i, '')
+    .replace(/<meta\s+property="og:[^>]*>/gi, '')
+    .replace(/<meta\s+name="twitter:[^>]*>/gi, '')
+    .replace(/<!-- JSON-LD[\s\S]*?-->/i, '')
+    .replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
+  html = html.replace(/<html\s+lang="[^"]*"/i, `<html lang="${language}"`);
+  html = html.replace('</head>', `    ${destinationHeadTags(route, language)}\n  </head>`);
+  html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, `<div id="root">${destinationStaticBody(route, language)}</div>`);
+  return html;
+}
+
 
 async function main(): Promise<void> {
   const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
@@ -202,6 +315,28 @@ async function main(): Promise<void> {
           `    <lastmod>${today}</lastmod>`,
           `    <changefreq>${route.priority >= 0.8 ? 'weekly' : 'monthly'}</changefreq>`,
           `    <priority>${route.priority.toFixed(1)}</priority>`,
+          '  </url>',
+        ].join('\n'),
+      );
+    }
+  }
+
+  for (const route of DESTINATION_ROUTES) {
+    for (const language of LANGUAGES) {
+      const pathname = destinationRoutePath(route.destinationId, language);
+      const outDir = path.join(distDir, pathname);
+      await mkdir(outDir, { recursive: true });
+      await writeFile(path.join(outDir, 'index.html'), renderDestination(template, route, language), 'utf8');
+      sitemapUrls.push(
+        [
+          '  <url>',
+          `    <loc>${absolute(pathname)}</loc>`,
+          `    <xhtml:link rel="alternate" hreflang="es" href="${absolute(destinationRoutePath(route.destinationId, 'es'))}" />`,
+          `    <xhtml:link rel="alternate" hreflang="en" href="${absolute(destinationRoutePath(route.destinationId, 'en'))}" />`,
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${absolute(destinationRoutePath(route.destinationId, 'es'))}" />`,
+          `    <lastmod>${today}</lastmod>`,
+          '    <changefreq>monthly</changefreq>',
+          `    <priority>${route.priority.toFixed(2)}</priority>`,
           '  </url>',
         ].join('\n'),
       );
@@ -233,7 +368,7 @@ async function main(): Promise<void> {
   await writeFile(path.join(distDir, 'robots.txt'), robots, 'utf8');
 
   console.log(`[prerender] SITE_URL=${SITE_URL}`);
-  console.log(`[prerender] ${SEO_ROUTES.length * LANGUAGES.length} rutas prerenderizadas (es/en) + raíz, sitemap.xml y robots.txt generados.`);
+  console.log(`[prerender] ${(SEO_ROUTES.length + DESTINATION_ROUTES.length) * LANGUAGES.length} rutas prerenderizadas (es/en) + raíz, sitemap.xml y robots.txt generados.`);
 }
 
 main().catch((error) => {
