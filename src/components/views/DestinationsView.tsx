@@ -4,6 +4,7 @@ import { Destination, PatagoniaZone, DestinationCategory, Language } from '../..
 import { MapPin, Calendar, Compass, ArrowRight, Search, CheckCircle, Map as MapIcon, Grid, ShieldCheck, Mountain, AlertCircle, Trees, Info } from 'lucide-react';
 import { SafeImage } from '../SafeImage';
 import { InteractiveMap } from '../InteractiveMap';
+import { destinationRoutePath } from '../../seo/routes';
 
 interface DestinationsViewProps {
   onSelectDestination: (dest: Destination) => void;
@@ -270,9 +271,10 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
           {/* Destination Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredDestinations.map((dest) => (
-              <div
+              <a
                 key={dest.id}
-                onClick={() => onSelectDestination(dest)}
+                href={destinationRoutePath(dest.id, language)}
+                onClick={(e) => { e.preventDefault(); onSelectDestination(dest); }}
                 className="group bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
               >
                 <div>
@@ -350,7 +352,7 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
                     {language === 'en' ? 'View Guide' : 'Ver Guía Completa'} <ArrowRight className="w-3.5 h-3.5 text-[#D4A373]" />
                   </span>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>

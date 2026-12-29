@@ -1,4 +1,5 @@
 import type { Language, PageId } from '../types';
+import { DESTINATIONS } from '../data/patagoniaData';
 
 export type PublicPageId = Exclude<
   PageId,
@@ -25,14 +26,14 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'destinos', slug: { es: 'destinos', en: 'destinations' }, priority: 0.9,
-    title: { es: 'Destinos de la Patagonia | SURARIO', en: 'Patagonia Destinations | SURARIO' },
+    title: { es: 'Destinos de la Patagonia: qué ver en Argentina y Chile | SURARIO', en: 'Patagonia Destinations: What to See in Argentina & Chile | SURARIO' },
     description: { es: 'El Chaltén, El Calafate, Torres del Paine, Ushuaia, Bariloche y más: guía de los destinos imprescindibles de la Patagonia.', en: 'El Chaltén, El Calafate, Torres del Paine, Ushuaia, Bariloche and more: a guide to Patagonia’s essential destinations.' },
     heading: { es: 'Destinos de la Patagonia', en: 'Patagonia destinations' },
     intro: { es: 'De los lagos andinos a Cabo de Hornos: los lugares que merece la pena conocer en la Patagonia argentina y chilena, con contexto práctico para elegir tu ruta.', en: 'From the Andean lakes to Cape Horn: the places worth knowing in Argentine and Chilean Patagonia, with practical context to choose your route.' },
   },
   {
     page: 'mapa', slug: { es: 'mapa', en: 'map' }, priority: 0.7,
-    title: { es: 'Mapa de la Patagonia | SURARIO', en: 'Map of Patagonia | SURARIO' },
+    title: { es: 'Mapa de la Patagonia: destinos, parques y distancias | SURARIO', en: 'Map of Patagonia: Destinations, Parks & Distances | SURARIO' },
     description: { es: 'Explora en el mapa los destinos, parques nacionales y rutas de la Patagonia argentina y chilena.', en: 'Explore Patagonia’s destinations, national parks and routes on the map.' },
     heading: { es: 'Mapa de la Patagonia', en: 'Map of Patagonia' },
     intro: { es: 'Sitúa cada destino, parque nacional y tramo de ruta para entender las distancias reales del extremo sur antes de planificar.', en: 'Locate every destination, national park and route leg to understand real distances in the far south before you plan.' },
@@ -69,7 +70,7 @@ export const SEO_ROUTES: SeoRoute[] = [
     page: 'antartida', slug: { es: 'antartida', en: 'antarctica' }, priority: 0.95,
     title: { es: 'Antártida: expediciones desde Ushuaia y guía completa | SURARIO', en: 'Antarctica: Expeditions from Ushuaia and Complete Guide | SURARIO' },
     description: { es: 'Guía de la Antártida unida a la Patagonia: expediciones desde Ushuaia y Punta Arenas, temporada, costos orientativos, equipaje e itinerarios combinados.', en: 'Antarctica guide joined with Patagonia: expeditions from Ushuaia and Punta Arenas, season, indicative costs, packing and combined itineraries.' },
-    heading: { es: 'Antártida', en: 'Antarctica' },
+    heading: { es: 'Viajar a la Antártida desde la Patagonia', en: 'Travelling to Antarctica from Patagonia' },
     intro: { es: 'Del fin del continente al continente blanco: cómo viajar a la Antártida desde Ushuaia y Punta Arenas, y cómo combinarlo con la Patagonia.', en: 'From the end of the continent to the white continent: how to travel to Antarctica from Ushuaia and Punta Arenas, and how to combine it with Patagonia.' },
   },
   {
@@ -95,9 +96,9 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'antartida-costos-temporada', slug: { es: 'antartida/costos-y-temporada', en: 'antarctica/costs-and-season' }, priority: 0.85,
-    title: { es: 'Cuánto cuesta viajar a la Antártida y cuándo ir | SURARIO', en: 'How Much an Antarctica Trip Costs and When to Go | SURARIO' },
+    title: { es: 'Temporada en la Antártida: cuándo ir mes a mes | SURARIO', en: 'Antarctica Season: Best Time to Go Month by Month | SURARIO' },
     description: { es: 'Rangos orientativos de costo por tipo de expedición antártica y temporada, qué incluye una tarifa y dónde ahorrar sin arriesgar el viaje.', en: 'Indicative cost ranges by Antarctic expedition type and season, what a fare includes and where to save without risking the trip.' },
-    heading: { es: 'Costos y temporada en la Antártida', en: 'Antarctica costs and season' },
+    heading: { es: 'Temporada en la Antártida: cuándo ir', en: 'Antarctica season: when to go' },
     intro: { es: 'Presupuesto orientativo, temporada alta y baja, fly-cruise frente a Drake y costo de combinar Patagonia y Antártida.', en: 'Indicative budget, high and shoulder season, fly-cruise versus Drake and the cost of combining Patagonia and Antarctica.' },
   },
   {
@@ -144,7 +145,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'antartida-combinado-presupuesto', slug: { es: 'antartida/patagonia-antartida-presupuesto', en: 'antarctica/patagonia-antarctica-budget' }, priority: 0.95,
-    title: { es: 'Patagonia + Antártida con presupuesto: 14, 21 y 28 días | SURARIO', en: 'Patagonia + Antarctica Budget: 14, 21 and 28 Days | SURARIO' },
+    title: { es: 'Presupuesto Patagonia + Antártida: coste total del viaje | SURARIO', en: 'Patagonia + Antarctica Budget: Total Trip Cost | SURARIO' },
     description: { es: 'Presupuesto orientativo e itinerarios combinados Patagonia y Antártida de 14, 21 y 28 días, con orden de reserva y márgenes de embarque.', en: 'Indicative budgets and combined Patagonia and Antarctica itineraries for 14, 21 and 28 days, with booking order and embarkation buffers.' },
     heading: { es: 'Patagonia + Antártida con presupuesto', en: 'Patagonia + Antarctica with a budget' },
     intro: { es: 'Cuánto cuesta el viaje austral completo según duración, qué reservar primero y cómo ordenar glaciares, Paine y expedición.', en: 'What the complete southern journey costs by length, what to book first and how to order glaciers, Paine and the expedition.' },
@@ -172,7 +173,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'proveedores', slug: { es: 'proveedores', en: 'providers' }, priority: 0.5,
-    title: { es: 'Proveedores y partners | SURARIO', en: 'Providers and Partners | SURARIO' },
+    title: { es: 'Publica tu alojamiento o tour en la Patagonia | SURARIO', en: 'List Your Patagonia Lodge or Tour | SURARIO' },
     description: { es: 'Información para alojamientos, operadores y proveedores locales que quieran aparecer en SURARIO.', en: 'Information for accommodations, operators and local providers who want to be listed on SURARIO.' },
     heading: { es: 'Proveedores y partners', en: 'Providers and partners' },
     intro: { es: 'Si gestionas un alojamiento, una experiencia o una expedición en la Patagonia o la Antártida, aquí encontrarás cómo colaborar con SURARIO.', en: 'If you run accommodation, an experience or an expedition in Patagonia or Antarctica, here is how to work with SURARIO.' },
@@ -214,6 +215,69 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
 ];
 
+export interface DestinationSeoRoute {
+  destinationId: string;
+  slug: Record<Language, string>;
+  title: Record<Language, string>;
+  description: Record<Language, string>;
+  heading: Record<Language, string>;
+  intro: Record<Language, string>;
+  priority: number;
+}
+
+const MONTHS_EN: Record<string, string> = {
+  enero: 'January', febrero: 'February', marzo: 'March', abril: 'April', mayo: 'May', junio: 'June',
+  julio: 'July', agosto: 'August', septiembre: 'September', octubre: 'October', noviembre: 'November', diciembre: 'December',
+};
+
+export function seasonEn(bestSeason: string): string {
+  return bestSeason.replace(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/gi,
+    (m) => MONTHS_EN[m.toLowerCase()] ?? m);
+}
+
+function shortName(name: string): string {
+  return name.split(' & ')[0].trim();
+}
+
+function clip(text: string, max = 155): string {
+  return text.length <= max ? text : `${text.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
+}
+
+export const DESTINATION_ROUTES: DestinationSeoRoute[] = DESTINATIONS.map((dest) => {
+  const short = shortName(dest.nameEn ?? dest.name);
+  const shortEs = shortName(dest.name);
+  return {
+    destinationId: dest.id,
+    slug: { es: `destinos/${dest.id}`, en: `destinations/${dest.id}` },
+    title: {
+      es: `${shortEs}: qué ver, mejor época y cómo llegar | SURARIO`,
+      en: `${short}: What to See, Best Time & How to Get There | SURARIO`,
+    },
+    description: {
+      es: clip(`${dest.tagline}. Mejor época, cómo llegar y cuántos días dedicarle a ${shortEs} (${dest.region}).`),
+      en: clip(`${short} travel guide (${dest.region}, ${dest.country}): what to see, best time to visit, how to get there and how many days you need.`),
+    },
+    heading: {
+      es: `${dest.name}: qué ver y cómo llegar`,
+      en: `${dest.nameEn ?? dest.name}: what to see and how to get there`,
+    },
+    intro: {
+      es: dest.description,
+      en: dest.descriptionEn ?? `${short} is one of the essential stops in ${dest.country === 'Chile' ? 'Chilean' : 'Argentine'} Patagonia (${dest.region}). This guide covers what to see, the best time to visit, how to get there and how many days to allow.`,
+    },
+    priority: dest.isPopular ? 0.85 : 0.7,
+  };
+});
+
+export function destinationRoutePath(destinationId: string, language: Language): string {
+  const route = DESTINATION_ROUTES.find((r) => r.destinationId === destinationId);
+  return route ? `/${language}/${route.slug[language]}` : `/${language}/${language === 'en' ? 'destinations' : 'destinos'}`;
+}
+
+export function destinationSeoFor(destinationId: string): DestinationSeoRoute | undefined {
+  return DESTINATION_ROUTES.find((r) => r.destinationId === destinationId);
+}
+
 export function routePath(page: PageId, language: Language): string {
   if (page === 'admin') return '/admin';
   const route = SEO_ROUTES.find((r) => r.page === page);
@@ -222,7 +286,7 @@ export function routePath(page: PageId, language: Language): string {
   return slug ? `/${language}/${slug}` : `/${language}`;
 }
 
-export function parsePath(pathname: string): { page: PageId; language: Language } | null {
+export function parsePath(pathname: string): { page: PageId; language: Language; destinationId?: string } | null {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/admin') return { page: 'admin', language: 'es' };
   const parts = clean.split('/').filter(Boolean);
@@ -230,6 +294,8 @@ export function parsePath(pathname: string): { page: PageId; language: Language 
   const [lang, ...slugParts] = parts;
   if (lang !== 'es' && lang !== 'en') return null;
   const slug = slugParts.join('/');
+  const destination = DESTINATION_ROUTES.find((r) => r.slug[lang] === slug);
+  if (destination) return { page: 'destinos', language: lang, destinationId: destination.destinationId };
   const route = SEO_ROUTES.find((r) => r.slug[lang] === slug);
   if (!route) return null;
   return { page: route.page, language: lang };

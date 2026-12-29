@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
-import { parsePath, routePath, seoFor } from './seo/routes';
+import { destinationRoutePath, destinationSeoFor, parsePath, routePath, seoFor } from './seo/routes';
 import {
   PageId,
   Destination,
@@ -79,7 +79,9 @@ export default function App() {
   const [cookieConsent, setCookieConsent] = useState<CookieConsentPreferences>(getStoredCookieConsent);
   const [isCookiePreferencesOpen, setIsCookiePreferencesOpen] = useState(false);
 
-  const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
+  const [selectedDestination, setSelectedDestination] = useState<Destination | null>(() =>
+    initialRoute?.destinationId ? DESTINATIONS.find((d) => d.id === initialRoute.destinationId) ?? null : null,
+  );
   const [selectedAccommodation, setSelectedAccommodation] = useState<Accommodation | null>(null);
   const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
@@ -131,6 +133,9 @@ export default function App() {
       if (parsed) {
         setCurrentPage(parsed.page);
         if (parsed.page !== 'admin') setLanguage(parsed.language);
+        setSelectedDestination(
+          parsed.destinationId ? DESTINATIONS.find((d) => d.id === parsed.destinationId) ?? null : null,
+        );
       }
     };
     window.addEventListener('popstate', handleUrlRoute);
@@ -154,19 +159,22 @@ export default function App() {
       return;
     }
 
-    const seo = seoFor(currentPage, language);
+    const destinationSeo = selectedDestination ? destinationSeoFor(selectedDestination.id) : undefined;
+    const seo = destinationSeo ?? seoFor(currentPage, language);
     if (seo) {
       document.title = seo.title[language];
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute('content', seo.description[language]);
     }
-  }, [language, currentPage]);
+  }, [language, currentPage, selectedDestination]);
 
   const handleLanguageChange = (newLang: Language) => {
     if (newLang === language) return;
     setLanguage(newLang);
     if (currentPage !== 'admin') {
-      window.history.pushState(null, '', routePath(currentPage, newLang));
+      window.history.pushState(null, '', selectedDestination
+        ? destinationRoutePath(selectedDestination.id, newLang)
+        : routePath(currentPage, newLang));
     }
     trackEvent('language_changed', { language: newLang, previous_language: language });
   };
@@ -213,6 +221,18 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const openDestination = (dest: Destination) => {
+    setSelectedDestination(dest);
+    const target = destinationRoutePath(dest.id, language);
+    if (window.location.pathname !== target) window.history.pushState(null, '', target);
+  };
+
+  const closeDestination = () => {
+    setSelectedDestination(null);
+    const target = routePath('destinos', language);
+    if (window.location.pathname !== target) window.history.pushState(null, '', target);
+  };
+
   const handleNavigate = (page: PageId) => {
     setCurrentPage(page);
     const target = routePath(page, language);
@@ -234,7 +254,7 @@ export default function App() {
       if (destinationId !== 'todos') {
         const dest = DESTINATIONS.find((d) => d.id === destinationId);
         if (dest) {
-          setSelectedDestination(dest);
+          openDestination(dest);
           return;
         }
       }
@@ -249,7 +269,7 @@ export default function App() {
       if (destinationId !== 'todos') {
         const dest = DESTINATIONS.find((d) => d.id === destinationId);
         if (dest) {
-          setSelectedDestination(dest);
+          openDestination(dest);
           return;
         }
       }
@@ -300,7 +320,7 @@ export default function App() {
         onCurrencyChange={handleCurrencyChange}
         onSelectDestinationById={(id) => {
           const dest = DESTINATIONS.find((d) => d.id === id);
-          if (dest) setSelectedDestination(dest);
+          if (dest) openDestination(dest);
         }}
       />
 
@@ -312,7 +332,7 @@ export default function App() {
             language={language}
             currency={currency}
             onNavigate={handleNavigate}
-            onSelectDestination={setSelectedDestination}
+            onSelectDestination={openDestination}
             onSelectAccommodation={setSelectedAccommodation}
             onSelectActivity={setSelectedActivity}
             onSelectArticle={setSelectedArticle}
@@ -322,7 +342,7 @@ export default function App() {
 
         {currentPage === 'destinos' && (
           <DestinationsView
-            onSelectDestination={setSelectedDestination}
+            onSelectDestination={openDestination}
             initialFilter={searchDestinationId}
             language={language}
           />
@@ -331,7 +351,7 @@ export default function App() {
         {currentPage === 'mapa' && (
           <MapView
             language={language}
-            onSelectDestination={setSelectedDestination}
+            onSelectDestination={openDestination}
             onNavigateToPlanner={() => handleNavigate('itinerarios')}
           />
         )}
@@ -421,7 +441,7 @@ export default function App() {
         accommodations={liveAccommodations}
         activities={liveActivities}
         language={language}
-        onClose={() => setSelectedDestination(null)}
+        onClose={closeDestination}
         onSelectAccommodation={(acc) => {
           setSelectedDestination(null);
           setSelectedAccommodation(acc);
