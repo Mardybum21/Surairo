@@ -223,12 +223,12 @@ function destinationHeadTags(route: DestinationSeoRoute, language: Language): st
       mainEntity: [
         {
           '@type': 'Question',
-          name: language === 'en' ? `What is the best time to visit ${dest.name.split(' & ')[0]}?` : `¿Cuál es la mejor época para visitar ${dest.name.split(' & ')[0]}?`,
-          acceptedAnswer: { '@type': 'Answer', text: language === 'en' ? seasonEn(dest.bestSeason) : dest.bestSeason },
+          name: language === 'en' ? `What is the best time to visit ${(dest.nameEn ?? dest.name).split(' & ')[0]}?` : `¿Cuál es la mejor época para visitar ${dest.name.split(' & ')[0]}?`,
+          acceptedAnswer: { '@type': 'Answer', text: language === 'en' ? (dest.bestSeasonEn ?? seasonEn(dest.bestSeason)) : dest.bestSeason },
         },
         {
           '@type': 'Question',
-          name: language === 'en' ? `How many days do you need in ${dest.name.split(' & ')[0]}?` : `¿Cuántos días dedicarle a ${dest.name.split(' & ')[0]}?`,
+          name: language === 'en' ? `How many days do you need in ${(dest.nameEn ?? dest.name).split(' & ')[0]}?` : `¿Cuántos días dedicarle a ${dest.name.split(' & ')[0]}?`,
           acceptedAnswer: { '@type': 'Answer', text: language === 'en' ? `Allow about ${dest.recommendedDays} day${dest.recommendedDays === 1 ? '' : 's'}.` : `Dedícale unos ${dest.recommendedDays} día${dest.recommendedDays === 1 ? '' : 's'}.` },
         },
       ],
@@ -272,7 +272,7 @@ function destinationStaticBody(route: DestinationSeoRoute, language: Language): 
     + `<img src="${esc(dest.image)}" alt="${esc(dest.name)}" width="1200" height="630" />`
     + `<p>${esc(overview)}</p>`
     + `<section><h2>${labels.what}</h2><ul>${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></section>`
-    + `<section><h2>${labels.season}</h2><p>${esc(language === 'en' ? seasonEn(dest.bestSeason) : dest.bestSeason)}</p>`
+    + `<section><h2>${labels.season}</h2><p>${esc(language === 'en' ? (dest.bestSeasonEn ?? seasonEn(dest.bestSeason)) : dest.bestSeason)}</p>`
     + `<h2>${labels.how}</h2><p>${esc(language === 'en' ? (dest.howToGetThereEn ?? dest.howToGetThere) : dest.howToGetThere)}</p>`
     + `<h2>${labels.days}</h2><p>${dest.recommendedDays}</p>`
     + `<h2>${labels.weather}</h2><p>${esc(language === 'en' ? (dest.weatherEn ?? dest.weather) : dest.weather)}</p></section>`
