@@ -143,7 +143,7 @@ export const AntarcticaView: React.FC<AntarcticaViewProps> = ({ page, language =
           </section>
         )}
 
-        {content.faqs && (
+        {content.faqs && content.updated && (
           <section aria-label={language === 'en' ? 'Useful services' : 'Servicios útiles'} className="rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
             <h2 className="font-serif text-2xl font-bold text-stone-900">
               {language === 'en' ? 'Services we are preparing' : 'Servicios que estamos preparando'}

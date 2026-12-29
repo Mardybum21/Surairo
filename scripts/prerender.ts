@@ -152,7 +152,9 @@ function staticBody(route: SeoRoute, language: Language): string {
     { page: 'antartida-drake-vs-aerocrucero', label: { es: 'Drake o aerocrucero para llegar a la Antártida', en: 'Drake Passage or fly-cruise to Antarctica' } },
     { page: 'antartida-costo-2027', label: { es: 'Cuánto cuesta viajar a la Antártida en 2027', en: 'How much an Antarctica trip costs in 2027' } },
     { page: 'antartida-solo-sin-suplemento', label: { es: 'Antártida en solitario sin suplemento individual', en: 'Solo Antarctica without the single supplement' } },
-    { page: 'antartida-itinerarios', label: { es: 'Patagonia + Antártida en 14, 21 y 28 días', en: 'Patagonia + Antarctica in 14, 21 and 28 days' } },
+    { page: 'antartida-itinerarios', label: { es: 'Patagonia y Antártida en un solo viaje: 14, 21 y 28 días', en: 'Patagonia and Antarctica in one trip: 14, 21 and 28 days' } },
+    { page: 'antartida-equipaje', label: { es: 'Cómo no pasar frío en la Antártida: equipaje y capas', en: 'How to stay warm in Antarctica: packing and layers' } },
+    { page: 'antartida-guia', label: { es: 'Cómo viajar a la Antártida: guía completa', en: 'How to travel to Antarctica: complete guide' } },
   ];
   const startPlanning = route.page === 'guias' || route.page === 'inicio'
     ? `<section><h2>${language === 'en' ? 'Start planning your Patagonia trip' : 'Empieza a planificar tu viaje a la Patagonia'}</h2><ul>${guideLinks.map((item) => `<li><a href="${routePath(item.page, language)}">${esc(item.label[language])}</a></li>`).join('')}</ul></section>`

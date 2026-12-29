@@ -96,8 +96,8 @@ export const ANTARCTICA_PAGES: AntarcticaPageContent[] = [
     kicker: { es: 'Guía completa', en: 'Complete guide' },
     title: { es: 'Cómo viajar a la Antártida: guía completa', en: 'How to travel to Antarctica: the complete guide' },
     intro: {
-      es: 'Cuándo ir, desde dónde salir, cuánto dura, qué se ve y cómo se reserva una expedición antártica, explicado con el mismo rigor geográfico que aplicamos a la Patagonia.',
-      en: 'When to go, where to depart from, how long it takes, what you see and how to book an Antarctic expedition, explained with the same geographical rigour we apply to Patagonia.',
+      es: 'Cómo viajar a la Antártida: en expedición desde Ushuaia cruzando el Drake o en fly-cruise desde Punta Arenas, entre noviembre y marzo. Cuándo ir, cuánto dura, qué se ve y cómo se reserva, paso a paso.',
+      en: 'How to travel to Antarctica: on an expedition from Ushuaia across the Drake or by fly-cruise from Punta Arenas, between November and March. When to go, how long it takes, what you see and how to book, step by step.',
     },
     image: '/images/ushuaia.jpg',
     imageAlt: { es: 'Ushuaia y el canal Beagle, punto de partida hacia la Antártida', en: 'Ushuaia and the Beagle Channel, departure point for Antarctica' },
@@ -137,6 +137,20 @@ export const ANTARCTICA_PAGES: AntarcticaPageContent[] = [
           es: ['Comprueba tamaño del barco y proporción de guías por pasajero', 'Lee las condiciones de cancelación y de cambio de itinerario', 'Contrata seguro con evacuación médica y cobertura de cancelación', 'Verifica pasaporte, visados de tránsito y requisitos médicos del operador'],
           en: ['Check ship size and guide-to-passenger ratio', 'Read cancellation and itinerary-change conditions', 'Take insurance with medical evacuation and cancellation cover', 'Check passport, transit visas and the operator’s medical requirements'],
         },
+      },
+    ],
+    faqs: [
+      {
+        question: { es: '¿Cómo se viaja a la Antártida?', en: 'How do you travel to Antarctica?' },
+        answer: { es: 'En expedición regulada, sin vuelos comerciales ni hoteles: la mayoría sale de Ushuaia y cruza el pasaje de Drake (36–48 horas por trayecto); la alternativa fly-cruise vuela de Punta Arenas a la isla Rey Jorge y embarca en las Shetland del Sur. La temporada va de noviembre a marzo.', en: 'On a regulated expedition, with no commercial flights or hotels: most sail from Ushuaia across the Drake Passage (36–48 hours each way); the fly-cruise alternative flies from Punta Arenas to King George Island and boards in the South Shetlands. The season runs November to March.' },
+      },
+      {
+        question: { es: '¿Cuánto dura un viaje a la Antártida?', en: 'How long does an Antarctica trip take?' },
+        answer: { es: 'Una expedición clásica a la península dura unos 10–12 días desde Ushuaia, u unos 8 días en fly-cruise. Las rutas con el círculo polar piden 12–14 días y las de Georgia del Sur, 18–23 días. Suma días de margen antes y después de embarcar.', en: 'A classic Peninsula expedition takes about 10–12 days from Ushuaia, or about 8 days by fly-cruise. Antarctic Circle routes need 12–14 days and South Georgia routes 18–23 days. Add buffer days before and after embarking.' },
+      },
+      {
+        question: { es: '¿Qué distancia hay de la Patagonia a la Antártida?', en: 'How far is Patagonia from Antarctica?' },
+        answer: { es: 'Ushuaia, en la Patagonia argentina, está a unos 1.000 km de la península Antártica, separados por el pasaje de Drake. Por eso Ushuaia concentra la mayoría de expediciones y el viaje combinado Patagonia + Antártida es tan natural.', en: 'Ushuaia, in Argentine Patagonia, is about 1,000 km from the Antarctic Peninsula, separated by the Drake Passage. That is why Ushuaia hosts most expeditions and why combining Patagonia and Antarctica in one trip is so natural.' },
       },
     ],
   },
@@ -286,10 +300,10 @@ export const ANTARCTICA_PAGES: AntarcticaPageContent[] = [
   {
     page: 'antartida-equipaje',
     kicker: { es: 'Equipaje y preparación', en: 'Packing and preparation' },
-    title: { es: 'Equipaje para la Antártida: capas, seguro y salud', en: 'Antarctica packing: layers, insurance and health' },
+    title: { es: 'Cómo no pasar frío en la Antártida: equipaje y capas', en: 'How to stay warm in Antarctica: packing and layers' },
     intro: {
-      es: 'Qué llevar, qué te presta el operador, cómo vestirse para desembarcar en zodiac y qué preparar en seguro, salud y mareo antes de zarpar.',
-      en: 'What to bring, what the operator lends you, how to dress for Zodiac landings and what to prepare for insurance, health and seasickness before sailing.',
+      es: 'Para no pasar frío en la Antártida manda el sistema de tres capas, no un solo abrigo grueso. Qué llevar, qué te presta el operador, cómo vestirse para desembarcar en zodiac y qué preparar en seguro, salud y mareo antes de zarpar.',
+      en: 'Staying warm in Antarctica is about the three-layer system, not one thick coat. What to bring, what the operator lends you, how to dress for Zodiac landings and what to prepare for insurance, health and seasickness before sailing.',
     },
     image: '/images/lodge_cabin.jpg',
     imageAlt: { es: 'Preparación y descanso antes de una expedición austral', en: 'Preparation and rest before a southern expedition' },
@@ -331,14 +345,28 @@ export const ANTARCTICA_PAGES: AntarcticaPageContent[] = [
         },
       },
     ],
+    faqs: [
+      {
+        question: { es: '¿Cómo no pasar frío en la Antártida?', en: 'How do you stay warm in Antarctica?' },
+        answer: { es: 'Con tres capas: base térmica de merina o sintética (nada de algodón), capa intermedia aislante y exterior impermeable y cortaviento, más gorro, braga de cuello, guantes finos con manoplas y calcetines gruesos de lana. La chaqueta de expedición y las botas altas suelen prestarlas el operador; el pantalón impermeable llévalo tú.', en: 'With three layers: a merino or synthetic thermal base (no cotton), an insulating mid-layer and a waterproof, windproof outer, plus hat, neck gaiter, liner gloves with mittens and thick wool socks. The expedition jacket and tall boots are usually provided by the operator; bring your own waterproof trousers.' },
+      },
+      {
+        question: { es: '¿Qué frío hace en la Antártida en verano?', en: 'How cold is Antarctica in summer?' },
+        answer: { es: 'En la península Antártica, durante la temporada de expediciones (noviembre a marzo), lo habitual es moverse en torno a 0 °C, con viento que hace que se sienta mucho más frío en zodiac y en los desembarcos. Por eso manda el cortaviento impermeable, no solo el abrigo grueso.', en: 'On the Antarctic Peninsula during expedition season (November to March), temperatures usually hover around 0°C, with wind that makes it feel far colder in Zodiacs and on landings. That is why a waterproof windproof layer matters more than a thick coat alone.' },
+      },
+      {
+        question: { es: '¿Qué hay que llevar a una expedición antártica?', en: 'What should you pack for an Antarctica expedition?' },
+        answer: { es: 'Dos conjuntos de capa base, capa intermedia, pantalón impermeable, gorro, manoplas, gafas de sol, crema solar, mochila pequeña impermeable y bolsas secas para la cámara. Confirma antes qué presta el operador —chaqueta y botas a menudo incluidos— para no duplicar peso ni gasto.', en: 'Two base-layer sets, a mid-layer, waterproof trousers, hat, mittens, sunglasses, sunscreen, a small waterproof backpack and dry bags for your camera. Confirm first what the operator provides — jacket and boots are often included — to avoid duplicating weight and cost.' },
+      },
+    ],
   },
   {
     page: 'antartida-itinerarios',
     kicker: { es: 'Itinerarios combinados', en: 'Combined itineraries' },
-    title: { es: 'Patagonia + Antártida en un solo viaje: 14, 21 y 28 días', en: 'Patagonia + Antarctica in one trip: 14, 21 and 28 days' },
+    title: { es: 'Patagonia y Antártida en un solo viaje: 14, 21 y 28 días', en: 'Patagonia and Antarctica in one trip: 14, 21 and 28 days' },
     intro: {
-      es: 'Cómo ordenar glaciares, Torres del Paine, Tierra del Fuego y la expedición antártica según los días que tengas, sin etapas imposibles ni vuelos imposibles.',
-      en: 'How to order glaciers, Torres del Paine, Tierra del Fuego and the Antarctic expedition according to the days you have, without impossible stages or desperate flights.',
+      es: 'Patagonia y Antártida en un solo viaje, con Ushuaia a unos 1.000 km de la península Antártica: cómo ordenar glaciares, Torres del Paine, Tierra del Fuego y la expedición según los días que tengas, sin etapas imposibles.',
+      en: 'Patagonia and Antarctica in one trip, with Ushuaia about 1,000 km from the Antarctic Peninsula: how to order glaciers, Torres del Paine, Tierra del Fuego and the expedition according to the days you have, without impossible stages.',
     },
     image: '/images/torres_del_paine.jpg',
     imageAlt: { es: 'Torres del Paine, etapa patagónica antes o después de la Antártida', en: 'Torres del Paine, Patagonian stage before or after Antarctica' },
@@ -378,6 +406,20 @@ export const ANTARCTICA_PAGES: AntarcticaPageContent[] = [
           es: ['Nunca encadenes un vuelo interno el mismo día del embarque ni un vuelo internacional el mismo día del desembarque. Reserva primero lo que tiene plazas limitadas o fecha fija, expedición y Paine, y construye el resto alrededor. Y deja al menos un día comodín en la Patagonia: el viento austral reordena planes, y un día libre en El Chaltén o Ushuaia rara vez sobra.'],
           en: ['Never chain a domestic flight on embarkation day or an international flight on disembarkation day. Book first what has limited places or fixed dates, the expedition and Paine, and build the rest around them. And leave at least one wildcard day in Patagonia: southern wind rearranges plans, and a free day in El Chaltén or Ushuaia is rarely wasted.'],
         },
+      },
+    ],
+    faqs: [
+      {
+        question: { es: '¿Se puede hacer Patagonia y Antártida en un solo viaje?', en: 'Can you do Patagonia and Antarctica in one trip?' },
+        answer: { es: 'Sí, y es el viaje austral clásico: la temporada antártica (noviembre a marzo) coincide con la patagónica. Con 14 días haces Ushuaia + península; con 21 añades glaciares o Torres del Paine; con 28, la gran travesía o una ruta antártica larga con Georgia del Sur.', en: 'Yes, and it is the classic southern journey: the Antarctic season (November to March) overlaps the Patagonian one. In 14 days you do Ushuaia + Peninsula; in 21 you add glaciers or Torres del Paine; in 28, the great traverse or a long Antarctic route with South Georgia.' },
+      },
+      {
+        question: { es: '¿Qué distancia hay entre la Patagonia y la Antártida?', en: 'What is the distance from Patagonia to Antarctica?' },
+        answer: { es: 'Desde Ushuaia, la ciudad patagónica de embarque, hay unos 1.000 km hasta la península Antártica cruzando el pasaje de Drake: 36–48 horas de navegación por trayecto. En fly-cruise se vuela unas 2 horas de Punta Arenas a la isla Rey Jorge.', en: 'From Ushuaia, the Patagonian embarkation city, it is about 1,000 km to the Antarctic Peninsula across the Drake Passage: 36–48 hours sailing each way. By fly-cruise it is about a 2-hour flight from Punta Arenas to King George Island.' },
+      },
+      {
+        question: { es: '¿Patagonia antes o después de la Antártida?', en: 'Patagonia before or after Antarctica?' },
+        answer: { es: 'Si la expedición es la prioridad, deja la Patagonia flexible después y protege el embarque con días de margen en Ushuaia o Punta Arenas. Si viajas en temporada alta, reserva primero lo de plazas limitadas —expedición y Torres del Paine— y construye el resto alrededor.', en: 'If the expedition is the priority, keep Patagonia flexible afterwards and protect embarkation with buffer days in Ushuaia or Punta Arenas. In high season, book the limited-place pieces first — expedition and Torres del Paine — and build the rest around them.' },
       },
     ],
   },
