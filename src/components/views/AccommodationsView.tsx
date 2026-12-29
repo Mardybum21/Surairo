@@ -4,6 +4,7 @@ import { Accommodation, Language, Currency } from '../../types';
 import { Search, Star, BedDouble, Check, ArrowRight, Info } from 'lucide-react';
 import { SafeImage } from '../SafeImage';
 import { convertPrice } from '../../utils/i18n';
+import { detailRoutePath } from '../../seo/routes';
 
 interface AccommodationsViewProps {
   onSelectAccommodation: (acc: Accommodation) => void;
@@ -70,10 +71,10 @@ export const AccommodationsView: React.FC<AccommodationsViewProps> = ({
         <Info className="w-5 h-5 text-[#2C7A9C] shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p className="font-semibold text-stone-900">
-            Aviso de datos de demostración editorial en SURARIO:
+            {language === 'en' ? 'Editorial demo data notice:' : 'Aviso de datos de demostración editorial en SURARIO:'}
           </p>
           <p className="text-stone-600 leading-relaxed text-xs">
-            Las fichas de este directorio representan modelos y ejemplos reales de la infraestructura patagónica para la primera versión de la plataforma. No reflejan disponibilidad ni precios en tiempo real; para reservas formales se recomienda contactar con las cámaras de turismo locales y prestadores habilitados.
+            {language === 'en' ? 'These listings are editorial examples of the type of stay to look for. They are not bookable offers and do not show real-time availability or prices; indicative rates are estimates. Book through official channels.' : 'Las fichas de este directorio son ejemplos editoriales del tipo de alojamiento a buscar. No son ofertas reservables ni reflejan disponibilidad o precios en tiempo real; las tarifas son estimaciones orientativas. Reserva por canales oficiales.'}
           </p>
         </div>
       </div>
@@ -181,9 +182,10 @@ export const AccommodationsView: React.FC<AccommodationsViewProps> = ({
       {/* Grid of accommodations */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredAccommodations.map((acc) => (
-          <div
+          <a
             key={acc.id}
-            onClick={() => onSelectAccommodation(acc)}
+            href={detailRoutePath('accommodation', acc.id, language)}
+            onClick={(e) => { e.preventDefault(); onSelectAccommodation(acc); }}
             className="group bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer flex flex-col justify-between"
           >
             <div>
@@ -191,12 +193,15 @@ export const AccommodationsView: React.FC<AccommodationsViewProps> = ({
               <div className="relative aspect-16/10 w-full overflow-hidden bg-stone-900">
                 <SafeImage
                   src={acc.image}
-                  alt={`Alojamiento ${acc.name} en ${acc.destinationName}`}
+                  alt={`${language === 'en' ? (acc.nameEn ?? acc.name) : acc.name} — ${acc.destinationName}`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#142B1F]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 text-xs text-white font-medium">
                   {acc.destinationName}
+                </div>
+                <div className="absolute top-3 left-3 bg-amber-400 text-stone-950 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">
+                  {language === 'en' ? 'Editorial demo' : 'Demo editorial'}
                 </div>
                 <div className="absolute top-3 right-3 bg-[#142B1F]/85 backdrop-blur-xs text-[#D4A373] text-xs px-2.5 py-1 rounded font-medium flex items-center gap-1">
                   <Star className="w-3 h-3 fill-current" />
@@ -208,21 +213,21 @@ export const AccommodationsView: React.FC<AccommodationsViewProps> = ({
               <div className="p-6 space-y-4">
                 <div>
                   <div className="flex items-center justify-between text-xs text-stone-500 mb-1">
-                    <span className="font-semibold text-stone-700">{acc.typeLabel}</span>
+                    <span className="font-semibold text-stone-700">{language === 'en' ? (acc.typeLabelEn ?? acc.typeLabel) : acc.typeLabel}</span>
                     <span>{acc.priceRange}</span>
                   </div>
                   <h3 className="text-lg font-serif font-bold text-stone-900 group-hover:text-[#142B1F] transition-colors">
-                    {acc.name}
+                    {language === 'en' ? (acc.nameEn ?? acc.name) : acc.name}
                   </h3>
                   <p className="text-xs text-stone-600 line-clamp-2 mt-1.5 leading-relaxed">
-                    {acc.shortDescription}
+                    {language === 'en' ? (acc.shortDescriptionEn ?? acc.shortDescription) : acc.shortDescription}
                   </p>
                 </div>
 
                 {/* Amenities pills */}
                 <div className="space-y-1.5 pt-2 border-t border-stone-100">
                   <div className="text-[11px] text-stone-600 space-y-1">
-                    {acc.amenities.slice(0, 3).map((amenity, idx) => (
+                    {(language === 'en' ? (acc.amenitiesEn ?? acc.amenities) : acc.amenities).slice(0, 3).map((amenity, idx) => (
                       <div key={idx} className="flex items-center gap-1.5">
                         <Check className="w-3 h-3 text-emerald-600 shrink-0" />
                         <span className="truncate">{amenity}</span>
@@ -240,7 +245,7 @@ export const AccommodationsView: React.FC<AccommodationsViewProps> = ({
                   {language === 'en' ? 'Indicative rate' : 'Tarifa orientativa'}
                 </span>
                 <div className="flex items-baseline gap-1.5 flex-wrap">
-                  <span className="font-semibold text-stone-900">{acc.indicativePrice}</span>
+                  <span className="font-semibold text-stone-900">{language === 'en' ? acc.indicativePrice.replace('/ noche', '/ night').replace('(pensión completa)', '(full board)').replace('/ cama o habitación compartida', '/ bed or shared room') : acc.indicativePrice}</span>
                   {currency !== 'USD' && (
                     <span className="text-[11px] font-semibold text-[#2C7A9C]">
                       (~{convertPrice(acc.priceInLocalCurrency?.amount || (acc.country === 'Argentina' ? 145000 : 120000), acc.country === 'Argentina' ? 'ARS' : 'CLP', currency).text})
@@ -252,7 +257,7 @@ export const AccommodationsView: React.FC<AccommodationsViewProps> = ({
                 {language === 'en' ? 'View Details' : 'Ver Detalles'} <ArrowRight className="w-3.5 h-3.5 text-[#D4A373]" />
               </span>
             </div>
-          </div>
+          </a>
         ))}
       </div>
 

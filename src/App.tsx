@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
-import { destinationRoutePath, destinationSeoFor, parsePath, routePath, seoFor } from './seo/routes';
+import { detailRoutePath, detailSeoFor, destinationRoutePath, destinationSeoFor, parsePath, routePath, seoFor, type DetailKind } from './seo/routes';
 import {
   PageId,
   Destination,
@@ -82,9 +82,15 @@ export default function App() {
   const [selectedDestination, setSelectedDestination] = useState<Destination | null>(() =>
     initialRoute?.destinationId ? DESTINATIONS.find((d) => d.id === initialRoute.destinationId) ?? null : null,
   );
-  const [selectedAccommodation, setSelectedAccommodation] = useState<Accommodation | null>(null);
-  const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
-  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+  const [selectedAccommodation, setSelectedAccommodation] = useState<Accommodation | null>(() =>
+    initialRoute?.detailKind === 'accommodation' ? ACCOMMODATIONS.find((a) => a.id === initialRoute.detailId) ?? null : null,
+  );
+  const [selectedActivity, setSelectedActivity] = useState<Activity | null>(() =>
+    initialRoute?.detailKind === 'activity' ? ACTIVITIES.find((a) => a.id === initialRoute.detailId) ?? null : null,
+  );
+  const [selectedArticle, setSelectedArticle] = useState<Article | null>(() =>
+    initialRoute?.detailKind === 'article' ? ARTICLES.find((a) => a.id === initialRoute.detailId) ?? null : null,
+  );
   const [searchDestinationId, setSearchDestinationId] = useState<string>('todos');
 
   const lastTrackedPageRef = useRef<string | null>(null);
@@ -136,6 +142,9 @@ export default function App() {
         setSelectedDestination(
           parsed.destinationId ? DESTINATIONS.find((d) => d.id === parsed.destinationId) ?? null : null,
         );
+        setSelectedAccommodation(parsed.detailKind === 'accommodation' ? ACCOMMODATIONS.find((a) => a.id === parsed.detailId) ?? null : null);
+        setSelectedActivity(parsed.detailKind === 'activity' ? ACTIVITIES.find((a) => a.id === parsed.detailId) ?? null : null);
+        setSelectedArticle(parsed.detailKind === 'article' ? ARTICLES.find((a) => a.id === parsed.detailId) ?? null : null);
       }
     };
     window.addEventListener('popstate', handleUrlRoute);
@@ -160,21 +169,30 @@ export default function App() {
     }
 
     const destinationSeo = selectedDestination ? destinationSeoFor(selectedDestination.id) : undefined;
-    const seo = destinationSeo ?? seoFor(currentPage, language);
+    const detailSeo = selectedAccommodation ? detailSeoFor('accommodation', selectedAccommodation.id)
+      : selectedActivity ? detailSeoFor('activity', selectedActivity.id)
+      : selectedArticle ? detailSeoFor('article', selectedArticle.id) : undefined;
+    const seo = detailSeo ?? destinationSeo ?? seoFor(currentPage, language);
     if (seo) {
       document.title = seo.title[language];
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute('content', seo.description[language]);
     }
-  }, [language, currentPage, selectedDestination]);
+  }, [language, currentPage, selectedDestination, selectedAccommodation, selectedActivity, selectedArticle]);
 
   const handleLanguageChange = (newLang: Language) => {
     if (newLang === language) return;
     setLanguage(newLang);
     if (currentPage !== 'admin') {
-      window.history.pushState(null, '', selectedDestination
-        ? destinationRoutePath(selectedDestination.id, newLang)
-        : routePath(currentPage, newLang));
+      window.history.pushState(null, '', selectedAccommodation
+        ? detailRoutePath('accommodation', selectedAccommodation.id, newLang)
+        : selectedActivity
+          ? detailRoutePath('activity', selectedActivity.id, newLang)
+          : selectedArticle
+            ? detailRoutePath('article', selectedArticle.id, newLang)
+            : selectedDestination
+              ? destinationRoutePath(selectedDestination.id, newLang)
+              : routePath(currentPage, newLang));
     }
     trackEvent('language_changed', { language: newLang, previous_language: language });
   };
@@ -233,7 +251,28 @@ export default function App() {
     if (window.location.pathname !== target) window.history.pushState(null, '', target);
   };
 
+  const openDetail = (kind: DetailKind, id: string) => {
+    const target = detailRoutePath(kind, id, language);
+    if (window.location.pathname !== target) window.history.pushState(null, '', target);
+  };
+  const openAccommodation = (acc: Accommodation) => { setSelectedAccommodation(acc); openDetail('accommodation', acc.id); };
+  const openActivity = (act: Activity) => { setSelectedActivity(act); openDetail('activity', act.id); };
+  const openArticle = (art: Article) => { setSelectedArticle(art); openDetail('article', art.id); };
+  const closeDetail = (kind: DetailKind) => {
+    if (kind === 'accommodation') setSelectedAccommodation(null);
+    if (kind === 'activity') setSelectedActivity(null);
+    if (kind === 'article') setSelectedArticle(null);
+    const hub: PageId = kind === 'accommodation' ? 'alojamientos' : kind === 'activity' ? 'excursiones' : 'guias';
+    setCurrentPage(hub);
+    const target = routePath(hub, language);
+    if (window.location.pathname !== target) window.history.pushState(null, '', target);
+  };
+
   const handleNavigate = (page: PageId) => {
+    setSelectedDestination(null);
+    setSelectedAccommodation(null);
+    setSelectedActivity(null);
+    setSelectedArticle(null);
     setCurrentPage(page);
     const target = routePath(page, language);
     if (window.location.pathname !== target || window.location.hash) {
@@ -333,9 +372,9 @@ export default function App() {
             currency={currency}
             onNavigate={handleNavigate}
             onSelectDestination={openDestination}
-            onSelectAccommodation={setSelectedAccommodation}
-            onSelectActivity={setSelectedActivity}
-            onSelectArticle={setSelectedArticle}
+            onSelectAccommodation={openAccommodation}
+            onSelectActivity={openActivity}
+            onSelectArticle={openArticle}
             onSearch={handleSearch}
           />
         )}
@@ -358,7 +397,7 @@ export default function App() {
 
         {currentPage === 'alojamientos' && (
           <AccommodationsView
-            onSelectAccommodation={setSelectedAccommodation}
+            onSelectAccommodation={openAccommodation}
             initialDestinationFilter={searchDestinationId}
             language={language}
             currency={currency}
@@ -368,7 +407,7 @@ export default function App() {
 
         {currentPage === 'excursiones' && (
           <ActivitiesView
-            onSelectActivity={setSelectedActivity}
+            onSelectActivity={openActivity}
             initialDestinationFilter={searchDestinationId}
             language={language}
             currency={currency}
@@ -381,7 +420,7 @@ export default function App() {
         )}
 
         {currentPage === 'guias' && (
-          <ArticlesView language={language} onSelectArticle={setSelectedArticle} onNavigate={handleNavigate} />
+          <ArticlesView language={language} onSelectArticle={openArticle} onNavigate={handleNavigate} />
         )}
 
         {currentPage.startsWith('antartida') && (
@@ -444,11 +483,11 @@ export default function App() {
         onClose={closeDestination}
         onSelectAccommodation={(acc) => {
           setSelectedDestination(null);
-          setSelectedAccommodation(acc);
+          openAccommodation(acc);
         }}
         onSelectActivity={(act) => {
           setSelectedDestination(null);
-          setSelectedActivity(act);
+          openActivity(act);
         }}
         onNavigate={handleNavigate}
       />
@@ -457,20 +496,20 @@ export default function App() {
         accommodation={selectedAccommodation}
         language={language}
         currency={currency}
-        onClose={() => setSelectedAccommodation(null)}
+        onClose={() => closeDetail('accommodation')}
       />
 
       <ActivityModal
         activity={selectedActivity}
         language={language}
         currency={currency}
-        onClose={() => setSelectedActivity(null)}
+        onClose={() => closeDetail('activity')}
       />
 
       <ArticleModal
         article={selectedArticle}
         language={language}
-        onClose={() => setSelectedArticle(null)}
+        onClose={() => closeDetail('article')}
       />
       </Suspense>
 

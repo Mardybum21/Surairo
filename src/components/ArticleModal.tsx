@@ -41,7 +41,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
         <div className="relative h-64 sm:h-80 w-full bg-stone-900 overflow-hidden">
           <SafeImage
             src={article.image}
-            alt={article.title}
+            alt={language === 'en' ? (article.titleEn ?? article.title) : article.title}
             className="w-full h-full object-cover"
             priority
           />
@@ -49,13 +49,13 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
           
           <div className="absolute bottom-5 left-6 right-6 text-white space-y-2">
             <span className="text-xs uppercase font-semibold tracking-widest text-amber-300">
-              {article.category}
+              {language === 'en' ? (article.categoryEn ?? article.category) : article.category}
             </span>
             <h2
               id="modal-art-title"
               className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight"
             >
-              {article.title}
+              {language === 'en' ? (article.titleEn ?? article.title) : article.title}
             </h2>
             <div className="flex flex-wrap items-center gap-3 text-xs text-stone-300">
               <span className="flex items-center gap-1">
@@ -65,7 +65,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               <span aria-hidden="true">·</span>
               <span className="flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5 text-amber-300" />
-                <span>{article.readTime}</span>
+                <span>{language === 'en' ? (article.readTimeEn ?? article.readTime) : article.readTime}</span>
               </span>
               <span aria-hidden="true">·</span>
               <span className="flex items-center gap-1">
@@ -84,12 +84,12 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
         <div className="p-6 sm:p-10 space-y-6 max-h-[calc(85vh-18rem)] overflow-y-auto">
           {/* Deck / Excerpt */}
           <p className="text-base sm:text-lg font-serif italic text-stone-700 leading-relaxed border-l-2 border-amber-600 pl-4 py-1">
-            {article.excerpt}
+            {language === 'en' ? (article.excerptEn ?? article.excerpt) : article.excerpt}
           </p>
 
           {/* Article paragraphs */}
           <div className="space-y-4 text-stone-800 text-sm sm:text-base leading-relaxed">
-            {article.content.map((paragraph, idx) => (
+            {(language === 'en' ? (article.contentEn ?? article.content) : article.content).map((paragraph, idx) => (
               <p
                 key={idx}
                 className={
@@ -110,7 +110,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               <span>{language === 'en' ? 'Key Takeaways & Author Recommendations' : 'Puntos Clave y Recomendaciones del Autor'}</span>
             </h3>
             <ul className="space-y-2">
-              {article.keyTips.map((tip, idx) => (
+              {(language === 'en' ? (article.keyTipsEn ?? article.keyTips) : article.keyTips).map((tip, idx) => (
                 <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-stone-800">
                   <span className="text-amber-800 font-bold mt-0.5">·</span>
                   <span>{tip}</span>
@@ -126,7 +126,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
             </div>
             <div>
               <h4 className="text-sm font-semibold text-stone-900">{article.author}</h4>
-              <p className="text-xs text-stone-500">{article.authorRole}</p>
+              <p className="text-xs text-stone-500">{language === 'en' ? (article.authorRoleEn ?? article.authorRole) : article.authorRole}</p>
             </div>
           </div>
 

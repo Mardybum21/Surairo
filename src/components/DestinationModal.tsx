@@ -135,7 +135,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
             <div className="flex flex-wrap items-center gap-2 text-xs tracking-widest uppercase font-semibold text-amber-300">
               <span>{destination.country}</span>
               <span aria-hidden="true">·</span>
-              <span>{destination.region}</span>
+              <span>{language === 'en' ? (destination.regionEn ?? destination.region) : destination.region}</span>
               <span aria-hidden="true">·</span>
               <span>{destination.altitude}</span>
               {destination.isRemote && (
@@ -161,7 +161,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
           </div>
 
           <div className="absolute top-4 left-4 z-10 text-[11px] text-stone-200 bg-black/50 px-3 py-1 rounded-full backdrop-blur-xs">
-            Foto: {destination.photoCredit}
+            {language === 'en' ? 'Photo:' : 'Foto:'} {destination.photoCredit}
           </div>
         </div>
 
@@ -171,7 +171,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
           <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h3 className="text-xs uppercase font-semibold tracking-widest text-stone-500">
-                {t.overviewTab} & Contexto Geográfico
+                {t.overviewTab}{language === 'en' ? ' & geographical context' : ' y contexto geográfico'}
               </h3>
               
               {/* Verification status badge */}
@@ -294,7 +294,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
               </div>
             ) : (
               <div className="text-xs text-stone-400">
-                {destination.weather}
+                {language === 'en' ? (destination.weatherEn ?? destination.weather) : destination.weather}
               </div>
             )}
           </div>
@@ -307,7 +307,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                 <span>{t.bestSeason}</span>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
-                {destination.bestSeason}
+                {language === 'en' ? (destination.bestSeasonEn ?? destination.bestSeason) : destination.bestSeason}
               </p>
             </div>
             <div className="space-y-1">
@@ -325,7 +325,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                 <span>{t.physicalDemand}</span>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
-                {destination.physicalDemand}
+                {language === 'en' ? ({ Baja:'Easy', Moderada:'Moderate', Exigente:'Demanding', 'Muy Exigente':'Very demanding', Alta:'High' } as Record<string,string>)[destination.physicalDemand] ?? destination.physicalDemand : destination.physicalDemand}
               </p>
             </div>
             <div className="space-y-1">
@@ -334,7 +334,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                 <span>{t.technicalDemand}</span>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
-                {destination.technicalDemand || 'Baja / Senderismo básico'}
+                {language === 'en' ? ({ Baja:'Easy', Moderada:'Moderate', Exigente:'Demanding', 'Técnica / Andinismo':'Technical / mountaineering' } as Record<string,string>)[destination.technicalDemand ?? ''] ?? 'Easy / basic hiking' : (destination.technicalDemand || 'Baja / Senderismo básico')}
               </p>
             </div>
           </div>

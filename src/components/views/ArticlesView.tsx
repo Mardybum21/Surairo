@@ -3,7 +3,7 @@ import { ARTICLES } from '../../data/patagoniaData';
 import { Article, Language, PageId } from '../../types';
 import { BookOpen, Clock, Calendar, ArrowRight, User, CheckCircle2 } from 'lucide-react';
 import { SafeImage } from '../SafeImage';
-import { routePath } from '../../seo/routes';
+import { detailRoutePath, routePath } from '../../seo/routes';
 
 interface ArticlesViewProps {
   onSelectArticle: (article: Article) => void;
@@ -120,14 +120,15 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
 
       {/* Featured Lead Article */}
       {ARTICLES.length > 0 && (
-        <div
-          onClick={() => onSelectArticle(ARTICLES[0])}
+        <a
+          href={detailRoutePath('article', ARTICLES[0].id, language)}
+          onClick={(e) => { e.preventDefault(); onSelectArticle(ARTICLES[0]); }}
           className="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition-all cursor-pointer grid grid-cols-1 lg:grid-cols-12 group"
         >
           <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-auto overflow-hidden bg-stone-900">
             <SafeImage
               src={ARTICLES[0].image}
-              alt={ARTICLES[0].title}
+              alt={language === 'en' ? (ARTICLES[0].titleEn ?? ARTICLES[0].title) : ARTICLES[0].title}
               className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
               priority
             />
@@ -143,17 +144,17 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
           <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-xs text-stone-500">
-                <span className="font-semibold text-[#142B1F]">{ARTICLES[0].category}</span>
+                <span className="font-semibold text-[#142B1F]">{language === 'en' ? (ARTICLES[0].categoryEn ?? ARTICLES[0].category) : ARTICLES[0].category}</span>
                 <span aria-hidden="true">·</span>
-                <span>{ARTICLES[0].readTime}</span>
+                <span>{language === 'en' ? (ARTICLES[0].readTimeEn ?? ARTICLES[0].readTime) : ARTICLES[0].readTime}</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 group-hover:text-[#142B1F] transition-colors leading-tight">
-                {ARTICLES[0].title}
+                {language === 'en' ? (ARTICLES[0].titleEn ?? ARTICLES[0].title) : ARTICLES[0].title}
               </h2>
 
               <p className="text-stone-600 text-xs sm:text-sm leading-relaxed font-serif">
-                {ARTICLES[0].excerpt}
+                {language === 'en' ? (ARTICLES[0].excerptEn ?? ARTICLES[0].excerpt) : ARTICLES[0].excerpt}
               </p>
             </div>
 
@@ -164,7 +165,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
                 </div>
                 <div>
                   <span className="font-semibold text-stone-900 block">{ARTICLES[0].author}</span>
-                  <span className="text-stone-500 text-[11px]">{ARTICLES[0].authorRole}</span>
+                  <span className="text-stone-500 text-[11px]">{language === 'en' ? (ARTICLES[0].authorRoleEn ?? ARTICLES[0].authorRole) : ARTICLES[0].authorRole}</span>
                 </div>
               </div>
               <span className="font-semibold text-[#142B1F] group-hover:translate-x-1 transition-transform flex items-center gap-1">
@@ -172,44 +173,45 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
               </span>
             </div>
           </div>
-        </div>
+        </a>
       )}
 
       {/* Secondary Articles Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
         {ARTICLES.slice(1).map((article) => (
-          <div
+          <a
             key={article.id}
-            onClick={() => onSelectArticle(article)}
+            href={detailRoutePath('article', article.id, language)}
+            onClick={(e) => { e.preventDefault(); onSelectArticle(article); }}
             className="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
           >
             <div>
               <div className="relative aspect-16/10 w-full overflow-hidden bg-stone-900">
                 <SafeImage
                   src={article.image}
-                  alt={article.title}
+                  alt={language === 'en' ? (article.titleEn ?? article.title) : article.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#142B1F]/70 via-transparent to-transparent" />
                 <div className="absolute top-3 left-3 bg-[#142B1F]/80 text-[#D4A373] text-xs px-2.5 py-1 rounded font-medium">
-                  {article.category}
+                  {language === 'en' ? (article.categoryEn ?? article.category) : article.category}
                 </div>
               </div>
 
               <div className="p-6 space-y-3">
                 <div className="flex items-center gap-2 text-xs text-stone-500">
                   <Clock className="w-3.5 h-3.5 text-stone-400" />
-                  <span>{article.readTime}</span>
+                  <span>{language === 'en' ? (article.readTimeEn ?? article.readTime) : article.readTime}</span>
                   <span aria-hidden="true">·</span>
                   <span>{article.date}</span>
                 </div>
 
                 <h3 className="text-xl font-serif font-bold text-stone-900 group-hover:text-[#142B1F] transition-colors">
-                  {article.title}
+                  {language === 'en' ? (article.titleEn ?? article.title) : article.title}
                 </h3>
 
                 <p className="text-xs text-stone-600 line-clamp-3 leading-relaxed font-serif">
-                  {article.excerpt}
+                  {language === 'en' ? (article.excerptEn ?? article.excerpt) : article.excerpt}
                 </p>
               </div>
             </div>
@@ -220,7 +222,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
                 {language === 'en' ? 'Read article' : 'Leer artículo'} <ArrowRight className="w-3.5 h-3.5 text-[#D4A373]" />
               </span>
             </div>
-          </div>
+          </a>
         ))}
       </div>
 

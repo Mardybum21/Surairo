@@ -115,14 +115,14 @@ export const Header: React.FC<HeaderProps> = ({
   // Structured Curated Destinos by Zone
   const chileDestinos = [
     { id: 'puerto-varas', name: 'Puerto Varas & Llanquihue', sub: language === 'en' ? 'Volcanoes, lakes & heritage' : 'Volcanes, lagos y tradición' },
-    { id: 'castro-chiloe', name: 'Chiloé & Archipiélago', sub: language === 'en' ? 'Palafitos, wooden churches & myths' : 'Palafitos, iglesias y mitos' },
-    { id: 'carretera-austral', name: 'Carretera Austral & Aysén', sub: language === 'en' ? 'Route 7, Queulat & Marble caves' : 'Ruta 7, Queulat y Mármol' },
+    { id: 'chiloe-archipielago', name: 'Chiloé & Archipiélago', sub: language === 'en' ? 'Palafitos, wooden churches & myths' : 'Palafitos, iglesias y mitos' },
+    { id: 'parque-queulat', name: 'Carretera Austral & Aysén', sub: language === 'en' ? 'Route 7, Queulat & Marble caves' : 'Ruta 7, Queulat y Mármol' },
     { id: 'torres-del-paine', name: 'Torres del Paine & Natales', sub: language === 'en' ? 'Paine Massif & glacial fjords' : 'Macizo Paine y fiordos' },
   ];
 
   const argentinaDestinos = [
     { id: 'bariloche', name: 'Bariloche & Nahuel Huapi', sub: language === 'en' ? 'Andean lakes & alpine peaks' : 'Lagos andinos y montaña' },
-    { id: 'san-martin-andes', name: 'San Martín & Ruta 7 Lagos', sub: language === 'en' ? 'Forests & glacial beaches' : 'Bosques y playas lacustres' },
+    { id: 'san-martin-de-los-andes', name: 'San Martín & Ruta 7 Lagos', sub: language === 'en' ? 'Forests & glacial beaches' : 'Bosques y playas lacustres' },
     { id: 'el-calafate', name: 'El Calafate & Glaciares', sub: language === 'en' ? 'Perito Moreno & steppe' : 'Perito Moreno y estepa' },
     { id: 'el-chalten', name: 'El Chaltén (Fitz Roy)', sub: language === 'en' ? 'National trekking capital' : 'Capital nacional del trekking' },
     { id: 'ushuaia', name: 'Ushuaia & Fin del Mundo', sub: language === 'en' ? 'Beagle Channel & Tierra del Fuego' : 'Canal Beagle y Tierra del Fuego' },

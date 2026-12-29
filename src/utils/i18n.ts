@@ -83,7 +83,7 @@ export const TRANSLATIONS = {
     heroKicker: 'SURARIO · Patagonia + Antártida',
     heroTitle: 'Del fin del continente al continente blanco',
     heroSubtitle:
-      'Recorre la Patagonia argentina y chilena y cruza desde Ushuaia a la Antártida: destinos, expediciones e itinerarios combinados con rigor geográfico.',
+      'Guía independiente para planificar tu viaje: elige itinerario según tus días, descubre qué ver en cada destino y decide tu expedición a la Antártida sin venderte el barco.',
     exploreDestinationsBtn: 'Explorar destinos',
     planTripBtn: 'Planificar mi viaje',
     viewOnMapBtn: 'Ver en el mapa',
@@ -101,7 +101,7 @@ export const TRANSLATIONS = {
     allDestinations: 'Todos los destinos',
     trustPointPhotos: 'Fotografías documentales verificadas',
     trustPointRegions: '4 Regiones biogeográficas',
-    trustPointIndependent: 'Acceso libre e independiente',
+    trustPointIndependent: 'Guía independiente · sin reservas directas',
 
     // Regional Section
     geoNorthToSouth: 'Geografía de Norte a Sur',
@@ -333,7 +333,7 @@ export const TRANSLATIONS = {
     heroKicker: 'SURARIO · Patagonia + Antarctica',
     heroTitle: 'From the end of the continent to the white continent',
     heroSubtitle:
-      'Travel Argentine and Chilean Patagonia and cross from Ushuaia to Antarctica: destinations, expeditions and combined itineraries with geographical precision.',
+      'An independent guide to plan your trip: choose an itinerary by trip length, discover what to see in each destination and decide your Antarctica expedition — without selling you the ship.',
     exploreDestinationsBtn: 'Explore destinations',
     planTripBtn: 'Plan my trip',
     viewOnMapBtn: 'View on map',
@@ -351,7 +351,7 @@ export const TRANSLATIONS = {
     allDestinations: 'All destinations',
     trustPointPhotos: 'Verified documentary photography',
     trustPointRegions: '4 Biogeographical regions',
-    trustPointIndependent: 'Free and independent access',
+    trustPointIndependent: 'Independent guide · no direct bookings',
 
     // Regional Section
     geoNorthToSouth: 'Geography from North to South',
