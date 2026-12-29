@@ -361,7 +361,7 @@ export default function App() {
         )}
 
         {currentPage === 'guias' && (
-          <ArticlesView language={language} onSelectArticle={setSelectedArticle} />
+          <ArticlesView language={language} onSelectArticle={setSelectedArticle} onNavigate={handleNavigate} />
         )}
 
         {currentPage.startsWith('antartida') && (
