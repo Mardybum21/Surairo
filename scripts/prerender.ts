@@ -378,7 +378,7 @@ function detailHeadTags(route: DetailSeoRoute, language: Language): string {
     faqs.push({
       q: language === 'en' ? `How long does it take and when is the best season?` : `¿Cuánto dura y cuál es la mejor época?`,
       a: language === 'en'
-        ? `Duration: ${act.durationEn ?? act.duration}. Best season: ${act.bestSeasonEn ?? act.bestSeason}. Difficulty: ${act.difficulty}.`
+        ? `Duration: ${act.durationEn ?? act.duration}. Best season: ${act.bestSeasonEn ?? act.bestSeason}. Difficulty: ${({ Baja:'Easy', Moderada:'Moderate', Exigente:'Demanding', 'Muy Exigente':'Very demanding' } as Record<string,string>)[act.difficulty] ?? act.difficulty}.`
         : `Duración: ${act.duration}. Mejor época: ${act.bestSeason}. Dificultad: ${act.difficulty}.`,
     });
     faqs.push({
@@ -440,7 +440,7 @@ function detailStaticBody(route: DetailSeoRoute, language: Language): string {
     const included = language === 'en' ? (act.includedEn ?? act.included) : act.included;
     const bring = language === 'en' ? (act.whatToBringEn ?? act.whatToBring) : act.whatToBring;
     facts = `<section><h2>${language === 'en' ? 'Practical details' : 'Datos prácticos'}</h2>`
-      + `<p>${language === 'en' ? 'Duration' : 'Duración'}: ${esc(language === 'en' ? (act.durationEn ?? act.duration) : act.duration)} · ${language === 'en' ? 'Difficulty' : 'Dificultad'}: ${esc(act.difficulty)} · ${language === 'en' ? 'Best season' : 'Mejor época'}: ${esc(language === 'en' ? (act.bestSeasonEn ?? act.bestSeason) : act.bestSeason)} · ${language === 'en' ? 'Indicative price (estimate)' : 'Precio orientativo (estimación)'}: ${esc(language === 'en' ? (act.indicativePriceEn ?? act.indicativePrice) : act.indicativePrice)}</p>`
+      + `<p>${language === 'en' ? 'Duration' : 'Duración'}: ${esc(language === 'en' ? (act.durationEn ?? act.duration) : act.duration)} · ${language === 'en' ? 'Difficulty' : 'Dificultad'}: ${esc(language === 'en' ? (({ Baja:'Easy', Moderada:'Moderate', Exigente:'Demanding', 'Muy Exigente':'Very demanding' } as Record<string,string>)[act.difficulty] ?? act.difficulty) : act.difficulty)} · ${language === 'en' ? 'Best season' : 'Mejor época'}: ${esc(language === 'en' ? (act.bestSeasonEn ?? act.bestSeason) : act.bestSeason)} · ${language === 'en' ? 'Indicative price (estimate)' : 'Precio orientativo (estimación)'}: ${esc(language === 'en' ? (act.indicativePriceEn ?? act.indicativePrice) : act.indicativePrice)}</p>`
       + `<h2>${language === 'en' ? 'What is included' : 'Qué incluye'}</h2><ul>${included.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`
       + `<h2>${language === 'en' ? 'What to bring' : 'Qué llevar'}</h2><ul>${bring.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></section>`;
   }
