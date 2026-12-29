@@ -18,10 +18,10 @@ export interface SeoRoute {
 export const SEO_ROUTES: SeoRoute[] = [
   {
     page: 'inicio', slug: { es: '', en: '' }, priority: 1,
-    title: { es: 'SURARIO – Guía de viajes por la Patagonia y la Antártida', en: 'SURARIO – Patagonia & Antarctica Travel Guide' },
-    description: { es: 'Descubre la Patagonia argentina y chilena y la Antártida: destinos, expediciones desde Ushuaia, alojamientos, rutas e itinerarios combinados al extremo sur.', en: 'Discover Argentine and Chilean Patagonia and Antarctica: destinations, expeditions from Ushuaia, stays, routes and combined far-south itineraries.' },
-    heading: { es: 'Patagonia + Antártida, mejor descubiertas', en: 'Patagonia + Antarctica, better discovered' },
-    intro: { es: 'Guía editorial independiente para recorrer la Patagonia argentina y chilena, Tierra del Fuego y la Antártida: qué ver, dónde dormir, qué expedición elegir y cómo enlazar cada ruta.', en: 'An independent editorial guide to Argentine and Chilean Patagonia, Tierra del Fuego and Antarctica: what to see, where to stay, which expedition to choose and how to connect each route.' },
+    title: { es: 'Guía de viaje de la Patagonia y la Antártida: itinerarios | SURARIO', en: 'Patagonia Travel Guide & Antarctica Itineraries | SURARIO' },
+    description: { es: 'Guía independiente de la Patagonia y la Antártida: itinerarios de 7, 14 y 21 días, mejor época, presupuesto, glaciares, Ushuaia y expediciones antárticas.', en: 'Independent Patagonia travel guide: 7, 14 and 21-day itineraries, best time to visit, trip costs, glaciers, Ushuaia and Antarctica expeditions.' },
+    heading: { es: 'Guía de viaje de la Patagonia y la Antártida', en: 'Patagonia and Antarctica travel guide' },
+    intro: { es: 'Guía editorial independiente para recorrer la Patagonia argentina y chilena, Tierra del Fuego y la Antártida: itinerarios según tus días, qué ver, dónde dormir, qué expedición elegir y cómo enlazar cada ruta sin etapas imposibles.', en: 'An independent Patagonia travel guide to Argentine and Chilean Patagonia, Tierra del Fuego and Antarctica: itineraries by trip length, what to see, where to stay, which expedition to choose and how to connect each route.' },
   },
   {
     page: 'destinos', slug: { es: 'destinos', en: 'destinations' }, priority: 0.9,
@@ -54,16 +54,16 @@ export const SEO_ROUTES: SeoRoute[] = [
   {
     page: 'itinerarios', slug: { es: 'itinerarios', en: 'itineraries' }, priority: 0.9,
     title: { es: 'Itinerarios por la Patagonia: rutas de 7, 14 y 21 días | SURARIO', en: 'Patagonia Itineraries: 7, 14 and 21-Day Routes | SURARIO' },
-    description: { es: 'Rutas e itinerarios realistas por la Patagonia argentina y chilena según los días que tengas: distancias, etapas y consejos.', en: 'Realistic routes and itineraries through Argentine and Chilean Patagonia based on how many days you have: distances, stages and tips.' },
+    description: { es: 'Itinerarios por la Patagonia de 7, 14 y 21 días: El Calafate, El Chaltén, Torres del Paine y Ushuaia con distancias, etapas y orden lógico de ruta.', en: 'Patagonia itineraries for 7, 14 and 21 days: El Calafate, El Chaltén, Torres del Paine and Ushuaia with distances, stages and a logical route order.' },
     heading: { es: 'Itinerarios por la Patagonia', en: 'Patagonia itineraries' },
     intro: { es: 'Rutas pensadas con distancias y tiempos reales para enlazar la Patagonia argentina y chilena sin prisas ni etapas imposibles.', en: 'Routes built around real distances and timings to connect Argentine and Chilean Patagonia without impossible stages.' },
   },
   {
-    page: 'guias', slug: { es: 'guias', en: 'guides' }, priority: 0.8,
-    title: { es: 'Guías de viaje de la Patagonia | SURARIO', en: 'Patagonia Travel Guides | SURARIO' },
-    description: { es: 'Artículos y guías prácticas para preparar tu viaje a la Patagonia: mejor época, equipaje, transporte y presupuesto.', en: 'Practical articles and guides to prepare your Patagonia trip: best season, packing, transport and budget.' },
-    heading: { es: 'Guías de viaje', en: 'Travel guides' },
-    intro: { es: 'Consejos prácticos y artículos editoriales para preparar el viaje: época, clima, transporte, presupuesto y errores a evitar.', en: 'Practical advice and editorial articles to prepare your trip: season, weather, transport, budget and mistakes to avoid.' },
+    page: 'guias', slug: { es: 'guias', en: 'guides' }, priority: 0.95,
+    title: { es: 'Guía de viaje de la Patagonia: itinerarios, costos y mejor época | SURARIO', en: 'Patagonia Travel Guide: Itineraries, Costs & Best Time | SURARIO' },
+    description: { es: 'Prepara tu viaje a la Patagonia con guías verificadas: itinerarios de 7, 14 y 21 días, cuánto cuesta, mejor época mes a mes y qué ver en Ushuaia en 2 días.', en: 'Plan your Patagonia trip with checked guides: 7, 14 and 21-day itineraries, how much it costs, the best time month by month and Ushuaia in 2 days.' },
+    heading: { es: 'Guía de viaje de la Patagonia', en: 'Patagonia travel guide' },
+    intro: { es: 'Todo para preparar tu viaje a la Patagonia argentina y chilena en un solo lugar: itinerarios según los días que tengas, presupuesto orientativo, mejor época para cada plan y guías de Ushuaia, glaciares y Torres del Paine, con la Antártida a un paso.', en: 'Everything to plan a trip to Argentine and Chilean Patagonia in one place: itineraries by trip length, indicative budgets, the best time for each plan, and guides to Ushuaia, glaciers and Torres del Paine, with Antarctica one step beyond.' },
   },
   {
     page: 'antartida', slug: { es: 'antartida', en: 'antarctica' }, priority: 0.95,

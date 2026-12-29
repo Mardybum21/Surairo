@@ -144,7 +144,20 @@ function staticBody(route: SeoRoute, language: Language): string {
       : '';
     article = `${updated}<p>${esc(antarctica.intro[language])}</p>${sections}${table}${faqs}${sources}${related}`;
   }
-  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p>${article}<img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
+  const guideLinks: { page: Parameters<typeof routePath>[0]; label: Record<Language, string> }[] = [
+    { page: 'itinerarios', label: { es: 'Itinerarios por la Patagonia de 7, 14 y 21 días', en: 'Patagonia itineraries for 7, 14 and 21 days' } },
+    { page: 'guia-costo-patagonia', label: { es: 'Cuánto cuesta viajar a la Patagonia', en: 'How much a Patagonia trip costs' } },
+    { page: 'guia-mejor-epoca-patagonia', label: { es: 'Mejor época para viajar a la Patagonia, mes a mes', en: 'Best time to visit Patagonia, month by month' } },
+    { page: 'guia-ushuaia-2-dias', label: { es: 'Qué ver en Ushuaia en 2 días', en: 'What to see in Ushuaia in 2 days' } },
+    { page: 'antartida-drake-vs-aerocrucero', label: { es: 'Drake o aerocrucero para llegar a la Antártida', en: 'Drake Passage or fly-cruise to Antarctica' } },
+    { page: 'antartida-costo-2027', label: { es: 'Cuánto cuesta viajar a la Antártida en 2027', en: 'How much an Antarctica trip costs in 2027' } },
+    { page: 'antartida-solo-sin-suplemento', label: { es: 'Antártida en solitario sin suplemento individual', en: 'Solo Antarctica without the single supplement' } },
+    { page: 'antartida-itinerarios', label: { es: 'Patagonia + Antártida en 14, 21 y 28 días', en: 'Patagonia + Antarctica in 14, 21 and 28 days' } },
+  ];
+  const startPlanning = route.page === 'guias' || route.page === 'inicio'
+    ? `<section><h2>${language === 'en' ? 'Start planning your Patagonia trip' : 'Empieza a planificar tu viaje a la Patagonia'}</h2><ul>${guideLinks.map((item) => `<li><a href="${routePath(item.page, language)}">${esc(item.label[language])}</a></li>`).join('')}</ul></section>`
+    : '';
+  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p>${startPlanning}${article}<img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
 }
 
 function render(template: string, route: SeoRoute, language: Language): string {

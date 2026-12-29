@@ -1,16 +1,62 @@
 import React from 'react';
 import { ARTICLES } from '../../data/patagoniaData';
-import { Article, Language } from '../../types';
+import { Article, Language, PageId } from '../../types';
 import { BookOpen, Clock, Calendar, ArrowRight, User, CheckCircle2 } from 'lucide-react';
 import { SafeImage } from '../SafeImage';
+import { routePath } from '../../seo/routes';
 
 interface ArticlesViewProps {
   onSelectArticle: (article: Article) => void;
+  onNavigate?: (page: PageId) => void;
   language?: Language;
 }
 
+const GUIDE_LINKS: { page: PageId; title: Record<Language, string>; text: Record<Language, string> }[] = [
+  {
+    page: 'itinerarios',
+    title: { es: 'Itinerarios por la Patagonia de 7, 14 y 21 días', en: 'Patagonia itineraries for 7, 14 and 21 days' },
+    text: { es: 'Rutas con distancias y etapas reales entre El Calafate, El Chaltén, Torres del Paine y Ushuaia.', en: 'Routes with real distances and stages across El Calafate, El Chaltén, Torres del Paine and Ushuaia.' },
+  },
+  {
+    page: 'guia-costo-patagonia',
+    title: { es: 'Cuánto cuesta viajar a la Patagonia', en: 'How much a Patagonia trip costs' },
+    text: { es: 'Presupuesto orientativo por día y ejemplos de 7 y 14 días para planificar sin sorpresas.', en: 'Indicative daily budgets and 7 and 14-day examples to plan without surprises.' },
+  },
+  {
+    page: 'guia-mejor-epoca-patagonia',
+    title: { es: 'Mejor época para viajar a la Patagonia, mes a mes', en: 'Best time to visit Patagonia, month by month' },
+    text: { es: 'Trekking, ballenas, pingüinos, otoño y nieve: cuándo ir según tu plan.', en: 'Trekking, whales, penguins, autumn colours and snow: when to go by plan.' },
+  },
+  {
+    page: 'guia-ushuaia-2-dias',
+    title: { es: 'Qué ver en Ushuaia en 2 días', en: 'What to see in Ushuaia in 2 days' },
+    text: { es: 'Parque Nacional Tierra del Fuego y canal Beagle, el plan clásico del fin del mundo.', en: 'Tierra del Fuego National Park and the Beagle Channel, the classic end-of-the-world plan.' },
+  },
+  {
+    page: 'antartida-drake-vs-aerocrucero',
+    title: { es: 'Drake o aerocrucero para llegar a la Antártida', en: 'Drake Passage or fly-cruise to Antarctica' },
+    text: { es: 'Mareo, tiempo, riesgo meteorológico y costo: cómo decidir tu expedición.', en: 'Seasickness, time, weather risk and cost: how to decide your expedition.' },
+  },
+  {
+    page: 'antartida-costo-2027',
+    title: { es: 'Cuánto cuesta viajar a la Antártida en 2027', en: 'How much an Antarctica trip costs in 2027' },
+    text: { es: 'Rangos orientativos por tipo de expedición y los gastos que no salen en la portada.', en: 'Indicative ranges by expedition type and the costs that never make the headline.' },
+  },
+  {
+    page: 'antartida-solo-sin-suplemento',
+    title: { es: 'Antártida en solitario sin suplemento individual', en: 'Solo Antarctica without the single supplement' },
+    text: { es: 'Compartir cabina y cupos individuales: cómo evitar el suplemento single.', en: 'Cabin sharing and solo quotas: how to avoid the single supplement.' },
+  },
+  {
+    page: 'antartida-itinerarios',
+    title: { es: 'Patagonia + Antártida en 14, 21 y 28 días', en: 'Patagonia + Antarctica in 14, 21 and 28 days' },
+    text: { es: 'El viaje austral completo, ordenado con márgenes de embarque realistas.', en: 'The complete southern journey, ordered with realistic embarkation buffers.' },
+  },
+];
+
 export const ArticlesView: React.FC<ArticlesViewProps> = ({
   onSelectArticle,
+  onNavigate,
   language = 'es',
 }) => {
   return (
@@ -23,14 +69,44 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
           <span>{language === 'en' ? 'SURARIO · Travel Guides' : 'SURARIO · Guías de Viaje'}</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-stone-900 tracking-tight">
-          {language === 'en' ? 'Essential Guides to Travel across Patagonia' : 'Guías Esenciales para Viajar por la Patagonia'}
+          {language === 'en' ? 'Patagonia Travel Guide' : 'Guía de Viaje de la Patagonia'}
         </h1>
         <p className="text-base text-stone-600 leading-relaxed font-light">
           {language === 'en'
-            ? 'Editorial insights curated by mountaineers, biologists, and local travelers. Critical knowledge on Patagonian wind patterns, border logistics, and protecting the fragile austral ecosystem.'
-            : 'Textos editoriales elaborados por montañistas, biólogos y viajeros locales. Respuestas clave sobre el clima y el viento, trámites de aduana en el cruce de fronteras y protección del frágil ecosistema austral.'}
+            ? 'Everything to plan a trip to Argentine and Chilean Patagonia in one place: itineraries by trip length, indicative budgets, the best time for each plan, and guides to Ushuaia, glaciers and Torres del Paine, with Antarctica one step beyond.'
+            : 'Todo para preparar tu viaje a la Patagonia argentina y chilena en un solo lugar: itinerarios según los días que tengas, presupuesto orientativo, mejor época para cada plan y guías de Ushuaia, glaciares y Torres del Paine, con la Antártida a un paso.'}
         </p>
       </div>
+
+      {/* Core guides: internal links to the pages that answer search intent */}
+      <section aria-label={language === 'en' ? 'Start planning' : 'Empieza a planificar'} className="space-y-4">
+        <h2 className="text-2xl font-serif font-bold text-stone-900">
+          {language === 'en' ? 'Start planning your Patagonia trip' : 'Empieza a planificar tu viaje a la Patagonia'}
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {GUIDE_LINKS.map((link) => (
+            <a
+              key={link.page}
+              href={routePath(link.page, language)}
+              onClick={(event) => {
+                if (onNavigate) {
+                  event.preventDefault();
+                  onNavigate(link.page);
+                }
+              }}
+              className="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:shadow-md transition-all group block"
+            >
+              <span className="font-serif font-bold text-stone-900 group-hover:text-[#142B1F] leading-snug block">
+                {link.title[language]}
+              </span>
+              <span className="text-xs text-stone-600 leading-relaxed block mt-2">{link.text[language]}</span>
+              <span className="font-semibold text-[#142B1F] text-xs flex items-center gap-1 mt-3">
+                {language === 'en' ? 'Read the guide' : 'Leer la guía'} <ArrowRight className="w-3.5 h-3.5 text-[#D4A373]" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {/* Featured Lead Article */}
       {ARTICLES.length > 0 && (
