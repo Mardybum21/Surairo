@@ -248,6 +248,37 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
+      {/* Start here: three clear first steps */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10">
+        <div className="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8">
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+            {language === 'en' ? 'New here? Start in 3 steps' : '¿Primera vez aquí? Empieza en 3 pasos'}
+          </h2>
+          <p className="text-sm text-stone-600 mt-1">
+            {language === 'en'
+              ? 'SURARIO is an independent planning guide — it does not sell bookings. Use it to decide where, when and how, in this order:'
+              : 'SURARIO es una guía independiente de planificación — no vende reservas. Úsala para decidir dónde, cuándo y cómo, en este orden:'}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+            <button onClick={() => onNavigate('itinerarios')} className="text-left p-5 rounded-2xl bg-[#FAF8F5] border border-stone-200 hover:border-[#D4A373] transition-colors cursor-pointer">
+              <span className="text-xs font-bold text-[#2C7A9C]">1</span>
+              <span className="block font-serif font-bold text-stone-900 mt-1">{language === 'en' ? 'Choose by your days' : 'Elige según tus días'}</span>
+              <span className="block text-xs text-stone-600 mt-1">{language === 'en' ? '7, 14 or 21-day Patagonia routes with real distances.' : 'Rutas de 7, 14 o 21 días con distancias reales.'}</span>
+            </button>
+            <button onClick={() => onNavigate('destinos')} className="text-left p-5 rounded-2xl bg-[#FAF8F5] border border-stone-200 hover:border-[#D4A373] transition-colors cursor-pointer">
+              <span className="text-xs font-bold text-[#2C7A9C]">2</span>
+              <span className="block font-serif font-bold text-stone-900 mt-1">{language === 'en' ? 'Pick what to see' : 'Elige qué ver'}</span>
+              <span className="block text-xs text-stone-600 mt-1">{language === 'en' ? '36 destinations: best time, how to get there, days needed.' : '36 destinos: mejor época, cómo llegar y días necesarios.'}</span>
+            </button>
+            <button onClick={() => onNavigate('antartida')} className="text-left p-5 rounded-2xl bg-[#FAF8F5] border border-stone-200 hover:border-[#D4A373] transition-colors cursor-pointer">
+              <span className="text-xs font-bold text-[#2C7A9C]">3</span>
+              <span className="block font-serif font-bold text-stone-900 mt-1">{language === 'en' ? 'Decide Antarctica' : 'Decide la Antártida'}</span>
+              <span className="block text-xs text-stone-600 mt-1">{language === 'en' ? 'Drake or fly-cruise, costs, season and packing.' : 'Drake o aerocrucero, costos, temporada y equipaje.'}</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* 2. Asymmetric Regional Magazine Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 pb-4">
@@ -542,7 +573,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                   <div className="absolute bottom-3 left-3 right-3 text-white">
                     <span className="text-[10px] text-stone-300 uppercase tracking-widest block font-medium">
-                      {dest.region}
+                      {language === 'en' ? (dest.regionEn ?? dest.region) : dest.region}
                     </span>
                     <h3 className="text-lg font-serif font-bold group-hover:text-[#D4A373] transition-colors">
                       {dest.name}

@@ -294,13 +294,13 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
 
                     {dest.isRemote && (
                       <div className="absolute top-3 right-3 bg-amber-500 text-stone-950 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded shadow-xs">
-                        Zona Remota
+                        {language === 'en' ? 'Remote area' : 'Zona remota'}
                       </div>
                     )}
 
                     <div className="absolute bottom-3 left-4 right-4 text-white">
                       <span className="text-[11px] text-stone-300 uppercase tracking-widest block font-medium">
-                        {dest.region} · {dest.altitude}
+                        {language === 'en' ? (dest.regionEn ?? dest.region) : dest.region} · {dest.altitude}
                       </span>
                       <h2 className="text-xl font-serif font-bold group-hover:text-[#D4A373] transition-colors leading-snug">
                         {language === 'en' && dest.nameEn ? dest.nameEn : dest.name}
@@ -321,7 +321,7 @@ export const DestinationsView: React.FC<DestinationsViewProps> = ({
                         {dest.coordinates.lat.toFixed(2)}° S, {Math.abs(dest.coordinates.lng).toFixed(2)}° W
                       </span>
                       <span className="font-sans font-normal text-stone-600">
-                        {language === 'en' ? 'Demand' : 'Exigencia'}: <strong>{dest.physicalDemand}</strong>
+                        {language === 'en' ? 'Demand' : 'Exigencia'}: <strong>{language === 'en' ? ({ Baja:'Easy', Moderada:'Moderate', Exigente:'Demanding', 'Muy Exigente':'Very demanding', Alta:'High' } as Record<string,string>)[dest.physicalDemand] ?? dest.physicalDemand : dest.physicalDemand}</strong>
                       </span>
                     </div>
 

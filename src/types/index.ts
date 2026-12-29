@@ -35,6 +35,8 @@ export interface Destination {
   zone: PatagoniaZone;
   category: DestinationCategory;
   categoryLabel: string;
+  categoryLabelEn?: string;
+  regionEn?: string;
   tagline: string;
   taglineEn?: string;
   image: string;
@@ -47,12 +49,16 @@ export interface Destination {
   highlights: string[];
   highlightsEn?: string[];
   activities: string[];
+  activitiesEn?: string[];
   nearbyParks?: string[];
   physicalDemand: string;
   technicalDemand?: 'Baja' | 'Moderada' | 'Exigente' | 'Técnica / Andinismo';
   bestSeason: string;
+  bestSeasonEn?: string;
   weather: string;
+  weatherEn?: string;
   howToGetThere: string;
+  howToGetThereEn?: string;
   recommendedDays: number;
   altitude: string;
   coordinates: { lat: number; lng: number };
@@ -81,6 +87,7 @@ export interface Accommodation {
   zone: PatagoniaZone;
   type: AccommodationType;
   typeLabel: string;
+  typeLabelEn?: string;
   priceRange: PriceRange;
   indicativePrice: string;
   pricePerNight?: number;
@@ -98,6 +105,8 @@ export interface Accommodation {
   amenities: string[];
   amenitiesEn?: string[];
   location: string;
+  locationEn?: string;
+  demoNoteEn?: string;
   coordinates?: { lat: number; lng: number };
   demoNote?: string;
   officialUrl?: string;
@@ -133,11 +142,14 @@ export interface Activity {
   zone: PatagoniaZone;
   category: ActivityCategory;
   categoryLabel: string;
+  categoryLabelEn?: string;
   duration: string;
   durationEn?: string;
   difficulty: Difficulty;
   bestSeason: string;
+  bestSeasonEn?: string;
   indicativePrice: string;
+  indicativePriceEn?: string;
   price?: number;
   currency?: Currency;
   priceInLocalCurrency?: { amount: number; currency: 'ARS' | 'CLP' };
@@ -153,7 +165,9 @@ export interface Activity {
   included: string[];
   includedEn?: string[];
   whatToBring: string[];
+  whatToBringEn?: string[];
   demoNote?: string;
+  demoNoteEn?: string;
   officialUrl?: string;
   affiliateUrl?: string;
   externalBookingUrl?: string;
@@ -194,6 +208,13 @@ export interface Itinerary {
 export interface Article {
   id: string;
   title: string;
+  titleEn?: string;
+  excerptEn?: string;
+  categoryEn?: string;
+  readTimeEn?: string;
+  authorRoleEn?: string;
+  contentEn?: string[];
+  keyTipsEn?: string[];
   slug: string;
   excerpt: string;
   category: string;

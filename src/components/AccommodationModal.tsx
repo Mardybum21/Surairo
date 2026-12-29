@@ -99,7 +99,7 @@ export const AccommodationModal: React.FC<AccommodationModalProps> = ({
   const localAmount = accommodation.priceInLocalCurrency?.amount || defaultLocalAmount;
   const conversion = convertPrice(localAmount, baseCurrency, currency);
 
-  const bookingUrl = accommodation.officialUrl || accommodation.affiliateUrl || `https://www.google.com/travel/hotels?q=${encodeURIComponent(accommodation.name + ' ' + accommodation.destinationName)}`;
+  const bookingUrl = accommodation.officialUrl || null;
 
   return (
     <div
@@ -148,7 +148,7 @@ export const AccommodationModal: React.FC<AccommodationModalProps> = ({
         <div className="relative h-64 sm:h-80 w-full bg-stone-900 overflow-hidden">
           <SafeImage
             src={accommodation.image}
-            alt={accommodation.name}
+            alt={language === 'en' ? (accommodation.nameEn ?? accommodation.name) : accommodation.name}
             className="w-full h-full object-cover"
             priority
           />
@@ -158,7 +158,7 @@ export const AccommodationModal: React.FC<AccommodationModalProps> = ({
             <div className="flex items-center gap-2 text-xs tracking-widest uppercase font-semibold text-amber-300">
               <span>{accommodation.destinationName}</span>
               <span aria-hidden="true">·</span>
-              <span>{accommodation.typeLabel}</span>
+              <span>{language === 'en' ? (accommodation.typeLabelEn ?? accommodation.typeLabel) : accommodation.typeLabel}</span>
               <span aria-hidden="true">·</span>
               <span>{accommodation.country}</span>
             </div>
@@ -166,29 +166,33 @@ export const AccommodationModal: React.FC<AccommodationModalProps> = ({
               id="modal-acc-title"
               className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight"
             >
-              {accommodation.name}
+              {language === 'en' ? (accommodation.nameEn ?? accommodation.name) : accommodation.name}
             </h2>
             <div className="flex items-center gap-3 text-xs text-stone-300 pt-1">
               <span className="flex items-center gap-1 font-semibold text-amber-300 bg-black/40 px-2.5 py-0.5 rounded-full">
                 <Star className="w-3.5 h-3.5 fill-current" />
                 <span>{accommodation.rating} / 5</span>
               </span>
-              <span className="bg-white/10 px-2 py-0.5 rounded-full">Categoría: {accommodation.priceRange}</span>
+              <span className="bg-white/10 px-2 py-0.5 rounded-full">{language === 'en' ? 'Category' : 'Categoría'}: {language === 'en' ? ({ 'Económico':'Budget','Medio':'Mid-range','Premium':'Premium' } as Record<string,string>)[accommodation.priceRange] : accommodation.priceRange}</span>
             </div>
           </div>
 
           <div className="absolute top-4 left-4 z-10 text-[11px] text-stone-200 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-xs">
-            Foto: {accommodation.photoCredit}
+            {language === 'en' ? 'Photo:' : 'Foto:'} {accommodation.photoCredit}
           </div>
         </div>
 
         {/* Content */}
         <div className="p-6 sm:p-8 space-y-6 max-h-[calc(85vh-16rem)] overflow-y-auto">
+          <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-950 flex items-start gap-2">
+            <Info className="w-4 h-4 shrink-0 mt-0.5" />
+            <p><strong>{language === 'en' ? 'Editorial demo listing.' : 'Ficha editorial de demostración.'}</strong> {language === 'en' ? (accommodation.demoNoteEn ?? 'Not a bookable offer or real-time availability.') : (accommodation.demoNote ?? 'No es una oferta reservable ni disponibilidad en tiempo real.')}</p>
+          </div>
           {/* Price and commercial CTA */}
           <div className="p-4 bg-emerald-50/80 rounded-xl border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-[10px] uppercase font-semibold tracking-wider text-emerald-800 block">
-                Tarifa de referencia
+                {language === 'en' ? 'Indicative rate (estimate)' : 'Tarifa orientativa (estimación)'}
               </span>
               <div className="flex items-baseline gap-2 mt-0.5">
                 <span className="text-2xl font-bold font-serif text-emerald-950">
@@ -203,22 +207,28 @@ export const AccommodationModal: React.FC<AccommodationModalProps> = ({
               </p>
             </div>
 
-            <button
-              onClick={() => handleCommercialClick(bookingUrl)}
-              className="px-5 py-2.5 bg-[#142B1F] hover:bg-[#1E3F30] text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
-            >
-              <span>{t.checkAvailability}</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </button>
+            {bookingUrl ? (
+              <button
+                onClick={() => handleCommercialClick(bookingUrl)}
+                className="px-5 py-2.5 bg-[#142B1F] hover:bg-[#1E3F30] text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+              >
+                <span>{language === 'en' ? 'Official website' : 'Web oficial'}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </button>
+            ) : (
+              <span className="text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-2 rounded-xl">
+                {language === 'en' ? 'Editorial demo — not bookable here' : 'Demo editorial — no reservable aquí'}
+              </span>
+            )}
           </div>
 
           {/* Description */}
           <div className="space-y-2">
             <h3 className="text-xs uppercase font-semibold tracking-widest text-stone-500">
-              Descripción del Alojamiento
+              {language === 'en' ? 'About this stay' : 'Descripción del alojamiento'}
             </h3>
             <p className="text-stone-700 text-sm sm:text-base leading-relaxed font-serif">
-              {accommodation.longDescription}
+              {language === 'en' ? (accommodation.longDescriptionEn ?? accommodation.longDescription) : accommodation.longDescription}
             </p>
           </div>
 
@@ -226,18 +236,18 @@ export const AccommodationModal: React.FC<AccommodationModalProps> = ({
           <div className="p-4 bg-stone-100 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 space-y-1">
             <div className="flex items-center gap-2 font-semibold text-stone-900">
               <MapPin className="w-4 h-4 text-amber-700" />
-              <span>Ubicación y Entorno</span>
+              <span>{language === 'en' ? 'Location and surroundings' : 'Ubicación y entorno'}</span>
             </div>
-            <p className="text-stone-600 pl-6">{accommodation.location}</p>
+            <p className="text-stone-600 pl-6">{language === 'en' ? (accommodation.locationEn ?? accommodation.location) : accommodation.location}</p>
           </div>
 
           {/* Amenities */}
           <div className="space-y-3">
             <h3 className="text-xs uppercase font-semibold tracking-widest text-stone-500">
-              Servicios & Comodidades Incluidas
+              {language === 'en' ? 'Services and amenities' : 'Servicios y comodidades'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {accommodation.amenities.map((amenity, idx) => (
+              {(language === 'en' ? (accommodation.amenitiesEn ?? accommodation.amenities) : accommodation.amenities).map((amenity, idx) => (
                 <div
                   key={idx}
                   className="flex items-center gap-2 text-xs sm:text-sm text-stone-800 p-2.5 rounded-lg bg-white border border-stone-200"
@@ -264,13 +274,13 @@ export const AccommodationModal: React.FC<AccommodationModalProps> = ({
               className="inline-flex items-center gap-2 text-xs font-semibold text-stone-700 hover:text-stone-900 cursor-pointer"
             >
               <Heart className={`w-4 h-4 ${isSaved ? 'text-rose-500 fill-current' : ''}`} />
-              <span>{isSaved ? 'En favoritos' : 'Guardar en mi lista'}</span>
+              <span>{isSaved ? (language === 'en' ? 'Saved' : 'En favoritos') : (language === 'en' ? 'Save to my list' : 'Guardar en mi lista')}</span>
             </button>
             <button
               onClick={onClose}
               className="px-6 py-2.5 bg-stone-800 hover:bg-stone-900 text-white text-xs font-semibold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
             >
-              Cerrar Ficha
+              {language === 'en' ? 'Close' : 'Cerrar ficha'}
             </button>
           </div>
         </div>

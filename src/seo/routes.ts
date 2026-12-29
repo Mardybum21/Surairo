@@ -1,5 +1,5 @@
 import type { Language, PageId } from '../types';
-import { DESTINATIONS } from '../data/patagoniaData';
+import { ACCOMMODATIONS, ACTIVITIES, ARTICLES, DESTINATIONS } from '../data/patagoniaData';
 
 export type PublicPageId = Exclude<
   PageId,
@@ -255,7 +255,7 @@ export const DESTINATION_ROUTES: DestinationSeoRoute[] = DESTINATIONS.map((dest)
     },
     description: {
       es: clip(`${dest.tagline}. Mejor época, cómo llegar y cuántos días dedicarle a ${shortEs} (${dest.region}).`),
-      en: clip(`${short} travel guide (${dest.region}, ${dest.country}): what to see, best time to visit, how to get there and how many days you need.`),
+      en: clip(dest.descriptionEn ? `${dest.descriptionEn} Best time, how to get there and how many days in ${short}.` : `${short} travel guide (${dest.regionEn ?? dest.region}, ${dest.country}): what to see, best time to visit, how to get there and how many days you need.`),
     },
     heading: {
       es: `${dest.name}: qué ver y cómo llegar`,
@@ -278,6 +278,87 @@ export function destinationSeoFor(destinationId: string): DestinationSeoRoute | 
   return DESTINATION_ROUTES.find((r) => r.destinationId === destinationId);
 }
 
+
+export type DetailKind = 'accommodation' | 'activity' | 'article';
+
+export interface DetailSeoRoute {
+  kind: DetailKind;
+  id: string;
+  slug: Record<Language, string>;
+  title: Record<Language, string>;
+  description: Record<Language, string>;
+  heading: Record<Language, string>;
+  intro: Record<Language, string>;
+  image: string;
+  priority: number;
+}
+
+export function slugify(text: string, language: Language = 'es'): string {
+  return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/&/g, language === 'en' ? ' and ' : ' y ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/, '');
+}
+
+const DEMO_ES = 'Ficha editorial de demostración: no es una oferta reservable ni disponibilidad en tiempo real.';
+const DEMO_EN = 'Editorial demo listing: not a bookable offer or real-time availability.';
+
+export const DETAIL_ROUTES: DetailSeoRoute[] = [
+  ...ACCOMMODATIONS.map((acc): DetailSeoRoute => ({
+    kind: 'accommodation', id: acc.id,
+    slug: { es: `alojamientos/${slugify(acc.name)}`, en: `accommodations/${slugify(acc.nameEn ?? acc.name, 'en')}` },
+    title: {
+      es: `${acc.name} en ${acc.destinationName}: dónde dormir | SURARIO`,
+      en: `${acc.nameEn ?? acc.name} in ${acc.destinationName}: Where to Stay | SURARIO`,
+    },
+    description: {
+      es: clip(`${acc.shortDescription} ${acc.typeLabel} en ${acc.destinationName}. ${DEMO_ES}`),
+      en: clip(`${acc.shortDescriptionEn ?? acc.shortDescription} ${acc.typeLabelEn ?? acc.typeLabel} in ${acc.destinationName}. ${DEMO_EN}`),
+    },
+    heading: { es: `${acc.name} — ${acc.destinationName}`, en: `${acc.nameEn ?? acc.name} — ${acc.destinationName}` },
+    intro: { es: acc.longDescription, en: acc.longDescriptionEn ?? acc.longDescription },
+    image: acc.image, priority: 0.6,
+  })),
+  ...ACTIVITIES.map((act): DetailSeoRoute => ({
+    kind: 'activity', id: act.id,
+    slug: { es: `excursiones/${slugify(act.title)}`, en: `tours/${slugify(act.titleEn ?? act.title, 'en')}` },
+    title: {
+      es: `${act.title}: excursión en ${act.destinationName} | SURARIO`,
+      en: `${act.titleEn ?? act.title}: Tour in ${act.destinationName} | SURARIO`,
+    },
+    description: {
+      es: clip(`${act.shortDescription} Duración: ${act.duration}. ${DEMO_ES}`),
+      en: clip(`${act.descriptionEn ?? act.shortDescription} Duration: ${act.durationEn ?? act.duration}. ${DEMO_EN}`),
+    },
+    heading: { es: act.title, en: act.titleEn ?? act.title },
+    intro: { es: act.fullDescription, en: act.fullDescriptionEn ?? act.fullDescription },
+    image: act.image, priority: 0.65,
+  })),
+  ...ARTICLES.map((art): DetailSeoRoute => ({
+    kind: 'article', id: art.id,
+    slug: { es: `guias/${art.slug}`, en: `guides/${slugify(art.titleEn ?? art.slug, 'en')}` },
+    title: {
+      es: `${art.title} | SURARIO`,
+      en: `${art.titleEn ?? art.title} | SURARIO`,
+    },
+    description: {
+      es: clip(art.excerpt),
+      en: clip(art.excerptEn ?? art.excerpt),
+    },
+    heading: { es: art.title, en: art.titleEn ?? art.title },
+    intro: { es: art.excerpt, en: art.excerptEn ?? art.excerpt },
+    image: art.image, priority: 0.7,
+  })),
+];
+
+export function detailRoutePath(kind: DetailKind, id: string, language: Language): string {
+  const route = DETAIL_ROUTES.find((r) => r.kind === kind && r.id === id);
+  if (!route) return routePath(kind === 'accommodation' ? 'alojamientos' : kind === 'activity' ? 'excursiones' : 'guias', language);
+  return `/${language}/${route.slug[language]}`;
+}
+
+export function detailSeoFor(kind: DetailKind, id: string): DetailSeoRoute | undefined {
+  return DETAIL_ROUTES.find((r) => r.kind === kind && r.id === id);
+}
+
 export function routePath(page: PageId, language: Language): string {
   if (page === 'admin') return '/admin';
   const route = SEO_ROUTES.find((r) => r.page === page);
@@ -286,7 +367,7 @@ export function routePath(page: PageId, language: Language): string {
   return slug ? `/${language}/${slug}` : `/${language}`;
 }
 
-export function parsePath(pathname: string): { page: PageId; language: Language; destinationId?: string } | null {
+export function parsePath(pathname: string): { page: PageId; language: Language; destinationId?: string; detailKind?: DetailKind; detailId?: string } | null {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/admin') return { page: 'admin', language: 'es' };
   const parts = clean.split('/').filter(Boolean);
@@ -296,6 +377,11 @@ export function parsePath(pathname: string): { page: PageId; language: Language;
   const slug = slugParts.join('/');
   const destination = DESTINATION_ROUTES.find((r) => r.slug[lang] === slug);
   if (destination) return { page: 'destinos', language: lang, destinationId: destination.destinationId };
+  const detail = DETAIL_ROUTES.find((r) => r.slug[lang] === slug);
+  if (detail) {
+    const page: PageId = detail.kind === 'accommodation' ? 'alojamientos' : detail.kind === 'activity' ? 'excursiones' : 'guias';
+    return { page, language: lang, detailKind: detail.kind, detailId: detail.id };
+  }
   const route = SEO_ROUTES.find((r) => r.slug[lang] === slug);
   if (!route) return null;
   return { page: route.page, language: lang };

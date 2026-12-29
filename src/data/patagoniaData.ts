@@ -5,6 +5,9 @@ import {
   Itinerary,
   Article,
 } from '../types';
+import { DESTINATION_EN_A } from './destinationEnA';
+import { DESTINATION_EN_B } from './destinationEnB';
+import { ACCOMMODATION_EN, ACTIVITY_EN, ARTICLE_EN } from './listingsEn';
 
 export const PATAGONIA_ZONES = [
   { id: 'chile-los-lagos', name: 'Los Lagos & Chiloé (Chile Norte)', country: 'Chile' as const, description: 'Volcanes, selva valdiviana, fiordos y tradición marinera' },
@@ -2303,3 +2306,27 @@ export const PHOTO_CREDITS = [
     description: 'Costas de canto rodado en Tierra del Fuego.',
   },
 ];
+
+
+// English editorial translations merged onto the Spanish source data.
+const DESTINATION_EN = { ...DESTINATION_EN_A, ...DESTINATION_EN_B };
+for (const dest of DESTINATIONS) {
+  const en = DESTINATION_EN[dest.id];
+  if (en) Object.assign(dest, en);
+}
+for (const acc of ACCOMMODATIONS) {
+  const en = ACCOMMODATION_EN[acc.id];
+  if (en) Object.assign(acc, en);
+}
+for (const act of ACTIVITIES) {
+  const en = ACTIVITY_EN[act.id];
+  if (en) {
+    Object.assign(act, en);
+    act.nameEn = en.titleEn;
+    act.descriptionEn = en.shortDescriptionEn;
+  }
+}
+for (const art of ARTICLES) {
+  const en = ARTICLE_EN[art.id];
+  if (en) Object.assign(art, en);
+}

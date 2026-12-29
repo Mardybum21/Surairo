@@ -4,6 +4,7 @@ import { Activity, Language, Currency } from '../../types';
 import { Search, Footprints, Clock, Mountain, ArrowRight, Info, Compass } from 'lucide-react';
 import { SafeImage } from '../SafeImage';
 import { convertPrice } from '../../utils/i18n';
+import { detailRoutePath } from '../../seo/routes';
 
 interface ActivitiesViewProps {
   onSelectActivity: (act: Activity) => void;
@@ -181,9 +182,10 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredActivities.map((act) => (
-          <div
+          <a
             key={act.id}
-            onClick={() => onSelectActivity(act)}
+            href={detailRoutePath('activity', act.id, language)}
+            onClick={(e) => { e.preventDefault(); onSelectActivity(act); }}
             className="group bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer flex flex-col justify-between"
           >
             <div>
@@ -191,15 +193,18 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
               <div className="relative aspect-16/10 w-full overflow-hidden bg-stone-900">
                 <SafeImage
                   src={act.image}
-                  alt={`Excursión ${act.title} en ${act.destinationName}`}
+                  alt={`${language === 'en' ? (act.titleEn ?? act.title) : act.title} — ${act.destinationName}`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#142B1F]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 text-xs text-white font-medium">
                   {act.destinationName}
                 </div>
+                <div className="absolute top-3 left-3 bg-amber-400 text-stone-950 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">
+                  {language === 'en' ? 'Editorial demo' : 'Demo editorial'}
+                </div>
                 <div className="absolute top-3 right-3 bg-[#142B1F]/85 backdrop-blur-xs text-[#D4A373] text-xs px-2.5 py-1 rounded font-medium">
-                  {act.categoryLabel}
+                  {language === 'en' ? (act.categoryLabelEn ?? act.categoryLabel) : act.categoryLabel}
                 </div>
               </div>
 
@@ -208,19 +213,19 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                 <div className="flex items-center justify-between text-xs text-stone-500">
                   <span className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5 text-stone-400" />
-                    <span>{act.duration}</span>
+                    <span>{language === 'en' ? (act.durationEn ?? act.duration) : act.duration}</span>
                   </span>
                   <span className="flex items-center gap-1">
                     <Mountain className="w-3.5 h-3.5 text-stone-400" />
-                    <span>Dificultad: {act.difficulty}</span>
+                    <span>{language === 'en' ? 'Difficulty' : 'Dificultad'}: {language === 'en' ? ({ Baja: 'Easy', Moderada: 'Moderate', Exigente: 'Demanding', 'Muy Exigente': 'Very demanding' } as Record<string,string>)[act.difficulty] ?? act.difficulty : act.difficulty}</span>
                   </span>
                 </div>
 
                 <h3 className="text-lg font-serif font-bold text-stone-900 group-hover:text-[#142B1F] transition-colors">
-                  {act.title}
+                  {language === 'en' ? (act.titleEn ?? act.title) : act.title}
                 </h3>
                 <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
-                  {act.shortDescription}
+                  {language === 'en' ? (act.descriptionEn ?? act.shortDescription) : act.shortDescription}
                 </p>
               </div>
             </div>
@@ -229,7 +234,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
             <div className="px-6 py-4 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-xs">
               <div className="flex items-baseline gap-1.5 flex-wrap max-w-[220px]">
                 <span className="font-semibold text-stone-800">
-                  {act.indicativePrice}
+                  {language === 'en' ? (act.indicativePriceEn ?? act.indicativePrice) : act.indicativePrice}
                 </span>
                 {currency !== 'USD' && (
                   <span className="text-[11px] font-semibold text-[#2C7A9C]">
@@ -241,7 +246,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                 {language === 'en' ? 'Activity Guide' : 'Ver Guía'} <ArrowRight className="w-3.5 h-3.5 text-[#D4A373]" />
               </span>
             </div>
-          </div>
+          </a>
         ))}
       </div>
 

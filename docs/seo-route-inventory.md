@@ -1,6 +1,6 @@
 # Surairo SEO route inventory
 
-Updated 2026-12-29 (full-site audit round). Status: audited; destination detail pages created this round (were modal-only, no URL, e.g. /es/destinos/capillas-de-marmol 404).
+Updated 2026-12-29 (completion round). 178 prerendered routes: 28 core + 36 destinations + 25 detail (11 stays, 10 tours, 4 articles), es/en. EN destination body fully translated; stays/tours are editorial demo listings, clearly labelled, not bookable.
 
 ## Core routes (es/en)
 | Page | ES | EN | Priority | Last improvement |
@@ -79,3 +79,32 @@ Updated 2026-12-29 (full-site audit round). Status: audited; destination detail 
 - Accommodation/activity/article details are still modal-only (no URL); same treatment as destinations is the next round.
 - antartida/costos-y-temporada vs cuanto-cuesta-viajar-antartida-2027 and itinerarios vs combinado-presupuesto: titles differentiated 2026-12-29 to avoid cannibalisation; watch Search Console.
 - Legal/provider/contact pages intentionally low priority; linked from footer.
+
+## Detail routes (stays, tours, articles; es/en)
+| Kind | Id | ES | EN | Last improvement |
+|---|---|---|---|---|
+| accommodation | acc-bariloche-1 | /es/alojamientos/hosteria-peuma-hue-y-eco-lodge | /en/accommodations/peuma-hue-inn-and-eco-lodge | 2026-12-29 created |
+| accommodation | acc-varas-1 | /es/alojamientos/cabanas-del-volcan-y-bosque-templado | /en/accommodations/volcano-and-temperate-forest-cabins | 2026-12-29 created |
+| accommodation | acc-puyuhuapi-1 | /es/alojamientos/lodge-y-termas-fiordo-queulat | /en/accommodations/queulat-fjord-lodge-and-hot-springs | 2026-12-29 created |
+| accommodation | acc-chalten-1 | /es/alojamientos/hostel-refugio-de-los-glaciares | /en/accommodations/refugio-de-los-glaciares-hostel | 2026-12-29 created |
+| accommodation | acc-calafate-1 | /es/alojamientos/hosteria-estepa-austral | /en/accommodations/estepa-austral-inn | 2026-12-29 created |
+| accommodation | acc-torres-1 | /es/alojamientos/eco-camp-domos-cuernos-del-paine | /en/accommodations/cuernos-del-paine-eco-camp-domes | 2026-12-29 created |
+| accommodation | acc-ushuaia-1 | /es/alojamientos/cabanas-del-canal-beagle-y-bosque-fueguino | /en/accommodations/beagle-channel-and-fuegian-forest-cabins | 2026-12-29 created |
+| accommodation | acc-punta-arenas-1 | /es/alojamientos/hotel-cabo-de-hornos-historico | /en/accommodations/historic-hotel-cabo-de-hornos | 2026-12-29 created |
+| accommodation | acc-puerto-williams-1 | /es/alojamientos/lakutaia-lodge-y-hosteria-subantartica | /en/accommodations/lakutaia-lodge-and-sub-antarctic-inn | 2026-12-29 created |
+| accommodation | acc-porvenir-1 | /es/alojamientos/hotel-barlovento-y-cabanas-del-estrecho | /en/accommodations/hotel-barlovento-and-strait-cabins | 2026-12-29 created |
+| accommodation | acc-karukinka-1 | /es/alojamientos/refugio-biologico-vicuna-y-campamento-wcs | /en/accommodations/vicuna-biological-refuge-and-wcs-camp | 2026-12-29 created |
+| activity | act-chalten-tres | /es/excursiones/trek-clasico-a-laguna-de-los-tres-y-fitz-roy | /en/tours/classic-trek-to-laguna-de-los-tres-and-fitz-roy | 2026-12-29 created |
+| activity | act-capillas-kayak | /es/excursiones/navegacion-y-kayak-en-las-capillas-de-marmol | /en/tours/sailing-and-kayaking-at-the-marble-chapels | 2026-12-29 created |
+| activity | act-queulat-mirador | /es/excursiones/sendero-mirador-del-ventisquero-colgante | /en/tours/ventisquero-colgante-viewpoint-trail | 2026-12-29 created |
+| activity | act-calafate-moreno | /es/excursiones/pasarelas-y-minitrekking-en-el-glaciar-perito-moreno | /en/tours/boardwalks-and-mini-trekking-on-the-perito-moreno-glacier | 2026-12-29 created |
+| activity | act-torres-base | /es/excursiones/trekking-mirador-base-torres | /en/tours/base-torres-viewpoint-trek | 2026-12-29 created |
+| activity | act-ushuaia-beagle | /es/excursiones/navegacion-canal-beagle-y-pinguinera-de-isla-martillo | /en/tours/beagle-channel-sailing-and-martillo-island-penguin-colony | 2026-12-29 created |
+| activity | act-magdalena-ferry | /es/excursiones/navegacion-al-monumento-natural-los-pinguinos-isla-magdalena | /en/tours/sailing-to-the-los-pinguinos-natural-monument-magdalena-island | 2026-12-29 created |
+| activity | act-pinguino-rey | /es/excursiones/excursion-a-la-reserva-natural-pinguino-rey-bahia-inutil | /en/tours/excursion-to-the-king-penguin-natural-reserve-bahia-inutil | 2026-12-29 created |
+| activity | act-dientes-navarino-guided | /es/excursiones/travesia-integral-dientes-de-navarino-expedicion-extremo-sur | /en/tours/full-dientes-de-navarino-traverse-extreme-south-expedition | 2026-12-29 created |
+| activity | act-omora-lupa | /es/excursiones/ruta-biocultural-de-turismo-con-lupa-en-parque-omora | /en/tours/biocultural-tourism-with-a-hand-lens-route-in-omora-park | 2026-12-29 created |
+| article | guia-capas-viento | /es/guias/sistema-tres-capas-viento-patagonia | /en/guides/the-art-of-dressing-in-patagonia-the-three-layer-system | 2026-12-29 created |
+| article | guia-cruce-frontera | /es/guias/guia-cruce-fronterizo-argentina-chile | /en/guides/argentina-chile-border-crossing-procedures-passes-and-customs-rules | 2026-12-29 created |
+| article | guia-fauna-responsable | /es/guias/fauna-patagonica-avistamiento-etico | /en/guides/encounters-with-patagonian-wildlife-ethical-conduct-and-watching | 2026-12-29 created |
+| article | guia-estaciones-patagonia | /es/guias/cuando-viajar-patagonia-estaciones | /en/guides/the-4-patagonian-seasons-when-to-travel-according-to-your-goals | 2026-12-29 created |
