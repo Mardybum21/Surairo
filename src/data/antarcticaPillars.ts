@@ -82,6 +82,10 @@ export const ANTARCTICA_PILLARS: AntarcticaPageContent[] = [
         answer: { es: 'Por día, sí: suele costar entre un 30 % y un 100 % más por noche. El total puede parecerse porque compras menos noches, pero pagas más por cada día de desembarco.', en: 'Per day, yes: it usually costs 30% to 100% more per night. The total can look similar because you buy fewer nights, but you pay more for each landing day.' },
       },
       {
+        question: { es: '¿Cuánto cuesta viajar a la Antártida en 2027?', en: 'How much does it cost to travel to Antarctica in 2027?' },
+        answer: { es: 'Orientativamente, una expedición clásica a la península en cabina compartida cuesta 8.700–18.000 USD por persona; el fly-cruise parte de unos 14.700 USD y Georgia del Sur de unos 16.400 USD. Suma 1.500–4.000 USD de vuelos, seguro con evacuación, noches de margen y propinas. Rangos de diciembre de 2026, no tarifas cerradas.', en: 'Indicatively, a classic Peninsula expedition in a shared cabin costs US$8,700–18,000 per person; fly-cruise starts around US$14,700 and South Georgia around US$16,400. Add US$1,500–4,000 for flights, evacuation insurance, buffer nights and gratuities. December 2026 ranges, not fixed fares.' },
+      },
+      {
         question: { es: '¿Cuánto cuesta añadir una semana de Patagonia?', en: 'How much does adding a week in Patagonia cost?' },
         answer: { es: 'Como orden de magnitud, una semana patagónica bien elegida cuesta una fracción de la expedición y amortiza el vuelo intercontinental. Mira nuestro combinado con presupuesto orientativo para 14, 21 y 28 días.', en: 'As an order of magnitude, a well-chosen Patagonian week costs a fraction of the expedition and amortises the intercontinental flight. See our combined trip with indicative budgets for 14, 21 and 28 days.' },
       },
@@ -330,6 +334,10 @@ export const ANTARCTICA_PILLARS: AntarcticaPageContent[] = [
       {
         question: { es: '¿El aerocrucero garantiza llegar antes?', en: 'Does fly-cruise guarantee arriving sooner?' },
         answer: { es: 'Normalmente sí, pero el vuelo a la isla Rey Jorge depende del viento y la niebla. Deja margen en tu agenda y lee qué cubre el operador si el vuelo se retrasa.', en: 'Usually yes, but the King George Island flight depends on wind and fog. Leave buffer in your schedule and read what the operator covers if the flight is delayed.' },
+      },
+      {
+        question: { es: '¿Cómo se llega a la Antártida?', en: 'How do you get to Antarctica?' },
+        answer: { es: 'Hay dos vías habituales: navegar desde Ushuaia cruzando el pasaje de Drake (36–48 horas por trayecto) o volar en aerocrucero de Punta Arenas a la isla Rey Jorge (unas 2 horas) y embarcar en las Shetland del Sur. No hay vuelos comerciales ni hoteles: se viaja en expedición regulada, de noviembre a marzo.', en: 'There are two usual ways: sail from Ushuaia across the Drake Passage (36–48 hours each way) or fly-cruise from Punta Arenas to King George Island (about 2 hours) and board in the South Shetlands. There are no commercial flights or hotels: you travel on a regulated expedition, November to March.' },
       },
       {
         question: { es: '¿Qué opción combina mejor con Torres del Paine?', en: 'Which option pairs best with Torres del Paine?' },

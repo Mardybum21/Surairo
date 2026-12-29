@@ -120,6 +120,13 @@ export const SEO_GUIDES: SeoGuidePage[] = [
     },
     faqs: [
       {
+        question: { es: '¿Cuánto cuesta viajar a la Patagonia?', en: 'How much does it cost to travel to Patagonia?' },
+        answer: {
+          es: 'Sin vuelo internacional, orientativamente 50–120 USD por persona y día en modo económico, 130–250 USD en modo medio y desde 300 USD en confort. Un viaje de 14 días sale del orden de 700–1.700 USD económico o 1.800–3.500 USD medio. Estimaciones contrastadas en diciembre de 2026, no tarifas de reserva.',
+          en: 'Excluding international flights, an indicative US$50–120 per person per day budget, US$130–250 mid-range and from US$300 for comfort. A 14-day trip runs roughly US$700–1,700 budget or US$1,800–3,500 mid-range. Estimates checked in December 2026, not booking fares.',
+        },
+      },
+      {
         question: { es: '¿Cuánto cuesta un viaje de 14 días a la Patagonia?', en: 'How much does a 14-day Patagonia trip cost?' },
         answer: {
           es: 'Sin vuelo internacional, del orden de 700–1.700 USD por persona en modo económico, 1.800–3.500 USD en modo medio y 4.200 USD o más en modo confort, según temporada y excursiones. Son estimaciones de diciembre de 2026.',
@@ -145,6 +152,7 @@ export const SEO_GUIDES: SeoGuidePage[] = [
       { page: 'itinerarios', label: { es: 'Itinerarios por la Patagonia: 7, 14 y 21 días', en: 'Patagonia itineraries: 7, 14 and 21 days' } },
       { page: 'antartida-combinado-presupuesto', label: { es: 'Patagonia + Antártida con presupuesto', en: 'Patagonia + Antarctica with a budget' } },
       { page: 'guia-mejor-epoca-patagonia', label: { es: 'Mejor época para viajar a la Patagonia', en: 'Best time to visit Patagonia' } },
+      { page: 'antartida-costo-2027', label: { es: '¿Cuánto cuesta viajar a la Antártida en 2027?', en: 'How much does an Antarctica trip cost in 2027?' } },
       { page: 'destinos', label: { es: 'Destinos de la Patagonia', en: 'Patagonia destinations' } },
     ],
     sources: [
@@ -355,6 +363,13 @@ export const SEO_GUIDES: SeoGuidePage[] = [
     },
     faqs: [
       {
+        question: { es: '¿Cuál es la mejor época para viajar a la Patagonia?', en: 'What is the best time to visit Patagonia?' },
+        answer: {
+          es: 'De octubre a abril para trekking, glaciares y Torres del Paine, con noviembre y marzo como mejores meses por equilibrio de clima, luz, gente y precio. Enero y febrero tienen los días más largos pero precios y viento máximos; de mayo a agosto es invierno, con nieve en Bariloche y Ushuaia.',
+          en: 'October to April for trekking, glaciers and Torres del Paine, with November and March the best months for the balance of weather, light, crowds and price. January and February have the longest days but peak prices and wind; May to August is winter, with snow in Bariloche and Ushuaia.',
+        },
+      },
+      {
         question: { es: '¿Cuál es el mejor mes para ir a la Patagonia?', en: 'What is the best month to visit Patagonia?' },
         answer: {
           es: 'Para trekking y glaciares, noviembre o marzo: buen clima relativo, días largos y menos gente y precio que en enero y febrero.',
@@ -380,6 +395,7 @@ export const SEO_GUIDES: SeoGuidePage[] = [
       { page: 'antartida-costos-temporada', label: { es: 'Costos y temporada en la Antártida', en: 'Antarctica costs and season' } },
       { page: 'guia-costo-patagonia', label: { es: '¿Cuánto cuesta viajar a la Patagonia?', en: 'How much does a Patagonia trip cost?' } },
       { page: 'itinerarios', label: { es: 'Itinerarios por la Patagonia', en: 'Patagonia itineraries' } },
+      { page: 'antartida-itinerarios', label: { es: 'Patagonia y Antártida en un solo viaje', en: 'Patagonia and Antarctica in one trip' } },
       { page: 'destinos', label: { es: 'Destinos de la Patagonia', en: 'Patagonia destinations' } },
     ],
     sources: [

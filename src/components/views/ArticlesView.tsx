@@ -49,8 +49,18 @@ const GUIDE_LINKS: { page: PageId; title: Record<Language, string>; text: Record
   },
   {
     page: 'antartida-itinerarios',
-    title: { es: 'Patagonia + Antártida en 14, 21 y 28 días', en: 'Patagonia + Antarctica in 14, 21 and 28 days' },
+    title: { es: 'Patagonia y Antártida en un solo viaje: 14, 21 y 28 días', en: 'Patagonia and Antarctica in one trip: 14, 21 and 28 days' },
     text: { es: 'El viaje austral completo, ordenado con márgenes de embarque realistas.', en: 'The complete southern journey, ordered with realistic embarkation buffers.' },
+  },
+  {
+    page: 'antartida-equipaje',
+    title: { es: 'Cómo no pasar frío en la Antártida: equipaje y capas', en: 'How to stay warm in Antarctica: packing and layers' },
+    text: { es: 'Sistema de tres capas, qué presta el operador y lista de equipaje para desembarcar.', en: 'The three-layer system, what the operator provides and a landing packing list.' },
+  },
+  {
+    page: 'antartida-guia',
+    title: { es: 'Cómo viajar a la Antártida: guía completa', en: 'How to travel to Antarctica: complete guide' },
+    text: { es: 'Desde Ushuaia o Punta Arenas, temporada, duración y reserva paso a paso.', en: 'From Ushuaia or Punta Arenas, season, duration and booking step by step.' },
   },
 ];
 
