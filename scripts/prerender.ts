@@ -57,6 +57,7 @@ function headTags(route: SeoRoute, language: Language): string {
         '@type': 'WebSite',
         name: 'SURARIO',
         url: absolute(routePath('inicio', language)),
+        sameAs: ['https://www.instagram.com/surairo.travel/', 'https://www.pinterest.com/surairopatagonia/'],
         inLanguage: ['es', 'en'],
         description: SEO_ROUTES[0].description[language],
       },
@@ -203,7 +204,7 @@ function destinationHeadTags(route: DestinationSeoRoute, language: Language): st
   const ogImage = absolute(dest.image);
   const locale = language === 'es' ? 'es_ES' : 'en_US';
   const graph: Record<string, unknown>[] = [
-    { '@type': 'WebSite', name: 'SURARIO', url: absolute(routePath('inicio', language)), inLanguage: ['es', 'en'] },
+    { '@type': 'WebSite', name: 'SURARIO', url: absolute(routePath('inicio', language)), inLanguage: ['es', 'en'], sameAs: ['https://www.instagram.com/surairo.travel/', 'https://www.pinterest.com/surairopatagonia/'] },
     {
       '@type': 'TouristDestination', name: dest.name, description, url: canonical, inLanguage: language,
       image: ogImage,
@@ -344,7 +345,7 @@ function detailHeadTags(route: DetailSeoRoute, language: Language): string {
   const destId = acc?.destinationId ?? act?.destinationId;
   const dest = destId ? DESTINATIONS.find((d) => d.id === destId) : undefined;
   const graph: Record<string, unknown>[] = [
-    { '@type': 'WebSite', name: 'SURARIO', url: absolute(routePath('inicio', language)), inLanguage: ['es', 'en'] },
+    { '@type': 'WebSite', name: 'SURARIO', url: absolute(routePath('inicio', language)), inLanguage: ['es', 'en'], sameAs: ['https://www.instagram.com/surairo.travel/', 'https://www.pinterest.com/surairopatagonia/'] },
     {
       '@type': route.kind === 'article' ? 'Article' : 'WebPage',
       name: title, headline: route.heading[language], description, url: canonical, inLanguage: language,

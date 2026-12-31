@@ -19,14 +19,14 @@ export interface SeoRoute {
 export const SEO_ROUTES: SeoRoute[] = [
   {
     page: 'inicio', slug: { es: '', en: '' }, priority: 1,
-    title: { es: 'Guía de viaje de la Patagonia y la Antártida: itinerarios | SURARIO', en: 'Patagonia Travel Guide & Antarctica Itineraries | SURARIO' },
+    title: { es: 'Patagonia y Antártida: guía e itinerarios 2027 | SURARIO', en: 'Patagonia Travel Guide & Antarctica Itineraries | SURARIO' },
     description: { es: 'Guía independiente de la Patagonia y la Antártida: itinerarios de 7, 14 y 21 días, mejor época, presupuesto, glaciares, Ushuaia y expediciones antárticas.', en: 'Independent Patagonia travel guide: 7, 14 and 21-day itineraries, best time to visit, trip costs, glaciers, Ushuaia and Antarctica expeditions.' },
     heading: { es: 'Guía de viaje de la Patagonia y la Antártida', en: 'Patagonia and Antarctica travel guide' },
     intro: { es: 'Guía editorial independiente para recorrer la Patagonia argentina y chilena, Tierra del Fuego y la Antártida: itinerarios según tus días, qué ver, dónde dormir, qué expedición elegir y cómo enlazar cada ruta sin etapas imposibles.', en: 'An independent Patagonia travel guide to Argentine and Chilean Patagonia, Tierra del Fuego and Antarctica: itineraries by trip length, what to see, where to stay, which expedition to choose and how to connect each route.' },
   },
   {
     page: 'destinos', slug: { es: 'destinos', en: 'destinations' }, priority: 0.9,
-    title: { es: 'Destinos de la Patagonia: qué ver en Argentina y Chile | SURARIO', en: 'Patagonia Destinations: What to See in Argentina & Chile | SURARIO' },
+    title: { es: 'Destinos de la Patagonia: qué ver en Argentina y Chile | SURARIO', en: 'Patagonia Destinations: Argentina & Chile | SURARIO' },
     description: { es: 'El Chaltén, El Calafate, Torres del Paine, Ushuaia, Bariloche y más: guía de los destinos imprescindibles de la Patagonia.', en: 'El Chaltén, El Calafate, Torres del Paine, Ushuaia, Bariloche and more: a guide to Patagonia’s essential destinations.' },
     heading: { es: 'Destinos de la Patagonia', en: 'Patagonia destinations' },
     intro: { es: 'De los lagos andinos a Cabo de Hornos: los lugares que merece la pena conocer en la Patagonia argentina y chilena, con contexto práctico para elegir tu ruta.', en: 'From the Andean lakes to Cape Horn: the places worth knowing in Argentine and Chilean Patagonia, with practical context to choose your route.' },
@@ -61,7 +61,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'guias', slug: { es: 'guias', en: 'guides' }, priority: 0.95,
-    title: { es: 'Guía de viaje de la Patagonia: itinerarios, costos y mejor época | SURARIO', en: 'Patagonia Travel Guide: Itineraries, Costs & Best Time | SURARIO' },
+    title: { es: 'Guía de la Patagonia 2027: rutas, costos y época | SURARIO', en: 'Patagonia Travel Guide 2027: Routes, Costs & Season | SURARIO' },
     description: { es: 'Prepara tu viaje a la Patagonia con guías verificadas: itinerarios de 7, 14 y 21 días, cuánto cuesta, mejor época mes a mes y qué ver en Ushuaia en 2 días.', en: 'Plan your Patagonia trip with checked guides: 7, 14 and 21-day itineraries, how much it costs, the best time month by month and Ushuaia in 2 days.' },
     heading: { es: 'Guía de viaje de la Patagonia', en: 'Patagonia travel guide' },
     intro: { es: 'Todo para preparar tu viaje a la Patagonia argentina y chilena en un solo lugar: itinerarios según los días que tengas, presupuesto orientativo, mejor época para cada plan y guías de Ushuaia, glaciares y Torres del Paine, con la Antártida a un paso.', en: 'Everything to plan a trip to Argentine and Chilean Patagonia in one place: itineraries by trip length, indicative budgets, the best time for each plan, and guides to Ushuaia, glaciers and Torres del Paine, with Antarctica one step beyond.' },
@@ -103,14 +103,14 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'antartida-equipaje', slug: { es: 'antartida/equipaje-y-preparacion', en: 'antarctica/packing-and-preparation' }, priority: 0.9,
-    title: { es: 'Cómo no pasar frío en la Antártida: equipaje y capas | SURARIO', en: 'How to Stay Warm in Antarctica: Packing List & Layers | SURARIO' },
+    title: { es: 'Cómo no pasar frío en la Antártida: equipaje y capas | SURARIO', en: 'Antarctica Packing List: Layers to Stay Warm | SURARIO' },
     description: { es: 'Lista de equipaje para la Antártida y sistema de tres capas para no pasar frío en los desembarcos: qué llevar, qué presta el operador, seguro con evacuación y mareo.', en: 'Antarctica packing list and the three-layer system to stay warm on landings: what to bring, what the operator provides, evacuation insurance and seasickness.' },
     heading: { es: 'Cómo no pasar frío en la Antártida: equipaje y capas', en: 'How to stay warm in Antarctica: packing and layers' },
     intro: { es: 'Para no pasar frío en la Antártida manda el sistema de tres capas —base térmica, aislamiento y exterior impermeable— más gorro, manoplas y protección solar. Qué llevar, qué presta el operador y cómo preparar seguro, salud y mareo.', en: 'Staying warm in Antarctica comes down to three layers — thermal base, insulation and waterproof outer — plus hat, mittens and sun protection. What to bring, what the operator provides, and insurance, health and seasickness prep.' },
   },
   {
     page: 'antartida-itinerarios', slug: { es: 'antartida/itinerarios-patagonia-antartida', en: 'antarctica/patagonia-antarctica-itineraries' }, priority: 0.95,
-    title: { es: 'Patagonia y Antártida en un viaje: itinerarios de 14, 21 y 28 días | SURARIO', en: 'Patagonia and Antarctica Trip: 14, 21 & 28-Day Itineraries | SURARIO' },
+    title: { es: 'Patagonia + Antártida: itinerarios 14, 21 y 28 días | SURARIO', en: 'Patagonia + Antarctica: 14, 21 & 28-Day Trips | SURARIO' },
     description: { es: 'Viaje combinado Patagonia y Antártida de 14, 21 y 28 días: Ushuaia está a unos 1.000 km de la península Antártica; ordena glaciares, Paine y expedición sin etapas imposibles.', en: 'Combined Patagonia and Antarctica trip in 14, 21 and 28 days: Ushuaia is about 1,000 km from the Antarctic Peninsula; order glaciers, Paine and expedition without impossible stages.' },
     heading: { es: 'Patagonia y Antártida en un solo viaje', en: 'Patagonia and Antarctica in one trip' },
     intro: { es: 'Sí, Patagonia y Antártida caben en un solo viaje: Ushuaia, la puerta habitual, está a unos 1.000 km de la península Antártica. Rutas de 14, 21 y 28 días con márgenes de embarque y orden lógico entre glaciares, Paine, Tierra del Fuego y la expedición.', en: 'Yes, Patagonia and Antarctica fit in one trip: Ushuaia, the usual gateway, is about 1,000 km from the Antarctic Peninsula. Routes of 14, 21 and 28 days with embarkation buffers and a logical order across glaciers, Paine, Tierra del Fuego and the expedition.' },
@@ -138,21 +138,21 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'antartida-drake-vs-aerocrucero', slug: { es: 'antartida/drake-o-aerocrucero', en: 'antarctica/drake-passage-or-fly-cruise' }, priority: 0.95,
-    title: { es: 'Pasaje de Drake o aerocrucero: cómo llegar a la Antártida | SURARIO', en: 'Drake Passage or Fly-Cruise? How to Get to Antarctica | SURARIO' },
+    title: { es: 'Drake o aerocrucero: llegar a la Antártida | SURARIO', en: 'Drake Passage or Fly-Cruise? How to Get to Antarctica | SURARIO' },
     description: { es: 'Comparativa completa entre cruzar el pasaje de Drake desde Ushuaia y volar en aerocrucero desde Punta Arenas: precio, mareo, tiempo y riesgos.', en: 'Full comparison of sailing the Drake Passage from Ushuaia versus fly-cruise from Punta Arenas: price, seasickness, time and risks.' },
     heading: { es: 'Pasaje de Drake o aerocrucero: cómo llegar a la Antártida', en: 'Drake Passage or fly-cruise: how to get to Antarctica' },
     intro: { es: 'Precio por noche, mareo, riesgo meteorológico y combinación patagónica: qué forma de llegar a la Antártida te conviene.', en: 'Price per night, seasickness, weather risk and Patagonia pairing: which way to reach Antarctica suits you.' },
   },
   {
     page: 'antartida-combinado-presupuesto', slug: { es: 'antartida/patagonia-antartida-presupuesto', en: 'antarctica/patagonia-antarctica-budget' }, priority: 0.95,
-    title: { es: 'Presupuesto Patagonia + Antártida: coste total del viaje | SURARIO', en: 'Patagonia + Antarctica Budget: Total Trip Cost | SURARIO' },
+    title: { es: 'Patagonia + Antártida: presupuesto total | SURARIO', en: 'Patagonia + Antarctica Budget: Total Trip Cost | SURARIO' },
     description: { es: 'Presupuesto orientativo e itinerarios combinados Patagonia y Antártida de 14, 21 y 28 días, con orden de reserva y márgenes de embarque.', en: 'Indicative budgets and combined Patagonia and Antarctica itineraries for 14, 21 and 28 days, with booking order and embarkation buffers.' },
     heading: { es: 'Patagonia + Antártida con presupuesto', en: 'Patagonia + Antarctica with a budget' },
     intro: { es: 'Cuánto cuesta el viaje austral completo según duración, qué reservar primero y cómo ordenar glaciares, Paine y expedición.', en: 'What the complete southern journey costs by length, what to book first and how to order glaciers, Paine and the expedition.' },
   },
   {
     page: 'guia-costo-patagonia', slug: { es: 'guias/cuanto-cuesta-viajar-patagonia', en: 'guides/patagonia-trip-cost' }, priority: 0.95,
-    title: { es: '¿Cuánto cuesta viajar a la Patagonia? Presupuesto 2027 por día | SURARIO', en: 'How Much Does It Cost to Travel to Patagonia? 2027 Budget | SURARIO' },
+    title: { es: '¿Cuánto cuesta la Patagonia? Presupuesto 2027 | SURARIO', en: 'Patagonia Trip Cost 2027: Daily Budget | SURARIO' },
     description: { es: 'Viajar a la Patagonia cuesta orientativamente 50–120 USD/día en modo económico y 130–250 USD/día en modo medio, sin vuelo internacional. Ejemplos de 7 y 14 días y cómo ahorrar.', en: 'Travelling to Patagonia costs an indicative US$50–120/day budget and US$130–250/day mid-range, excluding international flights. 7 and 14-day examples and how to save.' },
     heading: { es: '¿Cuánto cuesta viajar a la Patagonia?', en: 'How much does a Patagonia trip cost?' },
     intro: { es: 'Respuesta corta: 50–120 USD por persona y día en modo económico, 130–250 USD en modo medio y desde 300 USD en confort, sin vuelo internacional. Rangos orientativos, qué encarece el viaje y ejemplo de 7 días en El Calafate y El Chaltén.', en: 'Short answer: US$50–120 per person per day budget, US$130–250 mid-range and from US$300 for comfort, excluding international flights. Indicative ranges, what drives costs up and a 7-day El Calafate and El Chaltén example.' },
@@ -166,7 +166,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'guia-mejor-epoca-patagonia', slug: { es: 'guias/mejor-epoca-viajar-patagonia', en: 'guides/best-time-to-visit-patagonia' }, priority: 0.95,
-    title: { es: 'Mejor época para viajar a la Patagonia: mejor mes según tu plan | SURARIO', en: 'Best Time to Visit Patagonia: Best Month by Month | SURARIO' },
+    title: { es: 'Mejor época para la Patagonia, mes a mes | SURARIO', en: 'Best Time to Visit Patagonia: Best Month by Month | SURARIO' },
     description: { es: 'La mejor época para viajar a la Patagonia es de octubre a abril; noviembre y marzo dan el mejor equilibrio para trekking. Ballenas y pingüinos, otoño en abril y nieve en invierno, mes a mes.', en: 'The best time to visit Patagonia is October to April; November and March give the best trekking balance. Whales and penguins, April autumn and winter snow, month by month.' },
     heading: { es: 'Mejor época para viajar a la Patagonia', en: 'Best time to visit Patagonia' },
     intro: { es: 'Respuesta corta: viaja de octubre a abril; para trekking, noviembre y marzo son los mejores meses por clima, luz, gente y precio. Calendario mes a mes: fauna atlántica, otoño, viento y ventana para combinar con la Antártida.', en: 'Short answer: visit from October to April; for trekking, November and March are the best months for weather, light, crowds and price. Month by month: Atlantic wildlife, autumn, wind and the Antarctica window.' },
@@ -250,8 +250,8 @@ export const DESTINATION_ROUTES: DestinationSeoRoute[] = DESTINATIONS.map((dest)
     destinationId: dest.id,
     slug: { es: `destinos/${dest.id}`, en: `destinations/${dest.id}` },
     title: {
-      es: `${shortEs}: qué ver, mejor época y cómo llegar | SURARIO`,
-      en: `${short}: What to See, Best Time & How to Get There | SURARIO`,
+      es: `${shortEs}: qué ver y mejor época | SURARIO`,
+      en: `${short}: What to See & Best Time | SURARIO`,
     },
     description: {
       es: clip(`${dest.tagline}. Mejor época, cómo llegar y cuántos días dedicarle a ${shortEs} (${dest.region}).`),
