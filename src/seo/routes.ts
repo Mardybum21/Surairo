@@ -19,7 +19,7 @@ export interface SeoRoute {
 export const SEO_ROUTES: SeoRoute[] = [
   {
     page: 'inicio', slug: { es: '', en: '' }, priority: 1,
-    title: { es: 'Patagonia y Antártida: guía e itinerarios 2027 | SURARIO', en: 'Patagonia Travel Guide & Antarctica Itineraries | SURARIO' },
+    title: { es: 'Patagonia y Antártida: guía e itinerarios | SURARIO', en: 'Patagonia Travel Guide & Antarctica Itineraries | SURARIO' },
     description: { es: 'Guía independiente de la Patagonia y la Antártida: itinerarios de 7, 14 y 21 días, mejor época, presupuesto, glaciares, Ushuaia y expediciones antárticas.', en: 'Independent Patagonia travel guide: 7, 14 and 21-day itineraries, best time to visit, trip costs, glaciers, Ushuaia and Antarctica expeditions.' },
     heading: { es: 'Guía de viaje de la Patagonia y la Antártida', en: 'Patagonia and Antarctica travel guide' },
     intro: { es: 'Guía editorial independiente para recorrer la Patagonia argentina y chilena, Tierra del Fuego y la Antártida: itinerarios según tus días, qué ver, dónde dormir, qué expedición elegir y cómo enlazar cada ruta sin etapas imposibles.', en: 'An independent Patagonia travel guide to Argentine and Chilean Patagonia, Tierra del Fuego and Antarctica: itineraries by trip length, what to see, where to stay, which expedition to choose and how to connect each route.' },
@@ -61,7 +61,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'guias', slug: { es: 'guias', en: 'guides' }, priority: 0.95,
-    title: { es: 'Guía de la Patagonia 2027: rutas, costos y época | SURARIO', en: 'Patagonia Travel Guide 2027: Routes, Costs & Season | SURARIO' },
+    title: { es: 'Guía de la Patagonia: rutas, costos y época | SURARIO', en: 'Patagonia Travel Guide: Routes, Costs & Season | SURARIO' },
     description: { es: 'Prepara tu viaje a la Patagonia con guías verificadas: itinerarios de 7, 14 y 21 días, cuánto cuesta, mejor época mes a mes y qué ver en Ushuaia en 2 días.', en: 'Plan your Patagonia trip with checked guides: 7, 14 and 21-day itineraries, how much it costs, the best time month by month and Ushuaia in 2 days.' },
     heading: { es: 'Guía de viaje de la Patagonia', en: 'Patagonia travel guide' },
     intro: { es: 'Todo para preparar tu viaje a la Patagonia argentina y chilena en un solo lugar: itinerarios según los días que tengas, presupuesto orientativo, mejor época para cada plan y guías de Ushuaia, glaciares y Torres del Paine, con la Antártida a un paso.', en: 'Everything to plan a trip to Argentine and Chilean Patagonia in one place: itineraries by trip length, indicative budgets, the best time for each plan, and guides to Ushuaia, glaciers and Torres del Paine, with Antarctica one step beyond.' },

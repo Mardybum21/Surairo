@@ -171,10 +171,24 @@ function staticBody(route: SeoRoute, language: Language): string {
         return `<section><h2>${heading}</h2><ul>${items.map((item) => `<li><a href="${detailRoutePath(item.kind, item.id, language)}">${esc(item.heading[language])}</a></li>`).join('')}</ul></section>`;
       })()
     : '';
+  const decisionHub = route.page === 'guias'
+    ? `<section><h2>${language === 'en' ? 'Patagonia at a glance: days, season, cost' : 'La Patagonia de un vistazo: días, época y costo'}</h2><table><tbody>`
+      + `<tr><th>${language === 'en' ? 'How many days' : 'Cuántos días'}</th><td>${language === 'en' ? '7 days for one area (El Calafate + El Chaltén); 14 to combine Argentine and Chilean Patagonia; 21 to add Ushuaia or the Carretera Austral.' : '7 días para una zona (El Calafate + El Chaltén); 14 para combinar Patagonia argentina y chilena; 21 para sumar Ushuaia o la Carretera Austral.'}</td></tr>`
+      + `<tr><th>${language === 'en' ? 'Best time' : 'Mejor época'}</th><td>${language === 'en' ? 'October to April; November and March balance weather, light, crowds and price for trekking.' : 'De octubre a abril; noviembre y marzo equilibran clima, luz, gente y precio para trekking.'}</td></tr>`
+      + `<tr><th>${language === 'en' ? 'Daily cost' : 'Costo por día'}</th><td>${language === 'en' ? 'Indicative US$50–120/day budget and US$130–250/day mid-range, excluding international flights.' : 'Orientativo: 50–120 USD/día en modo económico y 130–250 USD/día en modo medio, sin vuelo internacional.'}</td></tr>`
+      + `<tr><th>${language === 'en' ? 'Classic route' : 'Ruta clásica'}</th><td>${language === 'en' ? 'El Calafate (Perito Moreno) → El Chaltén (Fitz Roy) → Torres del Paine → Ushuaia.' : 'El Calafate (Perito Moreno) → El Chaltén (Fitz Roy) → Torres del Paine → Ushuaia.'}</td></tr>`
+      + `</tbody></table></section>`
+    : route.page === 'antartida'
+    ? `<section><h2>${language === 'en' ? 'Antarctica at a glance: how, when, how long' : 'La Antártida de un vistazo: cómo, cuándo y cuánto'}</h2><table><tbody>`
+      + `<tr><th>${language === 'en' ? 'How to get there' : 'Cómo llegar'}</th><td>${language === 'en' ? 'Sail the Drake Passage from Ushuaia or fly-cruise from Punta Arenas; compare seasickness, weather risk and price per night before booking.' : 'Cruzar el pasaje de Drake desde Ushuaia o aerocrucero desde Punta Arenas; compara mareo, riesgo meteorológico y precio por noche antes de reservar.'}</td></tr>`
+      + `<tr><th>${language === 'en' ? 'Season' : 'Temporada'}</th><td>${language === 'en' ? 'November to March; December–January for long light, February–March for whales.' : 'De noviembre a marzo; diciembre–enero por la luz, febrero–marzo por las ballenas.'}</td></tr>`
+      + `<tr><th>${language === 'en' ? 'Combine with Patagonia' : 'Combinar con Patagonia'}</th><td>${language === 'en' ? '14, 21 or 28 days with embarkation buffers in Ushuaia; never plan a same-day connection.' : '14, 21 o 28 días con margen de embarque en Ushuaia; nunca planifiques conexión el mismo día.'}</td></tr>`
+      + `</tbody></table></section>`
+    : '';
   const startPlanning = route.page === 'guias' || route.page === 'inicio'
     ? `<section><h2>${language === 'en' ? 'Start planning your Patagonia trip' : 'Empieza a planificar tu viaje a la Patagonia'}</h2><ul>${guideLinks.map((item) => `<li><a href="${routePath(item.page, language)}">${esc(item.label[language])}</a></li>`).join('')}</ul></section>`
     : '';
-  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p>${startPlanning}${destinationLinks}${detailHub}${article}<img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
+  return `<main><h1>${esc(route.heading[language])}</h1><p>${esc(route.intro[language])}</p>${decisionHub}${startPlanning}${destinationLinks}${detailHub}${article}<img src="${OG_IMAGE_PATH}" alt="Fitz Roy, Patagonia" width="1200" height="630" /><nav aria-label="SURARIO"><ul>${nav}</ul></nav><p><a href="${routePath(route.page, other)}" hreflang="${other}">${other === 'en' ? 'English version' : 'Versión en español'}</a></p></main>`;
 }
 
 function render(template: string, route: SeoRoute, language: Language): string {
@@ -277,6 +291,11 @@ function destinationStaticBody(route: DestinationSeoRoute, language: Language): 
     + `<h2>${labels.how}</h2><p>${esc(language === 'en' ? (dest.howToGetThereEn ?? dest.howToGetThere) : dest.howToGetThere)}</p>`
     + `<h2>${labels.days}</h2><p>${dest.recommendedDays}</p>`
     + `<h2>${labels.weather}</h2><p>${esc(language === 'en' ? (dest.weatherEn ?? dest.weather) : dest.weather)}</p></section>`
+    + (['el-calafate','el-chalten','torres-del-paine','ushuaia','puerto-natales'].includes(dest.id)
+      ? `<section><h2>${language === 'en' ? 'How it fits your route' : 'Cómo encaja en tu ruta'}</h2><p>${language === 'en'
+        ? `Give ${dest.nameEn ?? dest.name} about ${dest.recommendedDays} day${dest.recommendedDays === 1 ? '' : 's'} and pair it with the neighbouring stops below instead of backtracking: the classic southern route runs El Calafate → El Chaltén → Puerto Natales → Torres del Paine → Ushuaia, with weather buffers between each leg.`
+        : `Dedica a ${dest.name} unos ${dest.recommendedDays} días y enlázalo con las paradas vecinas sin retroceder: la ruta clásica austral va El Calafate → El Chaltén → Puerto Natales → Torres del Paine → Ushuaia, con margen meteorológico entre etapas.`}</p></section>`
+      : '')
     + `<nav aria-label="${labels.nearby}"><h2>${labels.nearby}</h2><ul>${nearby.map((d) => `<li><a href="${destinationRoutePath(d.id, language)}">${esc(d.name)}</a></li>`).join('')}</ul></nav>`
     + (() => {
         const stays = ACCOMMODATIONS.filter((a) => a.destinationId === dest.id);
@@ -399,7 +418,7 @@ function detailHeadTags(route: DetailSeoRoute, language: Language): string {
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
-    `<meta name="robots" content="index, follow" />`,
+    `<meta name="robots" content="${route.kind === 'article' ? 'index, follow' : 'noindex, follow'}" />`,
     `<link rel="canonical" href="${canonical}" />`,
     `<link rel="alternate" hreflang="es" href="${absolute(detailRoutePath(route.kind, route.id, 'es'))}" />`,
     `<link rel="alternate" hreflang="en" href="${absolute(detailRoutePath(route.kind, route.id, 'en'))}" />`,
@@ -522,6 +541,7 @@ async function main(): Promise<void> {
       const outDir = path.join(distDir, pathname);
       await mkdir(outDir, { recursive: true });
       await writeFile(path.join(outDir, 'index.html'), stripTemplate(template, language, detailHeadTags(route, language), detailStaticBody(route, language)), 'utf8');
+      if (route.kind !== 'article') continue; // demo listings: noindex, out of sitemap
       sitemapUrls.push(
         [
           '  <url>',
