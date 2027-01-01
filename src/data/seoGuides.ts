@@ -160,7 +160,7 @@ export const SEO_GUIDES: SeoGuidePage[] = [
       { label: 'PatagoniaTours — Cuánto cuesta viajar a la Patagonia 2026', url: 'https://patagoniatours.com.ar/destinos/cuanto-cuesta-viajar-patagonia/' },
       { label: 'PatagoniaHub — 2-week Patagonia budget breakdown 2026', url: 'https://www.patagoniahub.travel/en/budget-guide/two-week-patagonia-budget-breakdown' },
     ],
-    updated: '2026-12-22',
+    updated: '2027-01-01',
   },
   {
     page: 'guia-ushuaia-2-dias',
@@ -275,7 +275,7 @@ export const SEO_GUIDES: SeoGuidePage[] = [
       { label: 'Caravana Tours — Qué hacer en Ushuaia en 2 días', url: 'https://caravanatours.com.ar/es/guias/ushuaia-en-2-dias' },
       { label: 'Patagonia Paradise — Ushuaia en 2 días', url: 'https://patagoniaparadise.com.ar/blog/ushuaia-en-2-dias' },
     ],
-    updated: '2026-12-22',
+    updated: '2026-12-29',
   },
   {
     page: 'guia-mejor-epoca-patagonia',
@@ -403,7 +403,7 @@ export const SEO_GUIDES: SeoGuidePage[] = [
       { label: 'Patagonline — Mejor época para viajar a la Patagonia', url: 'https://www.patagonline.com/mejor-epoca-para-viajar-a-patagonia/' },
       { label: 'Argentina Pura — Mejor época para visitar la Patagonia', url: 'https://argentinapura.com/es/blog/mejor-epoca-visitar-patagonia/' },
     ],
-    updated: '2026-12-22',
+    updated: '2026-12-29',
   },
 ];
 

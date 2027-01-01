@@ -152,7 +152,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'guia-costo-patagonia', slug: { es: 'guias/cuanto-cuesta-viajar-patagonia', en: 'guides/patagonia-trip-cost' }, priority: 0.95,
-    title: { es: '¿Cuánto cuesta la Patagonia? Presupuesto 2027 | SURARIO', en: 'Patagonia Trip Cost 2027: Daily Budget | SURARIO' },
+    title: { es: '¿Cuánto cuesta la Patagonia? Presupuesto 2027 | SURARIO', en: 'How Much Does It Cost to Travel to Patagonia? 2027 | SURARIO' },
     description: { es: 'Viajar a la Patagonia cuesta orientativamente 50–120 USD/día en modo económico y 130–250 USD/día en modo medio, sin vuelo internacional. Ejemplos de 7 y 14 días y cómo ahorrar.', en: 'Travelling to Patagonia costs an indicative US$50–120/day budget and US$130–250/day mid-range, excluding international flights. 7 and 14-day examples and how to save.' },
     heading: { es: '¿Cuánto cuesta viajar a la Patagonia?', en: 'How much does a Patagonia trip cost?' },
     intro: { es: 'Respuesta corta: 50–120 USD por persona y día en modo económico, 130–250 USD en modo medio y desde 300 USD en confort, sin vuelo internacional. Rangos orientativos, qué encarece el viaje y ejemplo de 7 días en El Calafate y El Chaltén.', en: 'Short answer: US$50–120 per person per day budget, US$130–250 mid-range and from US$300 for comfort, excluding international flights. Indicative ranges, what drives costs up and a 7-day El Calafate and El Chaltén example.' },
