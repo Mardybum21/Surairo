@@ -138,8 +138,8 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     page: 'antartida-drake-vs-aerocrucero', slug: { es: 'antartida/drake-o-aerocrucero', en: 'antarctica/drake-passage-or-fly-cruise' }, priority: 0.95,
-    title: { es: 'Drake o aerocrucero: llegar a la Antártida | SURARIO', en: 'Drake Passage or Fly-Cruise? How to Get to Antarctica | SURARIO' },
-    description: { es: 'Comparativa completa entre cruzar el pasaje de Drake desde Ushuaia y volar en aerocrucero desde Punta Arenas: precio, mareo, tiempo y riesgos.', en: 'Full comparison of sailing the Drake Passage from Ushuaia versus fly-cruise from Punta Arenas: price, seasickness, time and risks.' },
+    title: { es: 'Drake o aerocrucero: llegar a la Antártida | SURARIO', en: 'Drake vs Fly-Cruise to Antarctica: Which Is Better? | SURARIO' },
+    description: { es: 'Comparativa completa entre cruzar el pasaje de Drake desde Ushuaia y volar en aerocrucero desde Punta Arenas: precio, mareo, tiempo y riesgos.', en: 'Sail the Drake (36–48h each way) or fly-cruise (2h flight, 30–100% more per night)? Seasickness, time, cost and flight-cancellation risk compared.' },
     heading: { es: 'Pasaje de Drake o aerocrucero: cómo llegar a la Antártida', en: 'Drake Passage or fly-cruise: how to get to Antarctica' },
     intro: { es: 'Precio por noche, mareo, riesgo meteorológico y combinación patagónica: qué forma de llegar a la Antártida te conviene.', en: 'Price per night, seasickness, weather risk and Patagonia pairing: which way to reach Antarctica suits you.' },
   },
